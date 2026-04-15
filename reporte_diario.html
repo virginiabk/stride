@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte Diario</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0e0f11;
+  --surface: #16181c;
+  --surface2: #1e2126;
+  --surface3: #252830;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #e8e9eb;
+  --muted: #5c6370;
+  --muted2: #888f9a;
+  --accent: #c8f050;
+  --red: #ff6b6b;
+  --green: #3ddc84;
+  --blue: #5b9cf6;
+  --amber: #f5a623;
+  --purple: #c084fc;
+  --teal: #2dd4bf;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 100;
+  gap: 16px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+.logo-dot {
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.logo h1 {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+select, .btn {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+  white-space: nowrap;
+}
+select:hover, .btn:hover { border-color: var(--accent); }
+select option { background: #1e2126; }
+.btn { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; }
+.btn-accent {
+  background: var(--accent);
+  color: #0e0f11;
+  border-color: transparent;
+}
+.btn-accent:hover { background: #d4f560; border-color: transparent; }
+.btn-accent:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ── UPLOAD SCREEN ── */
+#upload-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 61px);
+  gap: 28px;
+  padding: 40px 20px;
+}
+.upload-title { text-align: center; }
+.upload-title h2 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+.upload-title p {
+  font-size: 13px;
+  color: var(--muted2);
+  font-family: 'DM Mono', monospace;
+}
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 220px);
+  gap: 12px;
+}
+.upload-card {
+  background: var(--surface);
+  border: 1px dashed var(--border2);
+  border-radius: 12px;
+  padding: 22px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.upload-card:hover { border-color: var(--accent); background: var(--surface2); }
+.upload-card.loaded { border-color: var(--green); border-style: solid; }
+.upload-card.optional { border-color: var(--muted); }
+.upload-card.optional.loaded { border-color: var(--green); border-style: solid; }
+.upload-card .uc-icon { font-size: 22px; margin-bottom: 10px; }
+.upload-card .uc-name {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 4px; font-family: 'DM Mono', monospace;
+}
+.upload-card .uc-desc {
+  font-size: 10px; color: var(--muted2);
+  font-family: 'DM Mono', monospace; line-height: 1.4;
+}
+.upload-card .uc-status {
+  margin-top: 10px;
+  font-size: 10px; font-family: 'DM Mono', monospace;
+  color: var(--muted2);
+}
+.upload-card.loaded .uc-status { color: var(--green); }
+.upload-card .uc-opt {
+  display: inline-block; margin-bottom: 6px;
+  font-size: 9px; font-family: 'DM Mono', monospace;
+  color: var(--amber); background: rgba(245,166,35,0.12);
+  padding: 1px 7px; border-radius: 20px;
+}
+input[type=file] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer;
+}
+
+/* ── MAIN ── */
+#main { display: none; padding: 20px 28px 48px; }
+
+/* ── DAY BLOCK ── */
+.day-block { margin-bottom: 28px; }
+.day-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border2);
+}
+.day-label {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.day-sub {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--muted2);
+}
+
+/* ── TABLE ── */
+.wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  white-space: nowrap;
+}
+thead tr:first-child th {
+  background: var(--surface2);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted2);
+  padding: 8px 12px;
+  text-align: center;
+  border-bottom: 1px solid var(--border2);
+  border-right: 1px solid var(--border);
+}
+thead tr:first-child th:first-child { text-align: left; }
+thead tr:first-child th:last-child { border-right: none; }
+thead tr.subhead th {
+  background: var(--surface3);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 5px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+thead tr.subhead th:first-child { text-align: left; }
+thead tr.subhead th:last-child { border-right: none; }
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+}
+tbody tr:hover { background: var(--surface2); }
+tbody tr:last-child { border-bottom: none; }
+
+td {
+  padding: 9px 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted2);
+  text-align: right;
+  border-right: 1px solid var(--border);
+}
+td:first-child {
+  text-align: left;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  border-right: 1px solid var(--border2);
+}
+td:last-child { border-right: none; }
+td.val-zero { color: var(--muted); }
+td.val-pos { color: var(--text); }
+td.subtotal-col {
+  color: var(--accent);
+  font-weight: 500;
+  border-left: 1px solid var(--border2);
+}
+td.prod-col { color: var(--purple); }
+
+/* Group separators */
+td.grp-sep { border-left: 1px solid var(--border2); }
+
+/* Totals row */
+tfoot tr td {
+  background: var(--surface2);
+  border-top: 1px solid var(--border2);
+  border-bottom: none;
+  font-weight: 500;
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 12px;
+}
+tfoot tr td:first-child {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted2);
+  font-weight: 400;
+}
+tfoot td.subtotal-col { color: var(--accent); }
+tfoot td.prod-col { color: var(--purple); }
+tfoot td.val-zero { color: var(--muted); }
+
+/* ── NO DATA ── */
+.no-data {
+  text-align: center;
+  padding: 60px;
+  color: var(--muted2);
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    <h1>Reporte Diario</h1>
+  </div>
+  <div class="header-controls">
+    <select id="period-select" style="display:none" onchange="renderReport()">
+      <option value="">— Período —</option>
+    </select>
+    <button class="btn btn-accent" id="btn-reimport" style="display:none" onclick="showUpload()">↑ Reimportar</button>
+  </div>
+</header>
+
+<!-- UPLOAD -->
+<div id="upload-screen">
+  <div class="upload-title">
+    <h2>Reporte Diario por Empleado</h2>
+    <p>Importá los archivos DBF para comenzar</p>
+  </div>
+  <div class="upload-grid">
+    <label class="upload-card" id="card-boletas">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('boletas',this)">
+      <div class="uc-icon">📋</div>
+      <div class="uc-name">BOLETAS.DBF</div>
+      <div class="uc-desc">Boletas cobradas, fechas y montos</div>
+      <div class="uc-status" id="st-boletas">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-bv">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('bv',this)">
+      <div class="uc-icon">💳</div>
+      <div class="uc-name">BOLETASVALORES.DBF</div>
+      <div class="uc-desc">Medios de pago por boleta</div>
+      <div class="uc-status" id="st-bv">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-valores">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('valores',this)">
+      <div class="uc-icon">🏷️</div>
+      <div class="uc-name">VALORES.DBF</div>
+      <div class="uc-desc">Tabla de medios de pago</div>
+      <div class="uc-status" id="st-valores">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-bs">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('bs',this)">
+      <div class="uc-icon">✂️</div>
+      <div class="uc-name">BOLETASSERVICIOS.DBF</div>
+      <div class="uc-desc">Servicios por boleta y empleado</div>
+      <div class="uc-status" id="st-bs">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-servicios">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('servicios',this)">
+      <div class="uc-icon">📂</div>
+      <div class="uc-name">SERVICIOS.DBF</div>
+      <div class="uc-desc">Catálogo de servicios y nombres</div>
+      <div class="uc-status" id="st-servicios">Sin cargar</div>
+    </label>
+    <label class="upload-card optional" id="card-bp">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('bp',this)">
+      <div class="uc-icon">🛍️</div>
+      <div class="uc-opt">opcional</div>
+      <div class="uc-name">BOLETASPRODUCTOS.DBF</div>
+      <div class="uc-desc">Productos vendidos por boleta</div>
+      <div class="uc-status" id="st-bp">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-emp">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('emp',this)">
+      <div class="uc-icon">👤</div>
+      <div class="uc-name">EMPLEADOS.DBF</div>
+      <div class="uc-desc">Nombres de empleados</div>
+      <div class="uc-status" id="st-emp">Sin cargar</div>
+    </label>
+  </div>
+  <button class="btn btn-accent" id="btn-analyze" disabled onclick="analyze()">Generar reporte →</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="report-container"></div>
+</div>
+
+<script>
+// ── DBF PARSER ────────────────────────────────────────────
+function parseDBF(buffer) {
+  const view = new DataView(buffer);
+  const numRecords = view.getUint32(4, true);
+  const headerSize = view.getUint16(8, true);
+  const recordSize = view.getUint16(10, true);
+  const fields = [];
+  let off = 32;
+  while (off + 32 <= buffer.byteLength) {
+    if (view.getUint8(off) === 0x0D) break;
+    const nb = new Uint8Array(buffer, off, 11);
+    let name = '';
+    for (let i = 0; i < 11 && nb[i]; i++) name += String.fromCharCode(nb[i]);
+    const type = String.fromCharCode(view.getUint8(off + 11));
+    const length = view.getUint8(off + 16);
+    fields.push({ name, type, length });
+    off += 32;
+  }
+  const dec = new TextDecoder('latin1');
+  const records = [];
+  let rOff = headerSize;
+  for (let i = 0; i < numRecords; i++) {
+    if (rOff >= buffer.byteLength) break;
+    const del = view.getUint8(rOff); rOff++;
+    if (del === 0x2A) { rOff += recordSize - 1; continue; }
+    const rec = {};
+    for (const f of fields) {
+      const raw = new Uint8Array(buffer, rOff, f.length);
+      const s = dec.decode(raw).trim();
+      rOff += f.length;
+      if (f.type === 'N') rec[f.name] = s === '' ? 0 : (parseFloat(s) || 0);
+      else if (f.type === 'D') {
+        if (s.length === 8) rec[f.name] = new Date(+s.slice(0,4), +s.slice(4,6)-1, +s.slice(6,8));
+        else rec[f.name] = null;
+      }
+      else if (f.type === 'L') rec[f.name] = 'TYty'.includes(s[0]);
+      else rec[f.name] = s;
+    }
+    records.push(rec);
+  }
+  return records;
+}
+
+// ── STATE ─────────────────────────────────────────────────
+const FILES = { boletas:null, bv:null, valores:null, bs:null, servicios:null, bp:null, emp:null };
+const REQUIRED = ['boletas','bv','valores','bs','servicios','emp'];
+
+function loadFile(key, input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    FILES[key] = parseDBF(e.target.result);
+    document.getElementById('card-'+key).classList.add('loaded');
+    document.getElementById('st-'+key).textContent = `✓ ${file.name} (${FILES[key].length} reg.)`;
+    checkReady();
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function checkReady() {
+  document.getElementById('btn-analyze').disabled = !REQUIRED.every(k => FILES[k]);
+}
+
+function showUpload() {
+  document.getElementById('upload-screen').style.display = 'flex';
+  document.getElementById('main').style.display = 'none';
+  document.getElementById('period-select').style.display = 'none';
+  document.getElementById('btn-reimport').style.display = 'none';
+}
+
+// ── ANALYZE ───────────────────────────────────────────────
+let DATA = {};
+
+function analyze() {
+  const { boletas, bv, valores, bs, servicios, bp, emp } = FILES;
+
+  // Maps
+  const empMap = {};
+  for (const e of emp) empMap[e.ID] = e.NOMBRE || e.ID;
+
+  const svcMap = {};
+  for (const s of servicios) svcMap[s.ID] = (s.DESCRIPCIO || '').toUpperCase();
+
+  const RETOQUE_IDS = new Set(
+    Object.entries(svcMap).filter(([,n]) => n.includes('RETOQUE')).map(([id]) => id)
+  );
+
+  // MDP grouping
+  const mdpGroup = id => {
+    if (id === '001') return 'efectivo';
+    if (id === '003') return 'credito';
+    return 'debito'; // 002=debito, 004=QR, 005=transfer, 006=transferen
+  };
+
+  // Indexes
+  const bvIdx = {};
+  for (const r of bv) { if (!bvIdx[r.ID]) bvIdx[r.ID] = []; bvIdx[r.ID].push(r); }
+
+  const bsIdx = {};
+  for (const r of bs) { if (!bsIdx[r.ID]) bsIdx[r.ID] = []; bsIdx[r.ID].push(r); }
+
+  // bp index: boletaID -> { empID -> total MONTO }
+  const bpIdx = {};
+  if (bp) {
+    for (const r of bp) {
+      if (!bpIdx[r.ID]) bpIdx[r.ID] = {};
+      bpIdx[r.ID][r.IDEMPLEADO] = (bpIdx[r.ID][r.IDEMPLEADO] || 0) + (r.MONTO || 0);
+    }
+  }
+
+  // Get periods
+  const periods = {};
+  for (const b of boletas) {
+    if (!b.FECHA) continue;
+    const d = b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA);
+    if (isNaN(d)) continue;
+    const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+    periods[key] = true;
+  }
+  const MESES = ['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const sel = document.getElementById('period-select');
+  sel.innerHTML = Object.keys(periods).sort().reverse()
+    .map(k => { const [y,m] = k.split('-'); return `<option value="${k}">${MESES[+m]} ${y}</option>`; })
+    .join('');
+  sel.style.display = '';
+  document.getElementById('btn-reimport').style.display = '';
+
+  DATA = { boletas, bvIdx, bsIdx, bpIdx, empMap, mdpGroup, RETOQUE_IDS, MESES, hasBP: !!bp };
+
+  document.getElementById('upload-screen').style.display = 'none';
+  document.getElementById('main').style.display = 'block';
+  renderReport();
+}
+
+// ── COMPUTE DAY DATA ──────────────────────────────────────
+function computeDay(dayBoletas) {
+  const { bvIdx, bsIdx, bpIdx, mdpGroup, RETOQUE_IDS } = DATA;
+
+  // result: empId -> { svc, efvoCae, efvoNoCae, debito, credito, servicios, productos }
+  const result = {};
+  const getEmp = id => {
+    if (!result[id]) result[id] = { svc:0, efvoCae:0, efvoNoCae:0, debito:0, credito:0, servicios:0, productos:0 };
+    return result[id];
+  };
+
+  for (const bol of dayBoletas) {
+    const bid    = bol.ID;
+    const cae    = bol.CAE > 0;
+    const bsRows = bsIdx[bid] || [];
+    const bvRows = bvIdx[bid] || [];
+    const bpMap  = bpIdx[bid] || {};
+
+    // ── MDP & $ Servicios: only boletas with service rows
+    if (bsRows.length > 0) {
+      const bvTotal = bvRows.reduce((s, r) => s + r.MONTO, 0);
+      if (bvTotal > 0) {
+        // prop = BS_row.PRECIO / BV_total
+        // - Service-only boleta: BV_total = BS_total  → prop * BV = BS_row.PRECIO ✓
+        // - Mixed boleta (svc+prod): BV_total = BS_total + BP_total
+        //   → each BS row naturally gets only its service peso, product portion excluded ✓
+        // - Multi-employee boleta: each employee gets their exact row precio ✓
+        for (const sr of bsRows) {
+          const eid  = sr.IDEMPLEADO;
+          const prop = sr.PRECIO / bvTotal;
+          if (!RETOQUE_IDS.has(sr.IDSERVICIO)) getEmp(eid).svc++;
+          for (const bvr of bvRows) {
+            const share = bvr.MONTO * prop;
+            const grp   = mdpGroup(bvr.IDVALOR);
+            const d     = getEmp(eid);
+            if (grp === 'efectivo') { if (cae) d.efvoCae += share; else d.efvoNoCae += share; }
+            else if (grp === 'debito')  d.debito   += share;
+            else if (grp === 'credito') d.credito  += share;
+            d.servicios += share;
+          }
+        }
+      }
+    }
+    // Product-only boletas (no BS rows): excluded from MDP and $ Servicios entirely.
+
+    // ── $ Productos: direct from bpMap, no distribution needed
+    for (const [eid, monto] of Object.entries(bpMap)) {
+      getEmp(eid).productos += monto;
+    }
+  }
+
+  return result;
+}
+
+
+
+// ── RENDER ────────────────────────────────────────────────
+function renderReport() {
+  const periodKey = document.getElementById('period-select').value;
+  if (!periodKey) return;
+  const [year, month] = periodKey.split('-').map(Number);
+  const { boletas, empMap, MESES, hasBP } = DATA;
+
+  const periodBoletas = boletas.filter(b => {
+    if (!b.FECHA) return false;
+    const d = b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA);
+    return !isNaN(d) && d.getFullYear() === year && d.getMonth()+1 === month;
+  });
+
+  if (!periodBoletas.length) {
+    document.getElementById('report-container').innerHTML = '<div class="no-data">No hay boletas para el período seleccionado.</div>';
+    return;
+  }
+
+  const DOW = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const KEYS = ['svc','efvoCae','efvoNoCae','debito','credito','servicios','productos'];
+
+  // Group boletas by day
+  const byDay = {};
+  for (const b of periodBoletas) {
+    const d = (b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA)).getDate();
+    if (!byDay[d]) byDay[d] = [];
+    byDay[d].push(b);
+  }
+
+  // Collect all active employees across the period
+  const allEmpIds = new Set();
+  for (const dayBols of Object.values(byDay)) {
+    const dr = computeDay(dayBols);
+    for (const eid of Object.keys(dr)) allEmpIds.add(eid);
+  }
+  const empIds = [...allEmpIds].sort((a, b) => empName(a, empMap).localeCompare(empName(b, empMap), 'es'));
+
+  const grand = {};
+  for (const eid of empIds) grand[eid] = Object.fromEntries(KEYS.map(k => [k,0]));
+
+  const makeHeader = () => `
+    <thead>
+      <tr>
+        <th rowspan="2" style="text-align:left;min-width:110px">Empleado</th>
+        <th rowspan="2">Cant.<br>servicios</th>
+        <th colspan="4">Medio de pago</th>
+        <th rowspan="2" style="border-right:none">$ Servicios</th>
+        ${hasBP ? '<th rowspan="2" style="border-right:none">$ Productos</th>' : ''}
+      </tr>
+      <tr class="subhead">
+        <th class="grp-sep">Efvo CAE</th>
+        <th>Efvo s/CAE</th>
+        <th>Débito</th>
+        <th>Crédito</th>
+      </tr>
+    </thead>`;
+
+  const makeRow = (label, d, isTotal=false) => {
+    const tdCls = (v, extra='') => `class="${extra}${v ? ' val-pos' : ' val-zero'}"`;
+    return `<tr>
+      <td>${label}</td>
+      <td ${tdCls(d.svc)}>${d.svc || '—'}</td>
+      <td class="grp-sep${d.efvoCae ? ' val-pos' : ' val-zero'}">${d.efvoCae ? formatP(d.efvoCae) : '—'}</td>
+      <td ${tdCls(d.efvoNoCae)}>${d.efvoNoCae ? formatP(d.efvoNoCae) : '—'}</td>
+      <td ${tdCls(d.debito)}>${d.debito ? formatP(d.debito) : '—'}</td>
+      <td ${tdCls(d.credito)}>${d.credito ? formatP(d.credito) : '—'}</td>
+      <td class="subtotal-col">${formatP(d.servicios)}</td>
+      ${hasBP ? `<td class="prod-col${d.productos ? ' val-pos' : ' val-zero'}">${d.productos ? formatP(d.productos) : '—'}</td>` : ''}
+    </tr>`;
+  };
+
+  let html = '';
+
+  for (const day of Object.keys(byDay).map(Number).sort((a,b)=>a-b)) {
+    const dayBols = byDay[day];
+    const dr = computeDay(dayBols);
+    const activeEmps = empIds.filter(eid => dr[eid] && KEYS.some(k => dr[eid][k] > 0));
+    if (!activeEmps.length) continue;
+
+    // Accumulate grand totals
+    for (const eid of activeEmps) {
+      for (const k of KEYS) grand[eid][k] += (dr[eid][k] || 0);
+    }
+
+    // Day totals row
+    const dayTot = Object.fromEntries(KEYS.map(k => [k, activeEmps.reduce((s,e) => s + (dr[e]?.[k]||0), 0)]));
+    const dow = DOW[new Date(year, month-1, day).getDay()];
+    const dateStr = String(day).padStart(2,'0') + '/' + String(month).padStart(2,'0');
+
+    html += `<div class="day-block">
+      <div class="day-header">
+        <span class="day-label">${dow} ${dateStr}</span>
+        <span class="day-sub">${dayBols.length} boleta${dayBols.length!==1?'s':''} · ${formatP(dayTot.servicios + dayTot.productos)}</span>
+      </div>
+      <div class="wrap"><table>
+        ${makeHeader()}
+        <tbody>
+          ${activeEmps.map(eid => makeRow(empName(eid, empMap), dr[eid])).join('')}
+        </tbody>
+        <tfoot><tr>
+          <td>Total día</td>
+          <td class="${dayTot.svc ? '' : 'val-zero'}">${dayTot.svc || '—'}</td>
+          <td class="grp-sep ${dayTot.efvoCae ? '' : 'val-zero'}">${dayTot.efvoCae ? formatP(dayTot.efvoCae) : '—'}</td>
+          <td class="${dayTot.efvoNoCae ? '' : 'val-zero'}">${dayTot.efvoNoCae ? formatP(dayTot.efvoNoCae) : '—'}</td>
+          <td class="${dayTot.debito ? '' : 'val-zero'}">${dayTot.debito ? formatP(dayTot.debito) : '—'}</td>
+          <td class="${dayTot.credito ? '' : 'val-zero'}">${dayTot.credito ? formatP(dayTot.credito) : '—'}</td>
+          <td class="subtotal-col">${formatP(dayTot.servicios)}</td>
+          ${hasBP ? `<td class="prod-col ${dayTot.productos ? '' : 'val-zero'}">${dayTot.productos ? formatP(dayTot.productos) : '—'}</td>` : ''}
+        </tr></tfoot>
+      </table></div>
+    </div>`;
+  }
+
+  // ── GRAND TOTAL ──
+  const grandActiveEmps = empIds.filter(eid => KEYS.some(k => grand[eid][k] > 0));
+  const grandTot = Object.fromEntries(KEYS.map(k => [k, grandActiveEmps.reduce((s,e) => s + grand[e][k], 0)]));
+
+  html += `<div class="day-block">
+    <div class="day-header">
+      <span class="day-label" style="color:var(--accent)">Totales del mes — ${MESES[month]} ${year}</span>
+    </div>
+    <div class="wrap"><table>
+      ${makeHeader()}
+      <tbody>
+        ${grandActiveEmps.map(eid => makeRow(empName(eid, empMap), grand[eid])).join('')}
+      </tbody>
+      <tfoot><tr>
+        <td>Total mes</td>
+        <td class="${grandTot.svc ? '' : 'val-zero'}">${grandTot.svc || '—'}</td>
+        <td class="grp-sep ${grandTot.efvoCae ? '' : 'val-zero'}">${grandTot.efvoCae ? formatP(grandTot.efvoCae) : '—'}</td>
+        <td class="${grandTot.efvoNoCae ? '' : 'val-zero'}">${grandTot.efvoNoCae ? formatP(grandTot.efvoNoCae) : '—'}</td>
+        <td class="${grandTot.debito ? '' : 'val-zero'}">${grandTot.debito ? formatP(grandTot.debito) : '—'}</td>
+        <td class="${grandTot.credito ? '' : 'val-zero'}">${grandTot.credito ? formatP(grandTot.credito) : '—'}</td>
+        <td class="subtotal-col">${formatP(grandTot.servicios)}</td>
+        ${hasBP ? `<td class="prod-col ${grandTot.productos ? '' : 'val-zero'}">${grandTot.productos ? formatP(grandTot.productos) : '—'}</td>` : ''}
+      </tr></tfoot>
+    </table></div>
+  </div>`;
+
+  document.getElementById('report-container').innerHTML = html;
+}
+
+// ── HELPERS ───────────────────────────────────────────────
+function empName(id, empMap) {
+  const n = empMap[id] || empMap[id.replace(/^0+/,'')] || id;
+  return n.charAt(0).toUpperCase() + n.slice(1).toLowerCase();
+}
+
+function formatP(n) {
+  if (!n && n !== 0) return '—';
+  return '$' + Math.round(n).toLocaleString('es-AR');
+}
+</script>
+</body>
+</html>

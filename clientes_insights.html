@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insights Clientes</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0e0f11;
+  --surface: #16181c;
+  --surface2: #1e2126;
+  --surface3: #252830;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #e8e9eb;
+  --muted: #5c6370;
+  --muted2: #888f9a;
+  --accent: #c8f050;
+  --green: #3ddc84;
+  --green-dim: rgba(61,220,132,0.12);
+  --amber: #f5a623;
+  --amber-dim: rgba(245,166,35,0.13);
+  --red: #ff6b6b;
+  --red-dim: rgba(255,107,107,0.12);
+  --blue: #5b9cf6;
+  --blue-dim: rgba(91,156,246,0.12);
+  --purple: #c084fc;
+  --purple-dim: rgba(192,132,252,0.12);
+  --teal: #2dd4bf;
+  --teal-dim: rgba(45,212,191,0.12);
+}
+body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; min-height: 100vh; }
+
+/* HEADER */
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 28px; border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; background: var(--bg); z-index: 100;
+}
+.logo { display: flex; align-items: center; gap: 9px; }
+.logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+.logo h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.header-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted2);
+  background: var(--surface2); border: 1px solid var(--border2); padding: 4px 10px; border-radius: 6px; }
+
+/* UPLOAD */
+#upload-screen {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: calc(100vh - 61px); gap: 28px; padding: 40px 20px;
+}
+.upload-title { text-align: center; }
+.upload-title h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
+.upload-title p { font-size: 13px; color: var(--muted2); font-family: 'DM Mono', monospace; }
+.upload-grid { display: grid; grid-template-columns: repeat(2, 240px); gap: 12px; }
+.upload-card {
+  background: var(--surface); border: 1px dashed var(--border2); border-radius: 12px;
+  padding: 22px 16px; text-align: center; cursor: pointer; transition: all 0.15s;
+  position: relative; overflow: hidden;
+}
+.upload-card:hover { border-color: var(--accent); background: var(--surface2); }
+.upload-card.loaded { border-color: var(--green); border-style: solid; }
+.uc-icon { font-size: 22px; margin-bottom: 10px; }
+.uc-name { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 4px; font-family: 'DM Mono', monospace; }
+.uc-desc { font-size: 10px; color: var(--muted2); font-family: 'DM Mono', monospace; line-height: 1.4; }
+.uc-status { margin-top: 10px; font-size: 10px; font-family: 'DM Mono', monospace; color: var(--muted2); }
+.upload-card.loaded .uc-status { color: var(--green); }
+input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.btn-accent {
+  background: var(--accent); color: #0e0f11; border: none;
+  padding: 12px 32px; border-radius: 9px; font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+}
+.btn-accent:hover { background: #d4f560; }
+.btn-accent:disabled { opacity: 0.3; cursor: not-allowed; }
+.btn-sm {
+  background: var(--surface2); color: var(--text); border: 1px solid var(--border2);
+  padding: 6px 12px; border-radius: 7px; font-family: 'DM Mono', monospace;
+  font-size: 11px; cursor: pointer; transition: border-color 0.15s;
+}
+.btn-sm:hover { border-color: var(--accent); }
+
+/* MAIN */
+#main { display: none; padding: 24px 28px 60px; }
+
+/* TABS */
+.tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 0; }
+.tab {
+  padding: 10px 18px; font-size: 13px; font-weight: 600; color: var(--muted2);
+  cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: all 0.15s; white-space: nowrap;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* KPI GRID */
+.kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; margin-bottom: 24px; }
+.kpi {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 18px;
+}
+.kpi-lbl { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--muted2);
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+.kpi-val { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-bottom: 3px; }
+.kpi-sub { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--muted2); }
+
+/* SECTION GRID */
+.grid-2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; margin-bottom: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-bottom: 16px; }
+
+.panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+}
+.panel-title {
+  font-size: 10px; font-family: 'DM Mono', monospace; color: var(--muted2);
+  text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 16px;
+}
+
+/* SEGMENT BARS */
+.seg-row { margin-bottom: 12px; }
+.seg-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.seg-name { font-size: 13px; font-weight: 600; }
+.seg-info { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted2); }
+.seg-track { width: 100%; height: 7px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+.seg-fill { height: 100%; border-radius: 99px; }
+
+/* CLIENT CARDS */
+.client-list { display: flex; flex-direction: column; gap: 8px; }
+.client-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  background: var(--surface2); border-radius: 9px; transition: background 0.1s;
+}
+.client-row:hover { background: var(--surface3); }
+.client-avatar {
+  width: 34px; height: 34px; border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; font-size: 12px;
+  font-weight: 700; flex-shrink: 0;
+}
+.client-info { flex: 1; min-width: 0; }
+.client-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.client-meta { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--muted2); margin-top: 1px; }
+.client-badge {
+  flex-shrink: 0; font-size: 10px; font-family: 'DM Mono', monospace;
+  font-weight: 500; padding: 3px 9px; border-radius: 20px;
+}
+.client-right { text-align: right; flex-shrink: 0; }
+.client-right .val { font-size: 13px; font-weight: 600; font-family: 'DM Mono', monospace; }
+.client-right .sub { font-size: 10px; color: var(--muted2); font-family: 'DM Mono', monospace; }
+
+/* BADGES */
+.badge-vip     { background: rgba(200,240,80,0.15); color: var(--accent); }
+.badge-frec    { background: var(--green-dim); color: var(--green); }
+.badge-reg     { background: var(--blue-dim); color: var(--blue); }
+.badge-nuevo   { background: var(--surface3); color: var(--muted2); }
+.badge-dormido { background: var(--red-dim); color: var(--red); }
+.badge-riesgo  { background: var(--amber-dim); color: var(--amber); }
+.badge-atencion{ background: var(--purple-dim); color: var(--purple); }
+.badge-activo  { background: var(--green-dim); color: var(--green); }
+
+/* BIRTHDAY */
+.bday-row {
+  display: flex; align-items: center; gap: 12px; padding: 9px 12px;
+  border-bottom: 1px solid var(--border); transition: background 0.1s;
+}
+.bday-row:hover { background: var(--surface2); }
+.bday-row:last-child { border-bottom: none; }
+.bday-date { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500;
+  color: var(--accent); width: 38px; flex-shrink: 0; }
+.bday-name { flex: 1; font-size: 13px; font-weight: 600; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bday-tel { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted2); }
+.bday-days { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted);
+  flex-shrink: 0; text-align: right; }
+
+/* TABLE */
+.tbl-wrap { overflow-x: auto; max-height: 480px; overflow-y: auto; }
+.tbl-wrap::-webkit-scrollbar { width: 4px; height: 4px; }
+.tbl-wrap::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+table.data { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.data th {
+  font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted2);
+  padding: 0 12px 10px; text-align: right; border-bottom: 1px solid var(--border2);
+  position: sticky; top: 0; background: var(--surface);
+}
+table.data th:first-child { text-align: left; }
+table.data td {
+  padding: 8px 12px; border-bottom: 1px solid var(--border);
+  font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted2); text-align: right;
+}
+table.data td:first-child { text-align: left; color: var(--text); font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 600; }
+table.data tr:last-child td { border-bottom: none; }
+table.data tr:hover td { background: var(--surface2); }
+
+/* SEARCH */
+.search-bar {
+  width: 100%; padding: 9px 14px; background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: 8px; color: var(--text); font-family: 'DM Mono', monospace; font-size: 13px;
+  outline: none; margin-bottom: 14px; transition: border-color 0.15s;
+}
+.search-bar:focus { border-color: var(--accent); }
+
+/* DONUT */
+.donut-wrap { display: flex; align-items: center; gap: 20px; }
+.donut-legend { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.legend-row { display: flex; align-items: center; gap: 8px; }
+.legend-dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+.legend-label { font-size: 12px; font-weight: 600; flex: 1; }
+.legend-val { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted2); }
+
+/* SCROLL LIST */
+.scroll-list { max-height: 380px; overflow-y: auto; }
+.scroll-list::-webkit-scrollbar { width: 4px; }
+.scroll-list::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+/* FILTER ROW */
+.filter-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.filter-btn {
+  font-family: 'DM Mono', monospace; font-size: 11px; padding: 5px 12px;
+  border-radius: 20px; border: 1px solid var(--border2); background: transparent;
+  color: var(--muted2); cursor: pointer; transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--text); }
+.filter-btn.active { background: var(--accent); color: #0e0f11; border-color: transparent; font-weight: 500; }
+
+.empty { text-align: center; padding: 40px; color: var(--muted2);
+  font-family: 'DM Mono', monospace; font-size: 13px; }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: 16px; width: 100%; max-width: 640px;
+  max-height: 85vh; display: flex; flex-direction: column;
+  transform: translateY(12px); transition: transform 0.2s;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 20px 22px; border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.modal-avatar {
+  width: 42px; height: 42px; border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; font-size: 14px;
+  font-weight: 700; flex-shrink: 0;
+}
+.modal-title { flex: 1; }
+.modal-title h3 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 3px; }
+.modal-title p { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--muted2); }
+.modal-close {
+  width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border2);
+  background: transparent; color: var(--muted2); font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: all 0.15s;
+}
+.modal-close:hover { border-color: var(--text); color: var(--text); }
+.modal-kpis {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px; padding: 16px 22px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.modal-kpi { background: var(--surface2); border-radius: 9px; padding: 10px 12px; }
+.modal-kpi .lbl { font-size: 9px; font-family: 'DM Mono', monospace; color: var(--muted2);
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+.modal-kpi .val { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.modal-body { overflow-y: auto; flex: 1; padding: 16px 22px 22px; }
+.modal-body::-webkit-scrollbar { width: 4px; }
+.modal-body::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+.modal-section-title {
+  font-size: 10px; font-family: 'DM Mono', monospace; color: var(--muted2);
+  text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 12px;
+}
+.visit-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 0; border-bottom: 1px solid var(--border);
+}
+.visit-row:last-child { border-bottom: none; }
+.visit-date { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500;
+  color: var(--text); width: 75px; flex-shrink: 0; }
+.visit-svcs { flex: 1; font-size: 12px; color: var(--muted2); min-width: 0; }
+.visit-svc-tag {
+  display: inline-block; font-size: 10px; font-family: 'DM Mono', monospace;
+  background: var(--surface2); border: 1px solid var(--border2);
+  padding: 2px 7px; border-radius: 5px; margin: 2px 3px 2px 0;
+}
+.visit-mdp { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted2);
+  flex-shrink: 0; text-align: right; }
+.visit-monto { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500;
+  color: var(--text); flex-shrink: 0; text-align: right; width: 80px; }
+.cname-link {
+  cursor: pointer; text-decoration: none; color: inherit;
+  transition: color 0.15s;
+}
+.cname-link:hover { color: var(--accent); }
+
+/* ── PERIOD PICKER ─────────────────────────────────────── */
+.period-picker{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 28px;
+  border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:61px;z-index:90}
+.pp-btn{font-family:'DM Mono',monospace;font-size:11px;padding:5px 12px;border-radius:20px;
+  border:1px solid var(--border2);background:transparent;color:var(--muted2);
+  cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.pp-btn:hover{border-color:var(--accent);color:var(--text)}
+.pp-btn.active{background:var(--accent);color:#0e0f11;border-color:transparent;font-weight:500}
+.pp-sep{width:1px;height:18px;background:var(--border2);margin:0 2px}
+.pp-date{font-family:'DM Mono',monospace;font-size:11px;padding:5px 10px;
+  background:var(--surface2);border:1px solid var(--border2);color:var(--text);
+  border-radius:7px;outline:none;cursor:pointer;transition:border-color 0.15s}
+.pp-date:focus{border-color:var(--accent)}
+.pp-date::-webkit-calendar-picker-indicator{filter:invert(0.6)}
+.pp-label{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);white-space:nowrap}
+.pp-range-display{font-size:11px;font-family:'DM Mono',monospace;color:var(--muted2);
+  margin-left:auto;white-space:nowrap}
+.pp-range-display b{color:var(--accent)}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    <h1>Insights Clientes</h1>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <span class="header-tag" id="header-tag" style="display:none"></span>
+    <button class="btn-sm" id="btn-reimport" style="display:none" onclick="showUpload()">↑ Reimportar</button>
+  </div>
+</header>
+    <!-- PERIOD PICKER -->
+    <div class="period-picker" id="period-picker" style="display:none">
+      <button class="pp-btn" id="pp-todo"  onclick="setPeriod('todo',this)">Todo</button>
+      <button class="pp-btn" id="pp-3m"    onclick="setPeriod('3m',this)">3 meses</button>
+      <button class="pp-btn" id="pp-prev"  onclick="setPeriod('prev',this)">Mes anterior</button>
+      <button class="pp-btn" id="pp-cur"   onclick="setPeriod('cur',this)">Este mes</button>
+      <div class="pp-sep"></div>
+      <span class="pp-label">Desde</span>
+      <input type="date" class="pp-date" id="pp-from" onchange="setPeriod('custom',null)">
+      <span class="pp-label">Hasta</span>
+      <input type="date" class="pp-date" id="pp-to"   onchange="setPeriod('custom',null)">
+      <div class="pp-range-display" id="pp-display"></div>
+    </div>
+
+<!-- UPLOAD -->
+<div id="upload-screen">
+  <div class="upload-title">
+    <h2>Insights de Clientes</h2>
+    <p>Importá los archivos DBF para ver los análisis</p>
+  </div>
+  <div class="upload-grid">
+    <label class="upload-card" id="card-clientes">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('clientes',this)">
+      <div class="uc-icon">👤</div>
+      <div class="uc-name">CLIENTES.DBF</div>
+      <div class="uc-desc">Datos y cumpleaños de clientes</div>
+      <div class="uc-status" id="st-clientes">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-boletas">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('boletas',this)">
+      <div class="uc-icon">📋</div>
+      <div class="uc-name">BOLETAS.DBF</div>
+      <div class="uc-desc">Historial de visitas y montos</div>
+      <div class="uc-status" id="st-boletas">Sin cargar</div>
+    </label>
+  </div>
+  <button class="btn-accent" id="btn-analyze" disabled onclick="analyze()">Ver insights →</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('resumen')">Resumen</div>
+    <div class="tab" onclick="switchTab('rfm')">Segmentación RFM</div>
+    <div class="tab" onclick="switchTab('frecuentes')">Más frecuentes</div>
+    <div class="tab" onclick="switchTab('riesgo')">En riesgo</div>
+    <div class="tab" onclick="switchTab('cumples')">Cumpleaños</div>
+    <div class="tab" onclick="switchTab('todos')">Todos los clientes</div>
+  </div>
+
+  <!-- TAB: RESUMEN -->
+  <div class="tab-content active" id="tab-resumen">
+    <div class="kpi-grid" id="kpi-grid"></div>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title">Segmentación de clientes</div>
+        <div id="seg-bars"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Estado de actividad</div>
+        <div id="risk-bars"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title">Clientes VIP y frecuentes</div>
+        <div class="client-list" id="top-clients"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Próximos cumpleaños (30 días)</div>
+        <div class="scroll-list" id="bday-preview"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: RFM -->
+  <div class="tab-content" id="tab-rfm">
+    <div style="margin-bottom:20px">
+      <p style="font-size:13px;color:var(--muted2);line-height:1.7;max-width:720px">
+        La segmentación <strong style="color:var(--text)">RFM</strong> clasifica cada cliente según
+        <strong style="color:var(--accent)">Recencia</strong> (cuándo fue su última visita),
+        <strong style="color:var(--green)">Frecuencia</strong> (cuántas veces vinieron) y
+        <strong style="color:var(--blue)">Valor monetario</strong> (cuánto gastaron en total).
+        Cada dimensión recibe un puntaje del 1 al 5.
+      </p>
+    </div>
+    <div class="kpi-grid" id="rfm-kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px"></div>
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="panel">
+        <div class="panel-title">Distribución por segmento RFM</div>
+        <div id="rfm-seg-bars"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Mapa de segmentos — Recencia vs Frecuencia</div>
+        <canvas id="rfm-canvas" width="420" height="280" style="width:100%;height:auto"></canvas>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title" style="display:flex;align-items:center;justify-content:space-between">
+        <span>Clientes por segmento RFM</span>
+        <button onclick="exportRFMXLSX()" style="font-family:'DM Mono',monospace;font-size:11px;padding:5px 14px;border-radius:7px;border:1px solid var(--border2);background:var(--surface2);color:var(--accent);cursor:pointer;transition:all 0.15s;font-weight:500" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border2)'">⬇ Exportar XLSX</button>
+      </div>
+      <div class="filter-row" id="rfm-seg-filters"></div>
+      <input type="text" class="search-bar" placeholder="Buscar por nombre..." oninput="filterRFM(this.value)" style="margin-bottom:10px">
+      <div class="tbl-wrap" style="max-height:480px">
+        <table class="data" id="tbl-rfm"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: FRECUENTES -->
+  <div class="tab-content" id="tab-frecuentes">
+    <div class="panel">
+      <div class="panel-title">Clientes más frecuentes — ordenados por visitas</div>
+      <div class="tbl-wrap">
+        <table class="data" id="tbl-frecuentes"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: RIESGO -->
+  <div class="tab-content" id="tab-riesgo">
+    <div style="margin-bottom:16px">
+      <div class="filter-row" id="risk-filters">
+        <button class="filter-btn active" onclick="filterRisk('todos',this)">Todos</button>
+        <button class="filter-btn" onclick="filterRisk('Dormido',this)">Dormidos (&gt;90 días)</button>
+        <button class="filter-btn" onclick="filterRisk('En riesgo',this)">En riesgo (61-90 días)</button>
+        <button class="filter-btn" onclick="filterRisk('Atención',this)">Atención (31-60 días)</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title" id="risk-panel-title">Clientes a recuperar</div>
+      <div class="scroll-list" id="risk-list"></div>
+    </div>
+  </div>
+
+  <!-- TAB: CUMPLES -->
+  <div class="tab-content" id="tab-cumples">
+    <div class="panel">
+      <div class="panel-title">Cumpleaños próximos — próximos 60 días</div>
+      <div class="filter-row" id="bday-month-filters" style="margin-bottom:14px"></div>
+      <div class="scroll-list" id="bday-full"></div>
+    </div>
+  </div>
+
+  <!-- TAB: TODOS -->
+  <div class="tab-content" id="tab-todos">
+    <div class="panel">
+      <div class="panel-title" style="display:flex;align-items:center;justify-content:space-between">
+        <span>Base completa de clientes con historial</span>
+        <button onclick="exportContactsCSV()" style="font-family:'DM Mono',monospace;font-size:11px;padding:5px 14px;border-radius:7px;border:1px solid var(--border2);background:var(--surface2);color:var(--accent);cursor:pointer;transition:all 0.15s;font-weight:500" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border2)'">⬇ Exportar Google Contacts</button>
+      </div>
+      <input type="text" class="search-bar" placeholder="Buscar por nombre o teléfono..." oninput="filterAll(this.value)">
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterAllSeg('todos',this)">Todos</button>
+        <button class="filter-btn" onclick="filterAllSeg('VIP',this)">VIP</button>
+        <button class="filter-btn" onclick="filterAllSeg('Frecuente',this)">Frecuente</button>
+        <button class="filter-btn" onclick="filterAllSeg('Regular',this)">Regular</button>
+        <button class="filter-btn" onclick="filterAllSeg('Nuevo',this)">Nuevo</button>
+      </div>
+      <div class="tbl-wrap" style="max-height:520px">
+        <table class="data" id="tbl-todos"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-avatar" id="modal-avatar"></div>
+      <div class="modal-title">
+        <h3 id="modal-name"></h3>
+        <p id="modal-sub"></p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-kpis" id="modal-kpis"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ── DBF PARSER ─────────────────────────────────────────────
+function parseDBF(buffer) {
+  const view = new DataView(buffer);
+  const numRecords = view.getUint32(4, true);
+  const headerSize = view.getUint16(8, true);
+  const recordSize = view.getUint16(10, true);
+  const fields = [];
+  let off = 32;
+  while (off + 32 <= buffer.byteLength) {
+    if (view.getUint8(off) === 0x0D) break;
+    const nb = new Uint8Array(buffer, off, 11);
+    let name = '';
+    for (let i = 0; i < 11 && nb[i]; i++) name += String.fromCharCode(nb[i]);
+    const type = String.fromCharCode(view.getUint8(off + 11));
+    const length = view.getUint8(off + 16);
+    fields.push({ name, type, length });
+    off += 32;
+  }
+  const dec = new TextDecoder('latin1');
+  const records = [];
+  let rOff = headerSize;
+  for (let i = 0; i < numRecords; i++) {
+    if (rOff >= buffer.byteLength) break;
+    const del = view.getUint8(rOff); rOff++;
+    if (del === 0x2A) { rOff += recordSize - 1; continue; }
+    const rec = {};
+    for (const f of fields) {
+      const raw = new Uint8Array(buffer, rOff, f.length);
+      const s = dec.decode(raw).trim();
+      rOff += f.length;
+      if (f.type === 'N') rec[f.name] = s === '' ? 0 : (parseFloat(s) || 0);
+      else if (f.type === 'D') {
+        if (s.length === 8) rec[f.name] = new Date(+s.slice(0,4), +s.slice(4,6)-1, +s.slice(6,8));
+        else rec[f.name] = null;
+      }
+      else if (f.type === 'L') rec[f.name] = 'TYty'.includes(s[0]);
+      else rec[f.name] = s;
+    }
+    records.push(rec);
+  }
+  return records;
+}
+
+// ── STATE ──────────────────────────────────────────────────
+const FILES = { clientes: null, boletas: null, bs: null, bp: null, emp: null };
+let STATS = [], ALL_STATS = [], BDAYS = [], BOLETAS_BY_CLIENT = {}, RFM_DATA = [];
+let BS_BY_BOL = {}, BP_BY_BOL = {}, EMP_MAP = {};
+let riskFilter = 'todos', segFilter = 'todos', searchQuery = '';
+let rfmSegFilter = 'todos', rfmSearchQ = '';
+
+function loadFile(key, input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    FILES[key] = parseDBF(e.target.result);
+    document.getElementById('card-'+key).classList.add('loaded');
+    document.getElementById('st-'+key).textContent = `✓ ${file.name} (${FILES[key].length} reg.)`;
+    if (FILES.clientes && FILES.boletas) document.getElementById('btn-analyze').disabled = false;
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function showUpload() {
+  document.getElementById('upload-screen').style.display = 'flex';
+  document.getElementById('main').style.display = 'none';
+  document.getElementById('header-tag').style.display = 'none';
+  document.getElementById('btn-reimport').style.display = 'none';
+}
+
+// ── ANALYZE ────────────────────────────────────────────────
+function onPeriodChange() {
+  if (window._BOLETAS_ALL && window._CLI_MAP) analyzeForPeriod(window._BOLETAS_ALL, window._CLI_MAP);
+}
+
+function analyze() {
+  const { clientes, boletas } = FILES;
+
+  // Build client map
+  const cMap = {};
+  for (const c of clientes) cMap[c.ID] = c;
+
+  // Build employee / service / product indexes (independent of period)
+  EMP_MAP = {};
+  if (FILES.emp) for (const e of FILES.emp) EMP_MAP[e.ID] = (e.NOMBRE || e.ID).trim();
+  BS_BY_BOL = {};
+  if (FILES.bs) for (const r of FILES.bs) { if (!BS_BY_BOL[r.ID]) BS_BY_BOL[r.ID] = []; BS_BY_BOL[r.ID].push(r); }
+  BP_BY_BOL = {};
+  if (FILES.bp) for (const r of FILES.bp) { if (!BP_BY_BOL[r.ID]) BP_BY_BOL[r.ID] = []; BP_BY_BOL[r.ID].push(r); }
+
+  // Store globally for re-use on period change
+  window._BOLETAS_ALL = boletas;
+  window._CLI_MAP = cMap;
+
+  document.getElementById('upload-screen').style.display = 'none';
+  document.getElementById('main').style.display = 'block';
+  document.getElementById('header-tag').style.display = '';
+  document.getElementById('btn-reimport').style.display = '';
+
+  // Init period picker — will call onPeriodChange → analyzeForPeriod
+  initPeriodPicker(boletas);
+}
+
+function analyzeForPeriod(boletas, cMap) {
+  // Filter by period + validity
+  const filteredBoletas = boletas.filter(b =>
+    b.FECHA &&
+    !(b.IDDEVOLUCI && b.IDDEVOLUCI.trim() !== '') &&
+    !b.ABIERTA &&
+    inPeriod(b.FECHA)
+  );
+
+  // Use max date in filtered set as reference "today"
+  let todayDate = new Date(2020, 0, 1);
+  for (const b of filteredBoletas) { if (b.FECHA && b.FECHA > todayDate) todayDate = b.FECHA; }
+  if (todayDate.getFullYear() === 2020) todayDate = new Date();
+
+  // Visits per client
+  const visits = {}, montos = {};
+  for (const b of filteredBoletas) {
+    const cid = b.IDCLIENTE;
+    if (!cid || !b.FECHA) continue;
+    const c = cMap[cid];
+    if (!c || (c.NOMAPE || '').toUpperCase().includes('SIN NOMBRE')) continue;
+    if (!visits[cid]) { visits[cid] = []; montos[cid] = 0; }
+    visits[cid].push(b.FECHA);
+    montos[cid] += b.MONTO || 0;
+  }
+
+  // Build stats
+  const stats = [];
+  for (const [cid, vlist] of Object.entries(visits)) {
+    const c = cMap[cid];
+    const n = vlist.length;
+    const last  = new Date(Math.max(...vlist.map(d => d.getTime())));
+    const first = new Date(Math.min(...vlist.map(d => d.getTime())));
+    const daysAgo = Math.round((todayDate - last) / 86400000);
+    const total = montos[cid];
+    const avgTicket = total / n;
+    let avgInterval = null;
+    if (n > 1) avgInterval = Math.round((last - first) / 86400000 / (n - 1));
+    const segment = n >= 5 ? 'VIP' : n >= 3 ? 'Frecuente' : n === 2 ? 'Regular' : 'Nuevo';
+    const risk = daysAgo > 90 ? 'Dormido' : daysAgo > 60 ? 'En riesgo' : daysAgo > 30 ? 'Atención' : 'Activo';
+    stats.push({
+      id: cid,
+      nombre: toTitleCase(c.NOMAPE || `${c.NOMBRE} ${c.APELLIDO}`),
+      rawNombre: toTitleCase(c.NOMBRE || ''),
+      rawApellido: toTitleCase(c.APELLIDO || ''),
+      tel: c.TELEFONO || c.CELULAR || '',
+      visits: n, last, first, daysAgo, total, avgTicket, avgInterval,
+      segment, risk,
+      cumpleDia: c.CUMPLEDIA || 0, cumpleMes: c.CUMPLEMES || 0,
+    });
+  }
+
+  STATS = stats;
+  ALL_STATS = [...stats];
+
+  // Boletas-by-client index for modal (use ALL boletas, not just period, for full history)
+  BOLETAS_BY_CLIENT = {};
+  for (const b of boletas) {
+    const cid = b.IDCLIENTE;
+    if (!cid || !b.FECHA) continue;
+    if (b.IDDEVOLUCI && b.IDDEVOLUCI.trim() !== '') continue;
+    if (b.ABIERTA) continue;
+    const c = cMap[cid];
+    if (!c || (c.NOMAPE || '').toUpperCase().includes('SIN NOMBRE')) continue;
+    if (!BOLETAS_BY_CLIENT[cid]) BOLETAS_BY_CLIENT[cid] = [];
+    BOLETAS_BY_CLIENT[cid].push(b);
+  }
+  for (const cid of Object.keys(BOLETAS_BY_CLIENT)) {
+    BOLETAS_BY_CLIENT[cid].sort((a,b) => b.FECHA - a.FECHA);
+  }
+
+  // Upcoming birthdays (next 60 days)
+  BDAYS = [];
+  for (const s of stats) {
+    if (!s.cumpleDia || !s.cumpleMes) continue;
+    try {
+      let bd = new Date(todayDate.getFullYear(), s.cumpleMes - 1, s.cumpleDia);
+      if (bd < todayDate) bd = new Date(todayDate.getFullYear() + 1, s.cumpleMes - 1, s.cumpleDia);
+      const daysTo = Math.round((bd - todayDate) / 86400000);
+      if (daysTo >= 0 && daysTo <= 60) BDAYS.push({ ...s, bd, daysTo });
+    } catch(e) {}
+  }
+  BDAYS.sort((a,b) => a.daysTo - b.daysTo);
+
+  // Header tag
+  const M=['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const ptxt = PERIOD_FROM
+    ? ` · ${M[PERIOD_FROM.getMonth()+1]} ${PERIOD_FROM.getFullYear()}` +
+      (PERIOD_FROM.getMonth()!==PERIOD_TO.getMonth()||PERIOD_FROM.getFullYear()!==PERIOD_TO.getFullYear()
+        ? `–${M[PERIOD_TO.getMonth()+1]} ${PERIOD_TO.getFullYear()}` : '')
+    : '';
+  document.getElementById('header-tag').textContent = `${ALL_STATS.length} clientes activos${ptxt}`;
+
+  // RFM computation
+  const rScore = r => r<=15?5 : r<=30?4 : r<=60?3 : r<=90?2 : 1;
+  const fScore = f => f>=5?5 : f>=3?4 : f>=2?3 : 1;
+  const mVals = stats.map(s=>s.total).sort((a,b)=>a-b);
+  const qM = p => mVals[Math.min(Math.floor(mVals.length*p/100), mVals.length-1)];
+  const [mp20,mp40,mp60,mp80] = [qM(20),qM(40),qM(60),qM(80)];
+  const mScore = m => m>=mp80?5 : m>=mp60?4 : m>=mp40?3 : m>=mp20?2 : 1;
+  const rfmSegment = (r,f,m) => {
+    if (r>=4 && f>=4)           return 'Campeón';
+    if (r>=4 && f===3)          return 'Leal en desarrollo';
+    if (r>=4 && f===1 && m>=4)  return 'Potencial VIP';
+    if (r>=4 && f<=1)           return 'Nuevo';
+    if (r===3 && f>=3)          return 'Leal';
+    if (r===3)                  return 'Necesita atención';
+    if (r<=2 && (f>=3||m>=4))   return 'En riesgo';
+    if (r===2)                  return 'Hibernando';
+    return 'Perdido';
+  };
+  RFM_DATA = stats.map(s => {
+    const rSc = rScore(s.daysAgo), fSc = fScore(s.visits), mSc = mScore(s.total);
+    return { ...s, rSc, fSc, mSc, rfmScore: rSc+fSc+mSc, rfmSegment: rfmSegment(rSc,fSc,mSc) };
+  });
+
+  renderAll();
+}
+
+// ── RENDER ALL ─────────────────────────────────────────────
+function renderAll() {
+  renderKPIs();
+  renderSegBars();
+  renderRiskBars();
+  renderTopClients();
+  renderBdayPreview();
+  renderFrecuentes();
+  renderRiskList();
+  renderBdayFull();
+  renderTodos();
+  renderRFM();
+}
+
+// ── KPIs ───────────────────────────────────────────────────
+function renderKPIs() {
+  const s = STATS;
+  const total = s.length;
+  const activos  = s.filter(x => x.risk === 'Activo').length;
+  const dormidos = s.filter(x => x.risk === 'Dormido').length;
+  const vip      = s.filter(x => x.segment === 'VIP' || x.segment === 'Frecuente').length;
+  const totalRev = s.reduce((a,x) => a+x.total, 0);
+  const avgTicket = totalRev / s.reduce((a,x) => a+x.visits, 0);
+
+  document.getElementById('kpi-grid').innerHTML = `
+    <div class="kpi"><div class="kpi-lbl">Total clientes</div><div class="kpi-val">${total}</div><div class="kpi-sub">con historial</div></div>
+    <div class="kpi"><div class="kpi-lbl">Activos</div><div class="kpi-val" style="color:var(--green)">${activos}</div><div class="kpi-sub">últimos 30 días</div></div>
+    <div class="kpi"><div class="kpi-lbl">Dormidos</div><div class="kpi-val" style="color:var(--red)">${dormidos}</div><div class="kpi-sub">más de 90 días</div></div>
+    <div class="kpi"><div class="kpi-lbl">VIP + Frecuentes</div><div class="kpi-val" style="color:var(--accent)">${vip}</div><div class="kpi-sub">3+ visitas</div></div>
+    <div class="kpi"><div class="kpi-lbl">Ticket promedio</div><div class="kpi-val" style="font-size:20px">${formatP(avgTicket)}</div><div class="kpi-sub">por visita</div></div>
+  `;
+}
+
+// ── SEGMENT BARS ───────────────────────────────────────────
+function renderSegBars() {
+  const segs = [
+    { key: 'VIP',       label: 'VIP',       color: 'var(--accent)',  desc: '5+ visitas' },
+    { key: 'Frecuente', label: 'Frecuente', color: 'var(--green)',   desc: '3-4 visitas' },
+    { key: 'Regular',   label: 'Regular',   color: 'var(--blue)',    desc: '2 visitas' },
+    { key: 'Nuevo',     label: 'Nuevo',     color: 'var(--muted2)',  desc: '1 visita' },
+  ];
+  const total = STATS.length;
+  let html = '';
+  for (const seg of segs) {
+    const cnt = STATS.filter(s => s.segment === seg.key).length;
+    const pct = (cnt / total * 100).toFixed(1);
+    html += `<div class="seg-row">
+      <div class="seg-header">
+        <span class="seg-name">${seg.label} <span style="font-size:10px;color:var(--muted2);font-family:'DM Mono',monospace;font-weight:400">${seg.desc}</span></span>
+        <span class="seg-info">${cnt} · ${pct}%</span>
+      </div>
+      <div class="seg-track"><div class="seg-fill" style="width:${pct}%;background:${seg.color}"></div></div>
+    </div>`;
+  }
+  document.getElementById('seg-bars').innerHTML = html;
+}
+
+// ── RISK BARS ──────────────────────────────────────────────
+function renderRiskBars() {
+  const risks = [
+    { key: 'Activo',    label: 'Activo',     color: 'var(--green)',  desc: '0-30 días' },
+    { key: 'Atención',  label: 'Atención',   color: 'var(--purple)', desc: '31-60 días' },
+    { key: 'En riesgo', label: 'En riesgo',  color: 'var(--amber)',  desc: '61-90 días' },
+    { key: 'Dormido',   label: 'Dormido',    color: 'var(--red)',    desc: '+90 días' },
+  ];
+  const total = STATS.length;
+  let html = '';
+  for (const r of risks) {
+    const cnt = STATS.filter(s => s.risk === r.key).length;
+    const pct = (cnt / total * 100).toFixed(1);
+    html += `<div class="seg-row">
+      <div class="seg-header">
+        <span class="seg-name">${r.label} <span style="font-size:10px;color:var(--muted2);font-family:'DM Mono',monospace;font-weight:400">${r.desc}</span></span>
+        <span class="seg-info">${cnt} · ${pct}%</span>
+      </div>
+      <div class="seg-track"><div class="seg-fill" style="width:${pct}%;background:${r.color}"></div></div>
+    </div>`;
+  }
+  document.getElementById('risk-bars').innerHTML = html;
+}
+
+// ── TOP CLIENTS ────────────────────────────────────────────
+function renderTopClients() {
+  const top = [...STATS]
+    .filter(s => s.segment === 'VIP' || s.segment === 'Frecuente')
+    .sort((a,b) => b.visits - a.visits || b.total - a.total)
+    .slice(0, 8);
+  document.getElementById('top-clients').innerHTML = top.map(s => clientRow(s, true)).join('') || '<div class="empty">Sin datos</div>';
+}
+
+// ── BDAY PREVIEW ───────────────────────────────────────────
+function renderBdayPreview() {
+  const items = BDAYS.slice(0, 8);
+  document.getElementById('bday-preview').innerHTML = items.length
+    ? items.map(s => bdayRow(s)).join('')
+    : '<div class="empty">Sin cumpleaños en los próximos 30 días</div>';
+}
+
+// ── FRECUENTES ─────────────────────────────────────────────
+function renderFrecuentes() {
+  const sorted = [...STATS].sort((a,b) => b.visits - a.visits || b.total - a.total);
+  const rows = sorted.map((s,i) => `<tr>
+    <td><span style="color:var(--muted2);font-size:11px;margin-right:8px">${i+1}</span><span class="cname-link" onclick="openModal('${s.id}')">${s.nombre}</span></td>
+    <td>${segBadge(s.segment)}</td>
+    <td>${s.visits}</td>
+    <td>${formatP(s.total)}</td>
+    <td>${formatP(s.avgTicket)}</td>
+    <td>${s.avgInterval ? s.avgInterval + ' días' : '—'}</td>
+    <td>${formatDate(s.last)}</td>
+    <td>${s.daysAgo}</td>
+    <td style="color:var(--muted2)">${s.tel || '—'}</td>
+  </tr>`).join('');
+  document.getElementById('tbl-frecuentes').innerHTML = `
+    <thead><tr>
+      <th style="text-align:left">Nombre</th><th style="text-align:left">Segmento</th>
+      <th>Visitas</th><th>Total $</th><th>Ticket prom.</th>
+      <th>Frec. prom.</th><th>Última visita</th><th>Días</th><th>Teléfono</th>
+    </tr></thead><tbody>${rows}</tbody>`;
+}
+
+// ── RISK LIST ──────────────────────────────────────────────
+function renderRiskList() {
+  const filtered = riskFilter === 'todos'
+    ? STATS.filter(s => s.risk !== 'Activo')
+    : STATS.filter(s => s.risk === riskFilter);
+  const sorted = [...filtered].sort((a,b) => b.daysAgo - a.daysAgo);
+  document.getElementById('risk-panel-title').textContent =
+    `${sorted.length} cliente${sorted.length!==1?'s':''} · ${riskFilter === 'todos' ? 'en atención, riesgo o dormidos' : riskFilter.toLowerCase()}`;
+  document.getElementById('risk-list').innerHTML = sorted.length
+    ? sorted.map(s => clientRow(s, false, true)).join('')
+    : '<div class="empty">Sin clientes en esta categoría</div>';
+}
+
+function filterRisk(key, btn) {
+  riskFilter = key;
+  document.querySelectorAll('#risk-filters .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderRiskList();
+}
+
+// ── BDAY FULL ──────────────────────────────────────────────
+function renderBdayFull() {
+  // Month filter buttons
+  const months = ['Abr','May'];
+  const MESES = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const bdays60 = BDAYS; // already filtered to 60 days
+  document.getElementById('bday-full').innerHTML = bdays60.length
+    ? bdays60.map(s => bdayRow(s, true)).join('')
+    : '<div class="empty">Sin cumpleaños en los próximos 60 días</div>';
+}
+
+// ── ALL CLIENTS ────────────────────────────────────────────
+let allSearchQ = '', allSegF = 'todos';
+function renderTodos() {
+  let filtered = ALL_STATS;
+  if (allSegF !== 'todos') filtered = filtered.filter(s => s.segment === allSegF);
+  if (allSearchQ) {
+    const q = allSearchQ.toLowerCase();
+    filtered = filtered.filter(s =>
+      s.nombre.toLowerCase().includes(q) || (s.tel || '').includes(q)
+    );
+  }
+  filtered = [...filtered].sort((a,b) => a.nombre.localeCompare(b.nombre, 'es'));
+  const rows = filtered.map(s => `<tr>
+    <td><span class="cname-link" onclick="openModal('${s.id}')">${s.nombre}</span></td>
+    <td style="text-align:left">${segBadge(s.segment)}</td>
+    <td style="text-align:left">${riskBadge(s.risk)}</td>
+    <td>${s.visits}</td>
+    <td>${formatP(s.total)}</td>
+    <td>${formatP(s.avgTicket)}</td>
+    <td>${formatDate(s.last)}</td>
+    <td>${s.daysAgo}</td>
+    <td style="color:var(--muted2)">${s.tel || '—'}</td>
+  </tr>`).join('');
+  document.getElementById('tbl-todos').innerHTML = `
+    <thead><tr>
+      <th style="text-align:left">Nombre</th>
+      <th style="text-align:left">Segmento</th>
+      <th style="text-align:left">Estado</th>
+      <th>Visitas</th><th>Total $</th><th>Ticket</th>
+      <th>Última visita</th><th>Días</th><th>Teléfono</th>
+    </tr></thead><tbody>${rows || '<tr><td colspan="9" style="text-align:center;padding:32px;color:var(--muted2)">Sin resultados</td></tr>'}</tbody>`;
+}
+function filterAll(q) { allSearchQ = q; renderTodos(); }
+function filterAllSeg(seg, btn) {
+  allSegF = seg;
+  document.querySelectorAll('#tab-todos .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTodos();
+}
+
+// ── EXPORT GOOGLE CONTACTS CSV ─────────────────────────────
+function exportContactsCSV() {
+  if (!ALL_STATS.length) { alert('No hay datos para exportar.'); return; }
+
+  const MESES_PAD = ['','01','02','03','04','05','06','07','08','09','10','11','12'];
+  const headers = ['First Name','Last Name','Phone 1 - Type','Phone 1 - Value','Birthday'];
+
+  const rows = ALL_STATS.map(s => {
+    let first = s.rawNombre || '';
+    let last  = s.rawApellido || '';
+    if (!first && !last && s.nombre) {
+      const parts = s.nombre.trim().split(' ');
+      last  = parts.pop() || '';
+      first = parts.join(' ') || last;
+      last  = parts.length ? last : '';
+    }
+    const phone = s.tel || '';
+    let birthday = '';
+    if (s.cumpleDia && s.cumpleMes) {
+      const d = String(s.cumpleDia).padStart(2, '0');
+      const m = MESES_PAD[s.cumpleMes] || '';
+      if (m) birthday = `--${m}-${d}`;
+    }
+    return [first, last, 'Mobile', phone, birthday];
+  });
+
+  const esc = v => `"${String(v).replace(/"/g, '""')}"`;
+  const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(esc).join(',')).join('\r\n');
+
+  // Download via <a> with data URI — works without popups or blob URLs
+  const uri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  const a = document.createElement('a');
+  a.href = uri;
+  a.download = 'contactos_salon.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+// ── RFM ────────────────────────────────────────────────────
+const RFM_SEGS = [
+  { key: 'Campeón',           color: '#c8f050', desc: 'Recientes, frecuentes y de alto valor' },
+  { key: 'Leal en desarrollo',color: '#3ddc84', desc: 'Recientes con frecuencia creciente' },
+  { key: 'Potencial VIP',     color: '#2dd4bf', desc: 'Recientes, alto gasto, poca frecuencia' },
+  { key: 'Nuevo',             color: '#5b9cf6', desc: 'Primera o segunda visita reciente' },
+  { key: 'Leal',              color: '#a78bfa', desc: 'Frecuentes pero menos recientes' },
+  { key: 'Necesita atención', color: '#f5a623', desc: 'Frecuencia media, recencia media' },
+  { key: 'En riesgo',         color: '#fb923c', desc: 'Fueron frecuentes pero no vuelven' },
+  { key: 'Hibernando',        color: '#94a3b8', desc: 'Sin visitas recientes, baja frecuencia' },
+  { key: 'Perdido',           color: '#ff6b6b', desc: 'Muy tiempo sin visitar, difíciles de recuperar' },
+];
+
+function renderRFM() {
+  const data = RFM_DATA;
+  const total = data.length;
+
+  // KPIs
+  const champions = data.filter(d => d.rfmSegment === 'Campeón');
+  const atRisk    = data.filter(d => ['En riesgo','Perdido'].includes(d.rfmSegment));
+  const avgScore  = data.reduce((s,d) => s+d.rfmScore, 0) / total;
+  document.getElementById('rfm-kpi-grid').innerHTML = `
+    <div class="kpi"><div class="kpi-lbl">Score RFM promedio</div>
+      <div class="kpi-val" style="color:var(--accent)">${avgScore.toFixed(1)}<span style="font-size:14px;color:var(--muted2)">/15</span></div>
+      <div class="kpi-sub">máximo posible: 15</div></div>
+    <div class="kpi"><div class="kpi-lbl">Campeones</div>
+      <div class="kpi-val" style="color:#c8f050">${champions.length}</div>
+      <div class="kpi-sub">${(champions.length/total*100).toFixed(1)}% del total</div></div>
+    <div class="kpi"><div class="kpi-lbl">En riesgo + Perdidos</div>
+      <div class="kpi-val" style="color:var(--red)">${atRisk.length}</div>
+      <div class="kpi-sub">${(atRisk.length/total*100).toFixed(1)}% del total</div></div>
+  `;
+
+  // Segment bars
+  let barsHtml = '';
+  for (const seg of RFM_SEGS) {
+    const cnt = data.filter(d => d.rfmSegment === seg.key).length;
+    if (!cnt) continue;
+    const pct = (cnt/total*100).toFixed(1);
+    barsHtml += `<div class="seg-row">
+      <div class="seg-header">
+        <span class="seg-name" style="display:flex;align-items:center;gap:7px">
+          <span style="width:8px;height:8px;border-radius:2px;background:${seg.color};flex-shrink:0;display:inline-block"></span>
+          ${seg.key}
+          <span style="font-size:10px;color:var(--muted2);font-family:'DM Mono',monospace;font-weight:400">${seg.desc}</span>
+        </span>
+        <span class="seg-info">${cnt} · ${pct}%</span>
+      </div>
+      <div class="seg-track"><div class="seg-fill" style="width:${pct}%;background:${seg.color}"></div></div>
+    </div>`;
+  }
+  document.getElementById('rfm-seg-bars').innerHTML = barsHtml;
+
+  // Canvas bubble chart: R score (x) vs F score (y), sized by M score, colored by segment
+  drawRFMCanvas(data);
+
+  // Filter buttons
+  const counts = {};
+  for (const d of data) counts[d.rfmSegment] = (counts[d.rfmSegment]||0)+1;
+  let filterHtml = `<button class="filter-btn ${rfmSegFilter==='todos'?'active':''}" onclick="setRFMFilter('todos',this)">Todos (${total})</button>`;
+  for (const seg of RFM_SEGS) {
+    const cnt = counts[seg.key] || 0;
+    if (!cnt) continue;
+    filterHtml += `<button class="filter-btn ${rfmSegFilter===seg.key?'active':''}"
+      onclick="setRFMFilter('${seg.key}',this)"
+      style="${rfmSegFilter===seg.key?`background:${seg.color};color:#0e0f11;border-color:transparent`:''}"
+    >${seg.key} (${cnt})</button>`;
+  }
+  document.getElementById('rfm-seg-filters').innerHTML = filterHtml;
+
+  renderRFMTable();
+}
+
+function drawRFMCanvas(data) {
+  const canvas = document.getElementById('rfm-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  const PAD = { l:44, r:16, t:16, b:36 };
+  const cW = W - PAD.l - PAD.r;
+  const cH = H - PAD.t - PAD.b;
+
+  // Grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+  ctx.lineWidth = 1;
+  for (let i=1; i<=5; i++) {
+    const x = PAD.l + (i-1) * cW/4;
+    const y = PAD.t + (5-i) * cH/4;
+    ctx.beginPath(); ctx.moveTo(x, PAD.t); ctx.lineTo(x, PAD.t+cH); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(PAD.l, y); ctx.lineTo(PAD.l+cW, y); ctx.stroke();
+  }
+
+  // Axis labels
+  ctx.fillStyle = 'rgba(136,143,154,0.8)';
+  ctx.font = '10px DM Mono, monospace';
+  ctx.textAlign = 'center';
+  const rLabels = ['Perdido','Antiguo','Medio','Reciente','Muy rec.'];
+  for (let i=0; i<5; i++) {
+    const x = PAD.l + i * cW/4;
+    ctx.fillText(rLabels[i], x, H-6);
+  }
+  ctx.textAlign = 'right';
+  const fLabels = ['1x','2x','3-4x','3-4x','5x+'];
+  for (let i=0; i<5; i++) {
+    const y = PAD.t + (4-i)*cH/4 + 4;
+    ctx.fillText(fLabels[i], PAD.l-6, y);
+  }
+
+  // Axis titles
+  ctx.fillStyle = 'rgba(136,143,154,0.6)';
+  ctx.font = '9px DM Mono, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('← RECENCIA →', PAD.l + cW/2, H-0);
+  ctx.save(); ctx.translate(10, PAD.t + cH/2);
+  ctx.rotate(-Math.PI/2); ctx.fillText('← FRECUENCIA →', 0, 0); ctx.restore();
+
+  // Aggregate: count + avg M per (rSc, fSc) cell
+  const cells = {};
+  for (const d of data) {
+    const k = `${d.rSc}_${d.fSc}`;
+    if (!cells[k]) cells[k] = { rSc:d.rSc, fSc:d.fSc, cnt:0, mSum:0, seg:d.rfmSegment };
+    cells[k].cnt++;
+    cells[k].mSum += d.mSc;
+  }
+
+  const segColorMap = {};
+  for (const s of RFM_SEGS) segColorMap[s.key] = s.color;
+
+  const maxCnt = Math.max(...Object.values(cells).map(c=>c.cnt));
+  for (const cell of Object.values(cells)) {
+    const x = PAD.l + (cell.rSc-1) * cW/4;
+    const y = PAD.t + (5-cell.fSc) * cH/4;
+    const r = 6 + (cell.cnt/maxCnt) * 22;
+    const col = segColorMap[cell.seg] || '#888';
+
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI*2);
+    ctx.fillStyle = col + '33';
+    ctx.fill();
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = col;
+    ctx.font = `bold ${r>14?11:9}px DM Mono, monospace`;
+    ctx.textAlign = 'center';
+    ctx.fillText(cell.cnt, x, y+4);
+  }
+}
+
+function renderRFMTable() {
+  let filtered = RFM_DATA;
+  if (rfmSegFilter !== 'todos') filtered = filtered.filter(d => d.rfmSegment === rfmSegFilter);
+  if (rfmSearchQ) {
+    const q = rfmSearchQ.toLowerCase();
+    filtered = filtered.filter(d => d.nombre.toLowerCase().includes(q));
+  }
+  filtered = [...filtered].sort((a,b) => b.rfmScore - a.rfmScore || b.total - a.total);
+
+  const segCol = RFM_SEGS.reduce((o,s)=>(o[s.key]=s.color,o),{});
+
+  const scoreBar = (sc, col) => {
+    const bars = Array.from({length:5},(_,i) =>
+      `<span style="display:inline-block;width:7px;height:10px;border-radius:2px;margin-right:2px;background:${i<sc?col:'rgba(255,255,255,0.08)'}"></span>`
+    ).join('');
+    return `<span style="display:flex;align-items:center;gap:0">${bars}<span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);margin-left:5px">${sc}</span></span>`;
+  };
+
+  const MESES_ABR = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const fmtBirthday = d => (d.cumpleDia && d.cumpleMes)
+    ? `${String(d.cumpleDia).padStart(2,'0')} ${MESES_ABR[d.cumpleMes]}`
+    : '';
+
+  const rows = filtered.map(d => {
+    const col = segCol[d.rfmSegment] || '#888';
+    const bdStr = fmtBirthday(d);
+    return `<tr>
+      <td>
+        <span class="cname-link" onclick="openModal('${d.id}')">${d.nombre}</span>
+        ${bdStr ? `<span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--amber);margin-left:7px;opacity:0.85">🎂 ${bdStr}</span>` : ''}
+      </td>
+      <td style="text-align:left">
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-family:'DM Mono',monospace;
+          padding:3px 9px;border-radius:20px;background:${col}22;color:${col};font-weight:500">
+          <span style="width:6px;height:6px;border-radius:50%;background:${col};flex-shrink:0"></span>
+          ${d.rfmSegment}
+        </span>
+      </td>
+      <td style="text-align:center"><span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:700;color:${col}">${d.rfmScore}</span></td>
+      <td>${scoreBar(d.rSc, '#c8f050')}</td>
+      <td>${scoreBar(d.fSc, '#3ddc84')}</td>
+      <td>${scoreBar(d.mSc, '#5b9cf6')}</td>
+      <td>${d.visits}</td>
+      <td>${formatP(d.total)}</td>
+      <td>${d.daysAgo} días</td>
+      <td style="color:var(--muted2)">${d.tel || '—'}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('tbl-rfm').innerHTML = `
+    <thead><tr>
+      <th style="text-align:left">Cliente</th>
+      <th style="text-align:left">Segmento</th>
+      <th style="text-align:center">Score</th>
+      <th style="text-align:left">R (recencia)</th>
+      <th style="text-align:left">F (frecuencia)</th>
+      <th style="text-align:left">M (valor)</th>
+      <th>Visitas</th>
+      <th>Total $</th>
+      <th>Última</th>
+      <th>Teléfono</th>
+    </tr></thead>
+    <tbody>${rows || '<tr><td colspan="10" style="text-align:center;padding:32px;color:var(--muted2)">Sin resultados</td></tr>'}</tbody>`;
+}
+
+function setRFMFilter(seg, btn) {
+  rfmSegFilter = seg;
+  // Refresh buttons with correct colors
+  renderRFM();
+}
+
+function filterRFM(q) {
+  rfmSearchQ = q;
+  renderRFMTable();
+}
+
+// ── EXPORT RFM XLSX ────────────────────────────────────────
+function exportRFMXLSX() {
+  if (!RFM_DATA.length) { alert('No hay datos RFM para exportar.'); return; }
+
+  const SHEET_MAP = {
+    'Campeón':            'rfmCampeon',
+    'Leal en desarrollo': 'rfmLealDesarrollo',
+    'Potencial VIP':      'rfmPotencialVIP',
+    'Nuevo':              'rfmNuevo',
+    'Leal':               'rfmLeal',
+    'Necesita atención':  'rfmNecesitaAtencion',
+    'En riesgo':          'rfmEnRiesgo',
+    'Hibernando':         'rfmHibernando',
+    'Perdido':            'rfmPerdido',
+  };
+  const HEADERS = ['Cliente', 'Cumpleaños', 'Segmento', 'Score', 'Días última visita', 'Teléfono'];
+  const SEG_ORDER = Object.keys(SHEET_MAP);
+
+  // ── Build XLSX using SpreadsheetML (no external library needed) ──
+  const xmlEsc = s => String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+
+  const MESES_ABR_XLS = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const fmtBd = d => (d.cumpleDia && d.cumpleMes)
+    ? `${String(d.cumpleDia).padStart(2,'0')} ${MESES_ABR_XLS[d.cumpleMes]}`
+    : '';
+
+  function makeSheet(rows) {
+    // rows: array of arrays (header + data)
+    const colWidths = [30, 12, 22, 8, 20, 18];
+    let xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    xml += '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+    xml += '<cols>' + colWidths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('') + '</cols>';
+    xml += '<sheetData>';
+    rows.forEach((row, ri) => {
+      xml += `<row r="${ri+1}">`;
+      row.forEach((cell, ci) => {
+        const col = String.fromCharCode(65 + ci);
+        const addr = `${col}${ri+1}`;
+        const isNum = typeof cell === 'number';
+        if (isNum) {
+          xml += `<c r="${addr}" t="n"><v>${cell}</v></c>`;
+        } else {
+          xml += `<c r="${addr}" t="inlineStr"><is><t>${xmlEsc(cell ?? '')}</t></is></c>`;
+        }
+      });
+      xml += '</row>';
+    });
+    xml += '</sheetData></worksheet>';
+    return xml;
+  }
+
+  // Collect sheets
+  const sheets = [];
+  for (const seg of SEG_ORDER) {
+    const sheetName = SHEET_MAP[seg];
+    const rows = RFM_DATA
+      .filter(d => d.rfmSegment === seg)
+      .sort((a, b) => b.daysAgo - a.daysAgo)
+      .map(d => [d.nombre, fmtBd(d), d.rfmSegment, d.rfmScore, d.daysAgo, d.tel || '']);
+    sheets.push({ name: sheetName, xml: makeSheet([HEADERS, ...rows]) });
+  }
+
+  // ── Assemble ZIP (XLSX = ZIP of XML files) ──
+  // Use a minimal ZIP builder (no dependency)
+  function strToUint8(str) {
+    const buf = new Uint8Array(str.length);
+    for (let i = 0; i < str.length; i++) buf[i] = str.charCodeAt(i) & 0xff;
+    return buf;
+  }
+  function utf8Encode(str) {
+    return new TextEncoder().encode(str);
+  }
+  function crc32(buf) {
+    const table = crc32.t || (crc32.t = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let j = 0; j < 8; j++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c;
+      }
+      return t;
+    })());
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < buf.length; i++) c = table[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function u32le(n) { const b=new Uint8Array(4); new DataView(b.buffer).setUint32(0,n,true); return b; }
+  function u16le(n) { const b=new Uint8Array(2); new DataView(b.buffer).setUint16(0,n,true); return b; }
+
+  function zipEntry(name, data) {
+    const nameBytes = utf8Encode(name);
+    const crc = crc32(data);
+    const local = new Uint8Array([
+      0x50,0x4B,0x03,0x04, // sig
+      20,0,                 // version
+      0,8,                  // flags (UTF-8)
+      0,0,                  // compression: stored
+      0,0,0,0,              // mod time/date
+      ...u32le(crc),
+      ...u32le(data.length),
+      ...u32le(data.length),
+      ...u16le(nameBytes.length),
+      0,0,                  // extra len
+      ...nameBytes,
+    ]);
+    return { local, data, nameBytes, crc, size: data.length };
+  }
+
+  function buildZip(files) {
+    const entries = files.map(f => zipEntry(f.name, f.data));
+    const parts = [];
+    const offsets = [];
+    let offset = 0;
+    for (const e of entries) {
+      offsets.push(offset);
+      parts.push(e.local, e.data);
+      offset += e.local.length + e.data.length;
+    }
+    // Central directory
+    const cds = [];
+    entries.forEach((e, i) => {
+      const cd = new Uint8Array([
+        0x50,0x4B,0x01,0x02, // sig
+        20,0, 20,0,          // versions
+        0,8,                  // flags
+        0,0, 0,0,0,0,         // compression, mod
+        ...u32le(e.crc),
+        ...u32le(e.size),
+        ...u32le(e.size),
+        ...u16le(e.nameBytes.length),
+        0,0, 0,0, 0,0,        // extra, comment, disk
+        0,0, 0,0,0,0,0,0,    // attrs
+        ...u32le(offsets[i]),
+        ...e.nameBytes,
+      ]);
+      cds.push(cd);
+    });
+    const cdBytes = cds.reduce((a,b)=>a+b.length,0);
+    const eocd = new Uint8Array([
+      0x50,0x4B,0x05,0x06, 0,0,0,0,
+      ...u16le(entries.length), ...u16le(entries.length),
+      ...u32le(cdBytes), ...u32le(offset),
+      0,0,
+    ]);
+    const all = [...parts, ...cds, eocd];
+    const total = all.reduce((s,a)=>s+a.length,0);
+    const out = new Uint8Array(total);
+    let pos = 0;
+    for (const a of all) { out.set(a, pos); pos += a.length; }
+    return out;
+  }
+
+  // XLSX file structure
+  const sheetRels = sheets.map((s,i) =>
+    `<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`
+  ).join('');
+
+  const wbXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+  xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheets>${sheets.map((s,i)=>`<sheet name="${xmlEsc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets>
+</workbook>`;
+
+  const files = [
+    { name: '_rels/.rels', data: utf8Encode(
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`) },
+    { name: '[Content_Types].xml', data: utf8Encode(
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}
+</Types>`) },
+    { name: 'xl/_rels/workbook.xml.rels', data: utf8Encode(
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+${sheetRels}
+</Relationships>`) },
+    { name: 'xl/workbook.xml', data: utf8Encode(wbXml) },
+    ...sheets.map((s,i) => ({ name: `xl/worksheets/sheet${i+1}.xml`, data: utf8Encode(s.xml) })),
+  ];
+
+  const zipData = buildZip(files);
+  const today = new Date();
+  const dateStr = `${String(today.getDate()).padStart(2,'0')}-${String(today.getMonth()+1).padStart(2,'0')}-${today.getFullYear()}`;
+  const filename = `RFM_clientes_${dateStr}.xlsx`;
+
+  // Download via in-page overlay (compatible with sandboxed iframes)
+  const b64 = btoa(String.fromCharCode(...zipData));
+  const prev = document.getElementById('_rfm_dl_overlay');
+  if (prev) prev.remove();
+  const ov = document.createElement('div');
+  ov.id = '_rfm_dl_overlay';
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px';
+  ov.innerHTML = `<div style="background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:28px;width:100%;max-width:480px;display:flex;flex-direction:column;gap:16px;text-align:center">
+    <div style="font-size:22px">📊</div>
+    <div style="font-size:15px;font-weight:700;color:var(--text)">Archivo listo para descargar</div>
+    <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--muted2)">${filename}<br>${sheets.length} solapas · ${RFM_DATA.length} clientes</div>
+    <a href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,${b64}"
+       download="${filename}"
+       style="display:block;padding:12px;background:var(--accent);color:#0e0f11;border-radius:9px;font-size:13px;font-weight:700;text-decoration:none"
+       onclick="setTimeout(()=>document.getElementById('_rfm_dl_overlay').remove(),500)">
+      ⬇ Descargar ${filename}
+    </a>
+    <button onclick="document.getElementById('_rfm_dl_overlay').remove()"
+      style="padding:8px;background:transparent;border:1px solid var(--border2);border-radius:8px;color:var(--muted2);font-size:12px;cursor:pointer">Cancelar</button>
+  </div>`;
+  document.body.appendChild(ov);
+}
+
+// ── MODAL ──────────────────────────────────────────────────
+function openModal(cid) {
+  const s = ALL_STATS.find(x => x.id === cid);
+  if (!s) return;
+
+  const colors = ['rgba(200,240,80,0.15)','var(--green-dim)','var(--blue-dim)','var(--purple-dim)','var(--amber-dim)','var(--teal-dim)'];
+  const textColors = ['var(--accent)','var(--green)','var(--blue)','var(--purple)','var(--amber)','var(--teal)'];
+  const ci = s.id.charCodeAt(s.id.length-1) % 6;
+  const initials = s.nombre.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+
+  document.getElementById('modal-avatar').style.background = colors[ci];
+  document.getElementById('modal-avatar').style.color = textColors[ci];
+  document.getElementById('modal-avatar').textContent = initials;
+  document.getElementById('modal-name').textContent = s.nombre;
+  document.getElementById('modal-sub').textContent =
+    [s.tel || null, s.segment, s.risk + ' · última visita ' + formatDate(s.last)].filter(Boolean).join(' · ');
+
+  document.getElementById('modal-kpis').innerHTML = `
+    <div class="modal-kpi"><div class="lbl">Visitas</div><div class="val">${s.visits}</div></div>
+    <div class="modal-kpi"><div class="lbl">Total</div><div class="val" style="font-size:14px">${formatP(s.total)}</div></div>
+    <div class="modal-kpi"><div class="lbl">Ticket prom.</div><div class="val" style="font-size:14px">${formatP(s.avgTicket)}</div></div>
+    <div class="modal-kpi"><div class="lbl">Frec. prom.</div><div class="val" style="font-size:14px">${s.avgInterval ? s.avgInterval+'d' : '—'}</div></div>
+  `;
+
+  // Build visit history
+  const bols = BOLETAS_BY_CLIENT[cid] || [];
+  const MDP_NAMES = { '001':'Efectivo','002':'Débito','003':'Crédito','004':'QR','005':'Transfer','006':'Transfer' };
+
+  let bodyHtml = `<div class="modal-section-title">${bols.length} visita${bols.length!==1?'s':''} registradas</div>`;
+  for (const b of bols) {
+    const dateStr = formatDate(b.FECHA);
+    const caeTag = b.CAE > 0
+      ? `<span style="font-size:9px;color:var(--green);font-family:'DM Mono',monospace;margin-left:6px">CAE ✓</span>`
+      : `<span style="font-size:9px;color:var(--red);font-family:'DM Mono',monospace;margin-left:6px">s/CAE</span>`;
+
+    // Boleta ID (strip leading zeros)
+    const bolId = b.ID ? `<span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted2);margin-left:8px">#${b.ID.replace(/^0+/,'')}</span>` : '';
+
+    // Collect unique employee IDs from BS and BP for this boleta
+    const empIds = new Set();
+    (BS_BY_BOL[b.ID] || []).forEach(r => r.IDEMPLEADO && empIds.add(r.IDEMPLEADO));
+    (BP_BY_BOL[b.ID] || []).forEach(r => r.IDEMPLEADO && empIds.add(r.IDEMPLEADO));
+    const empChips = [...empIds].map(eid => {
+      const name = EMP_MAP[eid] || eid;
+      return `<span style="font-size:9px;font-family:'DM Mono',monospace;padding:1px 8px;border-radius:20px;background:var(--surface3);color:var(--muted2);border:1px solid var(--border2)">${name}</span>`;
+    }).join('');
+
+    bodyHtml += `<div class="visit-row">
+      <div class="visit-date">${dateStr}${caeTag}${bolId}</div>
+      <div class="visit-svcs" id="vsvc-${b.ID}">${empChips || '<span style="color:var(--muted)">—</span>'}</div>
+      <div class="visit-monto">${formatP(b.MONTO)}</div>
+    </div>`;
+  }
+  document.getElementById('modal-body').innerHTML = bodyHtml;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── HELPERS ────────────────────────────────────────────────
+function clientRow(s, showTicket=false, showDays=false) {
+  const initials = s.nombre.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+  const colors = ['rgba(200,240,80,0.15)','var(--green-dim)','var(--blue-dim)','var(--purple-dim)','var(--amber-dim)','var(--teal-dim)'];
+  const textColors = ['var(--accent)','var(--green)','var(--blue)','var(--purple)','var(--amber)','var(--teal)'];
+  const ci = s.id.charCodeAt(s.id.length-1) % 6;
+  return `<div class="client-row">
+    <div class="client-avatar" style="background:${colors[ci]};color:${textColors[ci]}">${initials}</div>
+    <div class="client-info">
+      <div class="client-name"><span class="cname-link" onclick="openModal('${s.id}')">${s.nombre}</span></div>
+      <div class="client-meta">${s.visits} visita${s.visits!==1?'s':''} · ${s.tel || 'sin tel.'}</div>
+    </div>
+    ${showDays ? `<span class="client-badge ${riskClass(s.risk)}">${s.daysAgo}d</span>` : ''}
+    <span class="client-badge ${segClass(s.segment)}">${s.segment}</span>
+    <div class="client-right">
+      <div class="val">${formatP(s.total)}</div>
+      <div class="sub">${showTicket ? 'ticket ~'+formatP(s.avgTicket) : formatDate(s.last)}</div>
+    </div>
+  </div>`;
+}
+
+function bdayRow(s, full=false) {
+  const MESES_ABR = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const dateLabel = `${String(s.cumpleDia).padStart(2,'0')} ${MESES_ABR[s.cumpleMes]}`;
+  const dayLabel  = s.daysTo === 0 ? '¡Hoy!' : s.daysTo === 1 ? 'Mañana' : `en ${s.daysTo}d`;
+  return `<div class="bday-row">
+    <div class="bday-date">${dateLabel}</div>
+    <div class="bday-name">${s.nombre}</div>
+    ${full ? `<div class="bday-tel">${s.tel || '—'}</div>` : ''}
+    <div class="bday-days" style="${s.daysTo<=3?'color:var(--accent)':''}">${dayLabel}</div>
+  </div>`;
+}
+
+function segClass(seg) {
+  return { VIP:'badge-vip', Frecuente:'badge-frec', Regular:'badge-reg', Nuevo:'badge-nuevo' }[seg] || '';
+}
+function riskClass(risk) {
+  return { Dormido:'badge-dormido', 'En riesgo':'badge-riesgo', Atención:'badge-atencion', Activo:'badge-activo' }[risk] || '';
+}
+function segBadge(seg) {
+  return `<span class="client-badge ${segClass(seg)}" style="font-size:10px;padding:2px 8px;border-radius:20px">${seg}</span>`;
+}
+function riskBadge(risk) {
+  return `<span class="client-badge ${riskClass(risk)}" style="font-size:10px;padding:2px 8px;border-radius:20px">${risk}</span>`;
+}
+function formatP(n) {
+  if (!n && n!==0) return '—';
+  return '$' + Math.round(n).toLocaleString('es-AR');
+}
+function formatDate(d) {
+  if (!d) return '—';
+  return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+}
+function toTitleCase(str) {
+  if (!str) return '';
+  return str.toLowerCase().replace(/(?:^|\s)\S/g, c => c.toUpperCase());
+}
+
+function switchTab(name) {
+  const tabs = ['resumen','rfm','frecuentes','riesgo','cumples','todos'];
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', tabs[i] === name));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if (name === 'rfm') drawRFMCanvas(RFM_DATA); // redraw after visibility
+}
+
+// ── SHELL INTEGRATION: receive pre-loaded DBF data from parent ──
+window.addEventListener('message', function(evt) {
+  if (!evt.data || evt.data.type !== 'DBF_DATA') return;
+  const data = evt.data.files;
+  const keys = ['clientes', 'boletas', 'bs', 'bp', 'emp'];
+  let loaded = 0;
+  for (const key of keys) {
+    if (data[key]) {
+      FILES[key] = data[key];
+      loaded++;
+      // Update status badge if present
+      const st = document.getElementById('st-' + key) || document.getElementById('status-' + key);
+      if (st) st.textContent = '✓ ' + data[key].length + ' reg.';
+      const card = document.getElementById('card-' + key);
+      if (card) card.classList.add('loaded');
+    }
+  }
+  if (loaded > 0 && FILES["clientes"] && FILES["boletas"]) {
+    // Hide upload screen and run analysis
+    const up = document.getElementById('upload-screen');
+    if (up) up.style.display = 'none';
+    analyze()
+  }
+});
+// Signal to parent that this module is ready to receive data
+window.addEventListener('load', () => window.parent.postMessage({type:'MODULE_READY'}, '*'));
+
+
+// ── PERIOD PICKER ──────────────────────────────────────────
+let PERIOD_FROM = null, PERIOD_TO = null;
+
+function initPeriodPicker(allBoletas) {
+  const validDates = (allBoletas||[])
+    .filter(b => b.FECHA && !(b.IDDEVOLUCI && b.IDDEVOLUCI.trim() !== '') && !b.ABIERTA)
+    .map(b => b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA))
+    .filter(d => !isNaN(d));
+  if (!validDates.length) return;
+  const minDate = new Date(Math.min(...validDates));
+  const maxDate = new Date(Math.max(...validDates));
+  window._PP_MIN = minDate; window._PP_MAX = maxDate;
+  const lastMonthStart = new Date(maxDate.getFullYear(), maxDate.getMonth(), 1);
+  const lastMonthEnd   = new Date(maxDate.getFullYear(), maxDate.getMonth()+1, 0);
+  const M = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const curBtn = document.getElementById('pp-cur');
+  if (curBtn) curBtn.textContent = `${M[maxDate.getMonth()+1]} ${maxDate.getFullYear()}`;
+  document.querySelectorAll('.pp-btn').forEach(b=>b.classList.remove('active'));
+  if (curBtn) curBtn.classList.add('active');
+  PERIOD_FROM = lastMonthStart; PERIOD_TO = lastMonthEnd;
+  document.getElementById('pp-from').value = fmtDateInput(PERIOD_FROM);
+  document.getElementById('pp-to').value   = fmtDateInput(PERIOD_TO);
+  updatePickerDisplay();
+  document.getElementById('period-picker').style.display = 'flex';
+}
+
+function setPeriod(preset, btn) {
+  const min = window._PP_MIN, max = window._PP_MAX;
+  if (!min) return;
+  if (btn) { document.querySelectorAll('.pp-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  if (preset==='todo') {
+    PERIOD_FROM=min; PERIOD_TO=max;
+  } else if (preset==='3m') {
+    let m=max.getMonth()-2, y=max.getFullYear(); if(m<0){m+=12;y--;}
+    PERIOD_FROM=new Date(y,m,1); PERIOD_TO=max;
+  } else if (preset==='prev') {
+    const pe=new Date(max.getFullYear(),max.getMonth(),0);
+    PERIOD_FROM=new Date(pe.getFullYear(),pe.getMonth(),1); PERIOD_TO=pe;
+  } else if (preset==='cur') {
+    PERIOD_FROM=new Date(max.getFullYear(),max.getMonth(),1); PERIOD_TO=max;
+  } else if (preset==='custom') {
+    const fv=document.getElementById('pp-from').value, tv=document.getElementById('pp-to').value;
+    if(fv) PERIOD_FROM=new Date(fv+'T00:00:00');
+    if(tv) PERIOD_TO=new Date(tv+'T23:59:59');
+    document.querySelectorAll('.pp-btn').forEach(b=>b.classList.remove('active'));
+  }
+  if (preset!=='custom') {
+    document.getElementById('pp-from').value=fmtDateInput(PERIOD_FROM);
+    document.getElementById('pp-to').value=fmtDateInput(PERIOD_TO);
+  }
+  updatePickerDisplay();
+  onPeriodChange();
+}
+
+function updatePickerDisplay() {
+  const el=document.getElementById('pp-display');
+  if(!el||!PERIOD_FROM||!PERIOD_TO) return;
+  const M=['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const fmt=d=>`${d.getDate()} ${M[d.getMonth()+1]} ${d.getFullYear()}`;
+  const f=fmt(PERIOD_FROM), t=fmt(PERIOD_TO);
+  el.innerHTML = f===t ? `<b>${f}</b>` : `<b>${f}</b>&nbsp;→&nbsp;<b>${t}</b>`;
+}
+function fmtDateInput(d){
+  if(!d)return'';
+  return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function inPeriod(fecha){
+  if(!fecha||!PERIOD_FROM||!PERIOD_TO)return false;
+  const d=fecha instanceof Date?fecha:new Date(fecha);
+  return d>=PERIOD_FROM && d<=PERIOD_TO;
+}
+
+</script>
+</body>
+</html>

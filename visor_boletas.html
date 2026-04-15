@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visor de Boletas</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0e0f11;--surface:#16181c;--surface2:#1e2126;--surface3:#252830;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#e8e9eb;--muted:#5c6370;--muted2:#888f9a;
+  --accent:#c8f050;--red:#ff6b6b;--red-dim:rgba(255,107,107,0.12);
+  --amber:#f5a623;--amber-dim:rgba(245,166,35,0.13);
+  --green:#3ddc84;--green-dim:rgba(61,220,132,0.12);
+  --blue:#5b9cf6;--blue-dim:rgba(91,156,246,0.12);
+  --purple:#c084fc;--purple-dim:rgba(192,132,252,0.12);
+  --teal:#2dd4bf;
+}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh}
+
+/* HEADER */
+header{display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:var(--bg);z-index:100;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.logo-dot{width:8px;height:8px;background:var(--accent);border-radius:50%}
+.logo h1{font-size:15px;font-weight:800;letter-spacing:-0.02em}
+.header-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+select,.ctrl{background:var(--surface2);border:1px solid var(--border2);color:var(--text);
+  font-family:'DM Mono',monospace;font-size:12px;padding:6px 11px;border-radius:7px;
+  cursor:pointer;outline:none;transition:border-color 0.15s;white-space:nowrap}
+select:hover,.ctrl:hover{border-color:var(--accent)}
+select option{background:#1e2126}
+.ctrl{font-family:'Syne',sans-serif;font-weight:600;font-size:12px;border:none;
+  background:var(--surface2);border:1px solid var(--border2)}
+.header-stats{display:flex;gap:12px;align-items:center}
+.hstat{font-size:11px;font-family:'DM Mono',monospace;color:var(--muted2);
+  background:var(--surface2);border:1px solid var(--border);padding:4px 10px;border-radius:6px}
+.hstat b{color:var(--text)}
+.search-bar{background:var(--surface2);border:1px solid var(--border2);color:var(--text);
+  font-family:'DM Mono',monospace;font-size:12px;padding:6px 12px;border-radius:7px;
+  outline:none;width:200px;transition:border-color 0.15s}
+.search-bar:focus{border-color:var(--accent)}
+.search-bar::placeholder{color:var(--muted)}
+
+/* UPLOAD */
+#upload-screen{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;min-height:calc(100vh - 61px);gap:28px;padding:40px 20px}
+.upload-title{text-align:center}
+.upload-title h2{font-size:26px;font-weight:800;letter-spacing:-0.03em;margin-bottom:6px}
+.upload-title p{font-size:13px;color:var(--muted2);font-family:'DM Mono',monospace}
+.upload-grid{display:grid;grid-template-columns:repeat(4,185px);gap:10px}
+.upload-card{background:var(--surface);border:1px dashed var(--border2);border-radius:11px;
+  padding:18px 12px;text-align:center;cursor:pointer;transition:all 0.15s;position:relative;overflow:hidden}
+.upload-card:hover{border-color:var(--accent);background:var(--surface2)}
+.upload-card.loaded{border-color:var(--green);border-style:solid}
+.upload-card.opt{border-color:var(--muted)}
+.uc-icon{font-size:20px;margin-bottom:7px}
+.uc-name{font-size:9px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;
+  margin-bottom:3px;font-family:'DM Mono',monospace}
+.uc-desc{font-size:9px;color:var(--muted2);font-family:'DM Mono',monospace;line-height:1.4}
+.uc-opt{font-size:8px;color:var(--amber);background:rgba(245,166,35,0.12);
+  padding:1px 6px;border-radius:20px;display:inline-block;margin-bottom:4px}
+.uc-status{margin-top:7px;font-size:9px;font-family:'DM Mono',monospace;color:var(--muted2)}
+.upload-card.loaded .uc-status{color:var(--green)}
+input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.btn-accent{background:var(--accent);color:#0e0f11;border:none;padding:11px 28px;
+  border-radius:9px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;transition:all 0.15s}
+.btn-accent:hover{background:#d4f560}
+.btn-accent:disabled{opacity:0.3;cursor:not-allowed}
+
+/* MAIN */
+#main{display:none;padding:16px 20px 60px}
+
+/* FILTER BAR */
+.filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.filter-btn{font-family:'DM Mono',monospace;font-size:10px;padding:4px 11px;
+  border-radius:20px;border:1px solid var(--border2);background:transparent;
+  color:var(--muted2);cursor:pointer;transition:all 0.15s}
+.filter-btn:hover{border-color:var(--accent);color:var(--text)}
+.filter-btn.active{background:var(--accent);color:#0e0f11;border-color:transparent;font-weight:500}
+.filter-sep{flex:1}
+
+/* BOLETA CARD */
+.boletas-list{display:flex;flex-direction:column;gap:12px}
+
+.bol-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;transition:border-color 0.15s}
+.bol-card:hover{border-color:var(--border2)}
+
+/* Card header */
+.bol-hdr{display:flex;align-items:center;gap:12px;padding:12px 16px;
+  border-bottom:1px solid var(--border);cursor:pointer;user-select:none}
+.bol-hdr:hover{background:var(--surface2)}
+.bol-id{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;
+  color:var(--muted2);width:88px;flex-shrink:0}
+.bol-date{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);
+  width:60px;flex-shrink:0}
+.bol-cliente{font-size:13px;font-weight:700;flex:1;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bol-tags{display:flex;gap:5px;flex-shrink:0;align-items:center}
+.tag{font-size:9px;font-family:'DM Mono',monospace;font-weight:500;
+  padding:2px 7px;border-radius:20px;white-space:nowrap}
+.tag-svc{background:var(--blue-dim);color:var(--blue)}
+.tag-prod{background:var(--amber-dim);color:var(--amber)}
+.tag-cae{background:var(--green-dim);color:var(--green)}
+.tag-nocae{background:var(--red-dim);color:var(--red)}
+.bol-total{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;
+  color:var(--accent);flex-shrink:0;width:80px;text-align:right}
+.bol-chevron{color:var(--muted);font-size:12px;flex-shrink:0;transition:transform 0.2s}
+.bol-card.open .bol-chevron{transform:rotate(90deg)}
+
+/* Card body */
+.bol-body{display:none;border-top:1px solid var(--border)}
+.bol-card.open .bol-body{display:block}
+
+/* Two-column layout inside body */
+.bol-body-inner{display:grid;grid-template-columns:1fr auto;gap:0}
+
+/* Services & products section */
+.bol-items{padding:14px 16px;min-width:0}
+.section-lbl{font-size:9px;font-family:'DM Mono',monospace;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;margin-top:12px;
+  padding-bottom:5px;border-bottom:1px solid var(--border)}
+.section-lbl:first-child{margin-top:0}
+
+/* Service rows */
+.svc-row{display:flex;align-items:center;gap:10px;padding:6px 0;
+  border-bottom:1px solid var(--border);font-size:12px}
+.svc-row:last-child{border-bottom:none}
+.svc-name{flex:1;color:var(--text);font-weight:600;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc-emp{font-family:'DM Mono',monospace;font-size:10px;color:var(--blue);
+  padding:1px 7px;background:var(--blue-dim);border-radius:20px;flex-shrink:0}
+.svc-price{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;
+  color:var(--text);flex-shrink:0;width:70px;text-align:right}
+
+/* Product rows */
+.prod-row{display:grid;grid-template-columns:1fr 55px 65px 65px auto;
+  align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px}
+.prod-row:last-child{border-bottom:none}
+.prod-name{color:var(--text);font-weight:600;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-barcode{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-cant{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);text-align:center}
+.prod-precio{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);text-align:right}
+.prod-monto{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;
+  color:var(--amber);text-align:right}
+.prod-emp{font-family:'DM Mono',monospace;font-size:10px;color:var(--amber);
+  padding:1px 7px;background:var(--amber-dim);border-radius:20px;flex-shrink:0}
+
+/* Sidebar: payment + summary */
+.bol-sidebar{padding:14px 16px;border-left:1px solid var(--border);
+  min-width:200px;max-width:240px;display:flex;flex-direction:column;gap:12px;
+  background:var(--surface2)}
+.sb-section{font-size:9px;font-family:'DM Mono',monospace;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px}
+.mdp-row{display:flex;justify-content:space-between;align-items:center;
+  padding:5px 0;border-bottom:1px solid var(--border);font-size:11px}
+.mdp-row:last-child{border-bottom:none}
+.mdp-name{font-family:'DM Mono',monospace;color:var(--muted2)}
+.mdp-monto{font-family:'DM Mono',monospace;font-weight:500;color:var(--text)}
+.total-line{display:flex;justify-content:space-between;align-items:baseline;
+  padding-top:8px;border-top:1px solid var(--border2)}
+.total-lbl{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted2)}
+.total-val{font-size:16px;font-weight:800;color:var(--accent)}
+.cae-val{font-size:9px;font-family:'DM Mono',monospace;margin-top:4px;word-break:break-all;line-height:1.5}
+
+/* Prod headers */
+.prod-hdr{display:grid;grid-template-columns:1fr 55px 65px 65px auto;
+  gap:8px;padding:0 0 5px;border-bottom:1px solid var(--border2);margin-bottom:3px}
+.prod-hdr span{font-size:9px;font-family:'DM Mono',monospace;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.05em}
+.prod-hdr span:nth-child(2){text-align:center}
+.prod-hdr span:nth-child(3),.prod-hdr span:nth-child(4){text-align:right}
+
+/* Empty state */
+.empty{text-align:center;padding:60px;color:var(--muted2);font-family:'DM Mono',monospace;font-size:13px}
+
+/* Pagination */
+.pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;
+  font-family:'DM Mono',monospace;font-size:12px;color:var(--muted2)}
+.page-btn{background:var(--surface2);border:1px solid var(--border2);color:var(--text);
+  padding:6px 14px;border-radius:7px;cursor:pointer;transition:all 0.15s;font-size:12px}
+.page-btn:hover{border-color:var(--accent)}
+.page-btn:disabled{opacity:0.3;cursor:not-allowed}
+.page-info{font-size:11px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><div class="logo-dot"></div><h1>Visor de Boletas</h1></div>
+  <div class="header-controls" id="header-controls" style="display:none">
+    <select id="period-select" onchange="onPeriodChange()"></select>
+    <input class="search-bar" id="search-bar" type="text" placeholder="Buscar cliente, ID..." oninput="applyFilters()">
+    <div class="header-stats" id="header-stats"></div>
+    <button class="ctrl" onclick="showUpload()">↑ Reimportar</button>
+  </div>
+</header>
+
+<!-- UPLOAD -->
+<div id="upload-screen">
+  <div class="upload-title">
+    <h2>Visor de Boletas</h2>
+    <p>Visualizá el detalle completo de cada boleta del mes</p>
+  </div>
+  <div class="upload-grid">
+    <label class="upload-card" id="card-boletas">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('boletas',this)">
+      <div class="uc-icon">📋</div><div class="uc-name">BOLETAS.DBF</div>
+      <div class="uc-desc">Boletas cobradas y fechas</div>
+      <div class="uc-status" id="st-boletas">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-bs">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('bs',this)">
+      <div class="uc-icon">✂️</div><div class="uc-name">BOLETASSERVICIOS.DBF</div>
+      <div class="uc-desc">Servicios por boleta</div>
+      <div class="uc-status" id="st-bs">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-bp">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('bp',this)">
+      <div class="uc-icon">🛍️</div><div class="uc-name">BOLETASPRODUCTOS.DBF</div>
+      <div class="uc-desc">Productos vendidos</div>
+      <div class="uc-status" id="st-bp">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-bv">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('bv',this)">
+      <div class="uc-icon">💳</div><div class="uc-name">BOLETASVALORES.DBF</div>
+      <div class="uc-desc">Medios de pago</div>
+      <div class="uc-status" id="st-bv">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-emp">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('emp',this)">
+      <div class="uc-icon">👤</div><div class="uc-name">EMPLEADOS.DBF</div>
+      <div class="uc-desc">Nombres de empleados</div>
+      <div class="uc-status" id="st-emp">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-servicios">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('servicios',this)">
+      <div class="uc-icon">📂</div><div class="uc-name">SERVICIOS.DBF</div>
+      <div class="uc-desc">Catálogo de servicios</div>
+      <div class="uc-status" id="st-servicios">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-productos">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('productos',this)">
+      <div class="uc-icon">📦</div><div class="uc-name">PRODUCTOS.DBF</div>
+      <div class="uc-desc">Catálogo de productos y barcodes</div>
+      <div class="uc-status" id="st-productos">Sin cargar</div>
+    </label>
+    <label class="upload-card opt" id="card-clientes">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('clientes',this)">
+      <div class="uc-icon">🧑</div>
+      <div class="uc-opt">opcional</div>
+      <div class="uc-name">CLIENTES.DBF</div>
+      <div class="uc-desc">Nombres de clientes</div>
+      <div class="uc-status" id="st-clientes">Sin cargar</div>
+    </label>
+    <label class="upload-card opt" id="card-valores">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('valores',this)">
+      <div class="uc-icon">🏷️</div>
+      <div class="uc-opt">opcional</div>
+      <div class="uc-name">VALORES.DBF</div>
+      <div class="uc-desc">Tipos de medio de pago</div>
+      <div class="uc-status" id="st-valores">Sin cargar</div>
+    </label>
+  </div>
+  <button class="btn-accent" id="btn-analyze" disabled onclick="analyze()">Ver boletas →</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" onclick="setFilter('todos',this)">Todas</button>
+    <button class="filter-btn" onclick="setFilter('con_svc',this)">Con servicio</button>
+    <button class="filter-btn" onclick="setFilter('con_prod',this)">Con productos</button>
+    <button class="filter-btn" onclick="setFilter('mixtas',this)">Svc + Prod</button>
+    <button class="filter-btn" onclick="setFilter('cae',this)">Con CAE</button>
+    <button class="filter-btn" onclick="setFilter('nocae',this)">Sin CAE</button>
+    <div class="filter-sep"></div>
+    <button class="filter-btn" id="btn-expand-all" onclick="toggleExpandAll()">Expandir todas</button>
+  </div>
+  <div class="boletas-list" id="boletas-list"></div>
+  <div class="pagination" id="pagination"></div>
+</div>
+
+<script>
+// ── DBF PARSER ─────────────────────────────────────────────
+function parseDBF(buffer) {
+  const v=new DataView(buffer);
+  const nRec=v.getUint32(4,true),hSize=v.getUint16(8,true),rSize=v.getUint16(10,true);
+  const fields=[];let off=32;
+  while(off+32<=buffer.byteLength){
+    if(v.getUint8(off)===0x0D)break;
+    const nb=new Uint8Array(buffer,off,11);let name='';
+    for(let i=0;i<11&&nb[i];i++)name+=String.fromCharCode(nb[i]);
+    fields.push({name,type:String.fromCharCode(v.getUint8(off+11)),len:v.getUint8(off+16)});off+=32;
+  }
+  const dec=new TextDecoder('latin1'),recs=[];let rOff=hSize;
+  for(let i=0;i<nRec;i++){
+    if(rOff>=buffer.byteLength)break;
+    const del=v.getUint8(rOff);rOff++;
+    if(del===0x2A){rOff+=rSize-1;continue;}
+    const rec={};
+    for(const f of fields){
+      const raw=new Uint8Array(buffer,rOff,f.len),s=dec.decode(raw).trim();rOff+=f.len;
+      if(f.type==='N')rec[f.name]=s===''?0:(parseFloat(s)||0);
+      else if(f.type==='D')rec[f.name]=s.length===8?new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)):null;
+      else if(f.type==='L')rec[f.name]='TYty'.includes(s[0]);
+      else rec[f.name]=s;
+    }
+    recs.push(rec);
+  }
+  return recs;
+}
+
+// ── STATE ──────────────────────────────────────────────────
+const FILES={boletas:null,bs:null,bp:null,bv:null,emp:null,servicios:null,productos:null,clientes:null,valores:null};
+const REQUIRED=['boletas','bs','bp','bv','emp','servicios','productos'];
+let DATA={}, activeFilter='todos', searchQ='', currentPage=1;
+const PAGE_SIZE=30;
+let allExpanded=false;
+
+function loadFile(key,input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    FILES[key]=parseDBF(e.target.result);
+    document.getElementById('card-'+key).classList.add('loaded');
+    document.getElementById('st-'+key).textContent=`✓ ${file.name} (${FILES[key].length} reg.)`;
+    if(REQUIRED.every(k=>FILES[k]))document.getElementById('btn-analyze').disabled=false;
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function showUpload(){
+  document.getElementById('upload-screen').style.display='flex';
+  document.getElementById('main').style.display='none';
+  document.getElementById('header-controls').style.display='none';
+}
+
+// ── ANALYZE ────────────────────────────────────────────────
+function analyze(){
+  const{boletas,bs,bp,bv,emp,servicios,productos,clientes,valores}=FILES;
+
+  // Build maps
+  const empMap={};
+  for(const e of emp) empMap[e.ID]=toTitle(e.NOMBRE||e.ID);
+
+  const cliMap={};
+  if(clientes){
+    for(const c of clientes){
+      const n=(c.NOMAPE||`${c.NOMBRE||''} ${c.APELLIDO||''}`).trim();
+      cliMap[c.ID]=toTitle(n)||c.ID;
+    }
+  }
+
+  const svcMap={};
+  for(const s of servicios) svcMap[s.ID]=s.DESCRIPCIO||s.ID;
+
+  const prodMap={};
+  for(const p of productos) prodMap[p.ID]=p;
+
+  const valMap={};
+  if(valores) for(const v of valores) valMap[v.ID]=v.DESCRIPCIO||v.ID;
+
+  // Index by boleta ID
+  const bsByBol={},bpByBol={},bvByBol={};
+  for(const r of bs){if(!bsByBol[r.ID])bsByBol[r.ID]=[];bsByBol[r.ID].push(r);}
+  for(const r of bp){if(!bpByBol[r.ID])bpByBol[r.ID]=[];bpByBol[r.ID].push(r);}
+  for(const r of bv){if(!bvByBol[r.ID])bvByBol[r.ID]=[];bvByBol[r.ID].push(r);}
+
+  // Build periods
+  const periods={};
+  for(const b of boletas){
+    if(!b.FECHA)continue;
+    const k=`${b.FECHA.getFullYear()}-${String(b.FECHA.getMonth()+1).padStart(2,'0')}`;
+    periods[k]=true;
+  }
+
+  const MESES=['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const sel=document.getElementById('period-select');
+  sel.innerHTML=Object.keys(periods).sort().reverse().map(k=>{
+    const[y,m]=k.split('-');
+    return `<option value="${k}">${MESES[+m]} ${y}</option>`;
+  }).join('');
+
+  DATA={boletas,bsByBol,bpByBol,bvByBol,empMap,cliMap,svcMap,prodMap,valMap,MESES};
+
+  document.getElementById('upload-screen').style.display='none';
+  document.getElementById('main').style.display='block';
+  document.getElementById('header-controls').style.display='flex';
+
+  onPeriodChange();
+}
+
+// ── PERIOD CHANGE ──────────────────────────────────────────
+let periodBoletas=[];
+
+function onPeriodChange(){
+  const periodKey=document.getElementById('period-select').value;
+  if(!periodKey)return;
+  const[year,month]=periodKey.split('-').map(Number);
+  const{boletas,bsByBol,bpByBol,bvByBol,cliMap}=DATA;
+
+  periodBoletas=boletas.filter(b=>
+    b.FECHA && b.FECHA.getFullYear()===year && b.FECHA.getMonth()+1===month
+  ).sort((a,b)=>b.FECHA-a.FECHA||b.ID.localeCompare(a.ID));
+
+  currentPage=1;
+  applyFilters();
+}
+
+// ── FILTERS ────────────────────────────────────────────────
+function setFilter(f,btn){
+  activeFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentPage=1;
+  applyFilters();
+}
+
+function applyFilters(){
+  searchQ=document.getElementById('search-bar').value.trim().toLowerCase();
+  const{bsByBol,bpByBol,cliMap}=DATA;
+  let filtered=periodBoletas;
+
+  if(activeFilter==='con_svc') filtered=filtered.filter(b=>bsByBol[b.ID]?.length>0);
+  else if(activeFilter==='con_prod') filtered=filtered.filter(b=>bpByBol[b.ID]?.length>0);
+  else if(activeFilter==='mixtas') filtered=filtered.filter(b=>bsByBol[b.ID]?.length>0&&bpByBol[b.ID]?.length>0);
+  else if(activeFilter==='cae') filtered=filtered.filter(b=>b.CAE>0);
+  else if(activeFilter==='nocae') filtered=filtered.filter(b=>!b.CAE||b.CAE===0);
+
+  if(searchQ){
+    filtered=filtered.filter(b=>{
+      const cli=(cliMap[b.IDCLIENTE]||'').toLowerCase();
+      return b.ID.includes(searchQ)||cli.includes(searchQ);
+    });
+  }
+
+  // Update stats
+  const totalMonto=periodBoletas.reduce((s,b)=>s+b.MONTO,0);
+  const conProd=periodBoletas.filter(b=>bpByBol[b.ID]?.length>0).length;
+  document.getElementById('header-stats').innerHTML=`
+    <span class="hstat"><b>${periodBoletas.length}</b> boletas</span>
+    <span class="hstat"><b>${formatP(totalMonto)}</b> total</span>
+    <span class="hstat"><b>${conProd}</b> con productos</span>
+    <span class="hstat"><b>${filtered.length}</b> mostradas</span>
+  `;
+
+  renderPage(filtered);
+}
+
+// ── RENDER ─────────────────────────────────────────────────
+let filteredCache=[];
+
+function renderPage(filtered){
+  filteredCache=filtered;
+  const totalPages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
+  currentPage=Math.min(currentPage,totalPages);
+  const page=filtered.slice((currentPage-1)*PAGE_SIZE, currentPage*PAGE_SIZE);
+
+  if(!page.length){
+    document.getElementById('boletas-list').innerHTML='<div class="empty">No hay boletas para mostrar</div>';
+    document.getElementById('pagination').innerHTML='';
+    return;
+  }
+
+  document.getElementById('boletas-list').innerHTML=page.map(b=>buildCard(b)).join('');
+
+  // Pagination
+  const pag=document.getElementById('pagination');
+  if(totalPages<=1){pag.innerHTML='';return;}
+  pag.innerHTML=`
+    <button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>← Ant.</button>
+    <span class="page-info">Página ${currentPage} de ${totalPages} · ${filtered.length} boletas</span>
+    <button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>Sig. →</button>
+  `;
+}
+
+function goPage(p){currentPage=p;renderPage(filteredCache);}
+
+function buildCard(b){
+  const{bsByBol,bpByBol,bvByBol,empMap,cliMap,svcMap,prodMap,valMap}=DATA;
+  const bid=b.ID;
+  const bsRows=bsByBol[bid]||[];
+  const bpRows=bpByBol[bid]||[];
+  const bvRows=bvByBol[bid]||[];
+
+  const cliName=cliMap[b.IDCLIENTE]||b.IDCLIENTE||'—';
+  const hasSvc=bsRows.length>0;
+  const hasProd=bpRows.length>0;
+  const hasCae=b.CAE&&b.CAE>0;
+  const dateStr=b.FECHA?`${String(b.FECHA.getDate()).padStart(2,'0')}/${String(b.FECHA.getMonth()+1).padStart(2,'0')}/${b.FECHA.getFullYear()}`:'—';
+
+  const tags=[];
+  if(hasSvc) tags.push(`<span class="tag tag-svc">servicio</span>`);
+  if(hasProd) tags.push(`<span class="tag tag-prod">productos</span>`);
+  if(hasCae) tags.push(`<span class="tag tag-cae">CAE</span>`);
+  else tags.push(`<span class="tag tag-nocae">s/CAE</span>`);
+
+  // Services HTML
+  let svcHtml='';
+  if(hasSvc){
+    svcHtml=`<div class="section-lbl">Servicios</div>`+
+    bsRows.map(r=>`<div class="svc-row">
+      <span class="svc-name">${svcMap[r.IDSERVICIO]||r.IDSERVICIO}</span>
+      <span class="svc-emp">${empMap[r.IDEMPLEADO]||r.IDEMPLEADO}</span>
+      <span class="svc-price">${formatP(r.PRECIO)}</span>
+    </div>`).join('');
+  }
+
+  // Products HTML
+  let prodHtml='';
+  if(hasProd){
+    prodHtml=`<div class="section-lbl">Productos</div>
+    <div class="prod-hdr">
+      <span>Descripción</span><span>Cant.</span><span>Precio u.</span><span>Monto</span><span></span>
+    </div>`+
+    bpRows.map(r=>{
+      const p=prodMap[r.IDPRODUCTO]||{};
+      return `<div class="prod-row">
+        <div>
+          <div class="prod-name">${p.DESCRIPCIO||r.IDPRODUCTO}</div>
+          <div class="prod-barcode">${p.BARCODE||'—'}</div>
+        </div>
+        <span class="prod-cant">×${r.CANTIDAD||1}</span>
+        <span class="prod-precio">${formatP(r.PRECIO)}</span>
+        <span class="prod-monto">${formatP(r.MONTO)}</span>
+        <span class="prod-emp">${empMap[r.IDEMPLEADO]||r.IDEMPLEADO}</span>
+      </div>`;
+    }).join('');
+  }
+
+  // Payments HTML
+  const mdpHtml=bvRows.map(r=>`<div class="mdp-row">
+    <span class="mdp-name">${valMap[r.IDVALOR]||r.IDVALOR}</span>
+    <span class="mdp-monto">${formatP(r.MONTO)}</span>
+  </div>`).join('');
+
+  const caeStr=hasCae?`<div class="cae-val" style="color:var(--green)">CAE: ${Math.round(b.CAE)}</div>`
+    :`<div class="cae-val" style="color:var(--red)">Sin CAE</div>`;
+
+  return `<div class="bol-card" id="card-${bid}">
+    <div class="bol-hdr" onclick="toggleCard('${bid}')">
+      <span class="bol-id">#${bid.replace(/^0+/,'')}</span>
+      <span class="bol-date">${dateStr.slice(0,5)}</span>
+      <span class="bol-cliente">${cliName}</span>
+      <div class="bol-tags">${tags.join('')}</div>
+      <span class="bol-total">${formatP(b.MONTO)}</span>
+      <span class="bol-chevron">▶</span>
+    </div>
+    <div class="bol-body">
+      <div class="bol-body-inner">
+        <div class="bol-items">
+          ${svcHtml}
+          ${prodHtml}
+          ${!hasSvc&&!hasProd?'<div style="color:var(--muted2);font-size:12px;padding:8px 0">Sin detalle de servicios ni productos</div>':''}
+        </div>
+        <div class="bol-sidebar">
+          <div>
+            <div class="sb-section">Medios de pago</div>
+            ${mdpHtml||'<div style="color:var(--muted2);font-size:11px">—</div>'}
+          </div>
+          <div>
+            <div class="total-line">
+              <span class="total-lbl">Total</span>
+              <span class="total-val">${formatP(b.MONTO)}</span>
+            </div>
+            ${caeStr}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleCard(bid){
+  const card=document.getElementById('card-'+bid);
+  if(card)card.classList.toggle('open');
+}
+
+function toggleExpandAll(){
+  allExpanded=!allExpanded;
+  document.querySelectorAll('.bol-card').forEach(c=>c.classList.toggle('open',allExpanded));
+  document.getElementById('btn-expand-all').textContent=allExpanded?'Colapsar todas':'Expandir todas';
+}
+
+// ── HELPERS ────────────────────────────────────────────────
+function formatP(n){
+  if(!n&&n!==0)return'—';
+  return'$'+Math.round(n).toLocaleString('es-AR');
+}
+function toTitle(s){
+  if(!s)return s;
+  return s.toLowerCase().replace(/(?:^|\s)\S/g,c=>c.toUpperCase());
+}
+
+// ── SHELL INTEGRATION ──────────────────────────────────────
+window.addEventListener('message',function(evt){
+  if(!evt.data||evt.data.type!=='DBF_DATA')return;
+  const data=evt.data.files;
+  const keys=['boletas','bs','bp','bv','emp','servicios','productos','clientes','valores'];
+  for(const key of keys){
+    if(data[key]){
+      FILES[key]=data[key];
+      const card=document.getElementById('card-'+key);
+      if(card)card.classList.add('loaded');
+      const st=document.getElementById('st-'+key);
+      if(st)st.textContent='✓ '+data[key].length+' reg.';
+    }
+  }
+  if(REQUIRED.every(k=>FILES[k])){
+    const up=document.getElementById('upload-screen');
+    if(up)up.style.display='none';
+    analyze();
+  }
+});
+window.addEventListener('load',()=>window.parent.postMessage({type:'MODULE_READY'},'*'));
+</script>
+</body>
+</html>

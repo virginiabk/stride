@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rendimiento Productos</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0e0f11;--surface:#16181c;--surface2:#1e2126;--surface3:#252830;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#e8e9eb;--muted:#5c6370;--muted2:#888f9a;
+  --accent:#c8f050;--red:#ff6b6b;--red-dim:rgba(255,107,107,0.12);
+  --amber:#f5a623;--amber-dim:rgba(245,166,35,0.13);
+  --green:#3ddc84;--green-dim:rgba(61,220,132,0.12);
+  --blue:#5b9cf6;--blue-dim:rgba(91,156,246,0.12);
+  --purple:#c084fc;
+}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh}
+
+/* HEADER */
+header{display:flex;align-items:center;justify-content:space-between;
+  padding:18px 28px;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:var(--bg);z-index:100;gap:12px}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-dot{width:8px;height:8px;background:var(--accent);border-radius:50%}
+.logo h1{font-size:16px;font-weight:800;letter-spacing:-0.02em}
+.header-right{display:flex;align-items:center;gap:10px}
+select,.btn-sm{background:var(--surface2);border:1px solid var(--border2);color:var(--text);
+  font-family:'DM Mono',monospace;font-size:12px;padding:7px 12px;border-radius:7px;
+  cursor:pointer;outline:none;transition:border-color 0.15s}
+select:hover,.btn-sm:hover{border-color:var(--accent)}
+select option{background:#1e2126}
+.btn-sm{font-family:'Syne',sans-serif;font-weight:600}
+
+/* UPLOAD */
+#upload-screen{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;min-height:calc(100vh - 61px);gap:28px;padding:40px 20px}
+.upload-title h2{font-size:28px;font-weight:800;letter-spacing:-0.03em;margin-bottom:6px;text-align:center}
+.upload-title p{font-size:13px;color:var(--muted2);font-family:'DM Mono',monospace;text-align:center}
+.upload-grid{display:grid;grid-template-columns:repeat(3,200px);gap:12px}
+.upload-card{background:var(--surface);border:1px dashed var(--border2);border-radius:12px;
+  padding:20px 14px;text-align:center;cursor:pointer;transition:all 0.15s;position:relative;overflow:hidden}
+.upload-card:hover{border-color:var(--accent);background:var(--surface2)}
+.upload-card.loaded{border-color:var(--green);border-style:solid}
+.uc-icon{font-size:22px;margin-bottom:8px}
+.uc-name{font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;
+  margin-bottom:4px;font-family:'DM Mono',monospace}
+.uc-desc{font-size:10px;color:var(--muted2);font-family:'DM Mono',monospace;line-height:1.4}
+.uc-status{margin-top:8px;font-size:10px;font-family:'DM Mono',monospace;color:var(--muted2)}
+.upload-card.loaded .uc-status{color:var(--green)}
+input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.btn-accent{background:var(--accent);color:#0e0f11;border:none;padding:12px 32px;
+  border-radius:9px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all 0.15s}
+.btn-accent:hover{background:#d4f560}
+.btn-accent:disabled{opacity:0.3;cursor:not-allowed}
+
+/* MAIN */
+#main{display:none;padding:24px 28px 60px}
+
+/* PERIOD LABEL */
+.period-label{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted2);
+  margin-bottom:24px;display:flex;align-items:center;gap:8px}
+.period-label span{color:var(--accent);font-weight:500}
+
+/* KPI CARDS - vendedora */
+.emp-grid{display:grid;gap:16px;margin-bottom:24px}
+
+.emp-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:22px;transition:border-color 0.2s;position:relative;overflow:hidden}
+.emp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.emp-card.green::before{background:var(--green)}
+.emp-card.amber::before{background:var(--amber)}
+.emp-card.red::before{background:var(--red)}
+.emp-card.neutral::before{background:var(--muted)}
+
+.emp-header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.emp-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:16px;font-weight:800;flex-shrink:0}
+.emp-name{font-size:17px;font-weight:800;letter-spacing:-0.02em}
+.emp-sub{font-size:11px;font-family:'DM Mono',monospace;color:var(--muted2);margin-top:2px}
+.emp-status-badge{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.status-pill{font-size:11px;font-family:'DM Mono',monospace;font-weight:500;
+  padding:4px 12px;border-radius:20px;white-space:nowrap}
+.sp-green{background:var(--green-dim);color:var(--green)}
+.sp-amber{background:var(--amber-dim);color:var(--amber)}
+.sp-red{background:var(--red-dim);color:var(--red)}
+.sp-neutral{background:var(--surface2);color:var(--muted2)}
+
+/* METRICS ROW */
+.metrics-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.metric{background:var(--surface2);border-radius:10px;padding:12px 14px}
+.metric-lbl{font-size:9px;font-family:'DM Mono',monospace;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px}
+.metric-val{font-size:20px;font-weight:800;letter-spacing:-0.02em}
+.metric-sub{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted2);margin-top:2px}
+
+/* PENETRATION BAR */
+.pct-bar-wrap{margin-bottom:6px}
+.pct-bar-label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.pct-bar-title{font-size:11px;font-family:'DM Mono',monospace;color:var(--muted2)}
+.pct-bar-val{font-size:12px;font-weight:600;font-family:'DM Mono',monospace}
+.pct-bar-track{width:100%;height:8px;background:var(--surface3);border-radius:99px;overflow:hidden}
+.pct-bar-fill{height:100%;border-radius:99px;transition:width 0.8s cubic-bezier(0.16,1,0.3,1)}
+
+/* BOLETA LIST */
+.boleta-section{margin-top:14px}
+.boleta-section-title{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+.boleta-scroll{max-height:180px;overflow-y:auto}
+.boleta-scroll::-webkit-scrollbar{width:3px}
+.boleta-scroll::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+.boleta-row{display:flex;align-items:center;gap:10px;padding:6px 0;
+  border-bottom:1px solid var(--border);font-size:11px}
+.boleta-row:last-child{border-bottom:none}
+.bol-date{font-family:'DM Mono',monospace;color:var(--muted2);width:45px;flex-shrink:0}
+.bol-svc{font-family:'DM Mono',monospace;color:var(--text);font-weight:500;width:65px;text-align:right;flex-shrink:0}
+.bol-prod{font-family:'DM Mono',monospace;width:65px;text-align:right;flex-shrink:0}
+.bol-ratio{font-family:'DM Mono',monospace;width:50px;text-align:right;flex-shrink:0}
+.bol-svc-bar{flex:1;height:5px;background:var(--surface3);border-radius:99px;overflow:hidden;position:relative}
+.bol-svc-fill{position:absolute;top:0;left:0;height:100%;border-radius:99px;background:var(--blue)}
+.bol-prod-fill{position:absolute;top:0;left:0;height:100%;border-radius:99px;background:var(--amber)}
+.bol-tag{font-size:9px;font-family:'DM Mono',monospace;padding:1px 6px;border-radius:10px;flex-shrink:0}
+
+/* LEGEND */
+.legend{display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:11px;
+  font-family:'DM Mono',monospace;color:var(--muted2)}
+.leg-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+
+/* SUMMARY TABLE */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:20px}
+.panel-title{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted2);
+  text-transform:uppercase;letter-spacing:0.07em;margin-bottom:14px}
+table.sum{width:100%;border-collapse:collapse;font-size:12px}
+table.sum th{font-family:'DM Mono',monospace;font-size:9px;font-weight:500;
+  text-transform:uppercase;letter-spacing:0.07em;color:var(--muted2);
+  padding:0 10px 10px;text-align:right;border-bottom:1px solid var(--border2)}
+table.sum th:first-child{text-align:left}
+table.sum td{padding:9px 10px;border-bottom:1px solid var(--border);
+  font-family:'DM Mono',monospace;font-size:12px;color:var(--muted2);text-align:right}
+table.sum td:first-child{text-align:left;color:var(--text);font-family:'Syne',sans-serif;
+  font-size:13px;font-weight:700}
+table.sum tr:last-child td{border-bottom:none}
+
+.trend-up{color:var(--green)}
+.trend-dn{color:var(--red)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><div class="logo-dot"></div><h1>Rendimiento Productos</h1></div>
+  <div class="header-right">
+    <select id="period-select" style="display:none" onchange="renderDashboard()">
+      <option value="">— Período —</option>
+    </select>
+    <button class="btn-sm" id="btn-reimport" style="display:none" onclick="showUpload()">↑ Reimportar</button>
+  </div>
+</header>
+
+<div id="upload-screen">
+  <div class="upload-title">
+    <h2>Rendimiento de Productos por Vendedora</h2>
+    <p>Analizá qué tan bien se venden productos en cada atención de servicio</p>
+  </div>
+  <div class="upload-grid">
+    <label class="upload-card" id="card-boletas">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('boletas',this)">
+      <div class="uc-icon">📋</div><div class="uc-name">BOLETAS.DBF</div>
+      <div class="uc-desc">Boletas cobradas y fechas</div>
+      <div class="uc-status" id="st-boletas">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-bs">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('bs',this)">
+      <div class="uc-icon">✂️</div><div class="uc-name">BOLETASSERVICIOS.DBF</div>
+      <div class="uc-desc">Servicios por boleta y empleado</div>
+      <div class="uc-status" id="st-bs">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-bp">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('bp',this)">
+      <div class="uc-icon">🛍️</div><div class="uc-name">BOLETASPRODUCTOS.DBF</div>
+      <div class="uc-desc">Productos vendidos por boleta</div>
+      <div class="uc-status" id="st-bp">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-emp">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('emp',this)">
+      <div class="uc-icon">👤</div><div class="uc-name">EMPLEADOS.DBF</div>
+      <div class="uc-desc">Nombres de empleados</div>
+      <div class="uc-status" id="st-emp">Sin cargar</div>
+    </label>
+    <label class="upload-card" id="card-servicios">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('servicios',this)">
+      <div class="uc-icon">📂</div><div class="uc-name">SERVICIOS.DBF</div>
+      <div class="uc-desc">Catálogo de servicios</div>
+      <div class="uc-status" id="st-servicios">Sin cargar</div>
+    </label>
+  </div>
+  <button class="btn-accent" id="btn-analyze" disabled onclick="analyze()">Ver rendimiento →</button>
+</div>
+
+<div id="main">
+  <div class="period-label">Período: <span id="period-display">—</span></div>
+
+  <!-- Summary table -->
+  <div class="panel">
+    <div class="panel-title">Resumen comparativo — vendedoras</div>
+    <table class="sum" id="tbl-summary"></table>
+  </div>
+
+  <!-- Color legend -->
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div>Buena penetración (&gt;15% boletas con productos)</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--amber)"></div>En desarrollo (5-15%)</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--red)"></div>Baja penetración (&lt;5%)</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--muted)"></div>Sin datos suficientes</div>
+  </div>
+
+  <!-- Employee cards -->
+  <div class="emp-grid" id="emp-grid" style="grid-template-columns:repeat(auto-fill,minmax(600px,1fr))"></div>
+</div>
+
+<script>
+// ── DBF PARSER ─────────────────────────────────────────────
+function parseDBF(buffer) {
+  const v=new DataView(buffer);
+  const nRec=v.getUint32(4,true),hSize=v.getUint16(8,true),rSize=v.getUint16(10,true);
+  const fields=[];let off=32;
+  while(off+32<=buffer.byteLength){
+    if(v.getUint8(off)===0x0D)break;
+    const nb=new Uint8Array(buffer,off,11);let name='';
+    for(let i=0;i<11&&nb[i];i++)name+=String.fromCharCode(nb[i]);
+    fields.push({name,type:String.fromCharCode(v.getUint8(off+11)),len:v.getUint8(off+16)});off+=32;
+  }
+  const dec=new TextDecoder('latin1'),recs=[];let rOff=hSize;
+  for(let i=0;i<nRec;i++){
+    if(rOff>=buffer.byteLength)break;
+    const del=v.getUint8(rOff);rOff++;
+    if(del===0x2A){rOff+=rSize-1;continue;}
+    const rec={};
+    for(const f of fields){
+      const raw=new Uint8Array(buffer,rOff,f.len),s=dec.decode(raw).trim();rOff+=f.len;
+      if(f.type==='N')rec[f.name]=s===''?0:(parseFloat(s)||0);
+      else if(f.type==='D')rec[f.name]=s.length===8?new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)):null;
+      else if(f.type==='L')rec[f.name]='TYty'.includes(s[0]);
+      else rec[f.name]=s;
+    }
+    recs.push(rec);
+  }
+  return recs;
+}
+
+// ── STATE ──────────────────────────────────────────────────
+const FILES={boletas:null,bs:null,bp:null,emp:null,servicios:null};
+const REQUIRED=['boletas','bs','bp','emp','servicios'];
+let ANALYSIS={};
+
+function loadFile(key,input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    FILES[key]=parseDBF(e.target.result);
+    document.getElementById('card-'+key).classList.add('loaded');
+    document.getElementById('st-'+key).textContent=`✓ ${file.name} (${FILES[key].length} reg.)`;
+    if(REQUIRED.every(k=>FILES[k]))document.getElementById('btn-analyze').disabled=false;
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function showUpload(){
+  document.getElementById('upload-screen').style.display='flex';
+  document.getElementById('main').style.display='none';
+  document.getElementById('period-select').style.display='none';
+  document.getElementById('btn-reimport').style.display='none';
+}
+
+// ── ANALYZE ────────────────────────────────────────────────
+function analyze(){
+  const {boletas,bs,bp,emp,servicios}=FILES;
+
+  const empMap={};
+  for(const e of emp)empMap[e.ID]={name:toTitle(e.NOMBRE||e.ID),inactivo:e.INACTIVO};
+
+  const RETOQUE=new Set(servicios.filter(s=>(s.DESCRIPCIO||'').toUpperCase().includes('RETOQUE')).map(s=>s.ID));
+
+  // Index
+  const bsByBol={},bpByBol={};
+  for(const r of bs){if(!bsByBol[r.ID])bsByBol[r.ID]=[];bsByBol[r.ID].push(r);}
+  for(const r of bp){if(!bpByBol[r.ID])bpByBol[r.ID]=[];bpByBol[r.ID].push(r);}
+
+  // Periods
+  const periods={};
+  for(const b of boletas){
+    if(!b.FECHA)continue;
+    const k=`${b.FECHA.getFullYear()}-${String(b.FECHA.getMonth()+1).padStart(2,'0')}`;
+    periods[k]=true;
+  }
+
+  const MESES=['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const sel=document.getElementById('period-select');
+  sel.innerHTML=Object.keys(periods).sort().reverse().map(k=>{
+    const[y,m]=k.split('-');
+    return `<option value="${k}">${MESES[+m]} ${y}</option>`;
+  }).join('');
+  sel.style.display='';
+  document.getElementById('btn-reimport').style.display='';
+
+  ANALYSIS={boletas,bsByBol,bpByBol,empMap,RETOQUE,MESES};
+
+  document.getElementById('upload-screen').style.display='none';
+  document.getElementById('main').style.display='block';
+  renderDashboard();
+}
+
+// ── RENDER ─────────────────────────────────────────────────
+function renderDashboard(){
+  const periodKey=document.getElementById('period-select').value;
+  if(!periodKey)return;
+  const[year,month]=periodKey.split('-').map(Number);
+  const{boletas,bsByBol,bpByBol,empMap,RETOQUE,MESES}=ANALYSIS;
+
+  document.getElementById('period-display').textContent=`${MESES[month]} ${year}`;
+
+  // Filter boletas
+  const periodBols=boletas.filter(b=>b.FECHA&&b.FECHA.getFullYear()===year&&b.FECHA.getMonth()+1===month);
+
+  // Per employee: collect one entry per boleta
+  const empBoletas={}; // empId -> [{date, svc, prod, ratio}]
+
+  for(const bol of periodBols){
+    const bid=bol.ID;
+    const bsRows=bsByBol[bid]||[];
+    const bpRows=bpByBol[bid]||[];
+    if(!bsRows.length)continue; // pure product boleta, skip
+
+    // Group by employee
+    const empSvc={},empProd={};
+    for(const r of bsRows){
+      empSvc[r.IDEMPLEADO]=(empSvc[r.IDEMPLEADO]||0)+r.PRECIO;
+    }
+    for(const r of bpRows){
+      empProd[r.IDEMPLEADO]=(empProd[r.IDEMPLEADO]||0)+r.MONTO;
+    }
+
+    for(const[eid,svc] of Object.entries(empSvc)){
+      if(!empBoletas[eid])empBoletas[eid]=[];
+      const prod=empProd[eid]||0;
+      empBoletas[eid].push({
+        date:bol.FECHA,bid,svc,prod,
+        total:svc+prod,
+        ratio:prod>0?svc/prod:null
+      });
+    }
+  }
+
+  // Build summary per employee
+  const empStats=[];
+  for(const[eid,bols] of Object.entries(empBoletas)){
+    if(!bols.length)continue;
+    const info=empMap[eid]||{name:eid,inactivo:false};
+    if(info.inactivo)continue;
+
+    const n=bols.length;
+    const nProd=bols.filter(b=>b.prod>0).length;
+    const pctProd=nProd/n*100;
+    const avgSvc=bols.reduce((s,b)=>s+b.svc,0)/n;
+    const avgProd=bols.reduce((s,b)=>s+b.prod,0)/n;
+    const avgTotal=bols.reduce((s,b)=>s+b.total,0)/n;
+    const ratiosBols=bols.filter(b=>b.ratio!==null);
+    const avgRatio=ratiosBols.length?ratiosBols.reduce((s,b)=>s+b.ratio,0)/ratiosBols.length:null;
+
+    // Color status
+    let status,statusLabel,statusClass;
+    if(n<3){status='neutral';statusLabel='Pocos datos';statusClass='sp-neutral';}
+    else if(pctProd>=15){status='green';statusLabel='Buena penetración';statusClass='sp-green';}
+    else if(pctProd>=5){status='amber';statusLabel='En desarrollo';statusClass='sp-amber';}
+    else{status='red';statusLabel='Baja penetración';statusClass='sp-red';}
+
+    empStats.push({eid,name:info.name,n,nProd,pctProd,avgSvc,avgProd,avgTotal,
+      avgRatio,status,statusLabel,statusClass,bols:bols.sort((a,b)=>b.date-a.date)});
+  }
+
+  empStats.sort((a,b)=>b.pctProd-a.pctProd);
+
+  // Render summary table
+  const colors={green:'var(--green)',amber:'var(--amber)',red:'var(--red)',neutral:'var(--muted)'};
+  const summaryRows=empStats.map(e=>{
+    const col=colors[e.status];
+    const ratioStr=e.avgRatio!==null?e.avgRatio.toFixed(2):'—';
+    return `<tr>
+      <td><span style="display:inline-flex;align-items:center;gap:8px">
+        <span style="width:8px;height:8px;border-radius:50%;background:${col};flex-shrink:0;display:inline-block"></span>
+        ${e.name}
+      </span></td>
+      <td>${e.n}</td>
+      <td>${e.nProd} <span style="color:var(--muted2);font-size:10px">(${e.pctProd.toFixed(0)}%)</span></td>
+      <td>${formatP(e.avgSvc)}</td>
+      <td>${formatP(e.avgProd)}</td>
+      <td>${formatP(e.avgTotal)}</td>
+      <td style="color:${e.avgRatio!==null?(e.avgRatio<1?'var(--green)':e.avgRatio<3?'var(--amber)':'var(--red)'):'var(--muted2)'}">${ratioStr}</td>
+      <td><span style="display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;
+        background:${col}22;color:${col};font-weight:500">${e.statusLabel}</span></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('tbl-summary').innerHTML=`
+    <thead><tr>
+      <th style="text-align:left">Vendedora</th>
+      <th>Boletas</th><th>Con productos</th>
+      <th>Avg $ servicios</th><th>Avg $ productos</th><th>Avg $ total</th>
+      <th>Ratio svc/prod</th><th style="text-align:left">Estado</th>
+    </tr></thead>
+    <tbody>${summaryRows}</tbody>`;
+
+  // Render employee cards
+  const maxPct=Math.max(...empStats.map(e=>e.pctProd),20);
+  const maxAvgProd=Math.max(...empStats.map(e=>e.avgProd),1);
+
+  document.getElementById('emp-grid').innerHTML=empStats.map(e=>{
+    const col=colors[e.status];
+
+    // Boleta list (top 20, sorted newest first)
+    const maxBolSvc=Math.max(...e.bols.map(b=>b.svc),1);
+    const maxBolProd=Math.max(...e.bols.map(b=>b.prod),1);
+    const boletaRows=e.bols.slice(0,20).map(b=>{
+      const dateStr=`${String(b.date.getDate()).padStart(2,'0')}/${String(b.date.getMonth()+1).padStart(2,'0')}`;
+      const svcPct=b.svc/Math.max(maxBolSvc,b.svc)*100;
+      const prodPct=b.prod>0?b.prod/Math.max(maxBolProd,b.prod)*100:0;
+      const hasProd=b.prod>0;
+      const ratioStr=b.ratio!==null?`${b.ratio.toFixed(2)}`:'—';
+      return `<div class="boleta-row">
+        <span class="bol-date">${dateStr}</span>
+        <span class="bol-svc" style="color:var(--blue)">${formatP(b.svc)}</span>
+        <span class="bol-prod" style="color:${hasProd?'var(--amber)':'var(--muted)'}">${hasProd?formatP(b.prod):'—'}</span>
+        <div class="bol-svc-bar">
+          <div class="bol-svc-fill" style="width:${svcPct}%"></div>
+          ${hasProd?`<div class="bol-prod-fill" style="width:${prodPct}%;background:var(--amber);opacity:0.7"></div>`:''}
+        </div>
+        <span class="bol-ratio" style="color:${b.ratio===null?'var(--muted)':b.ratio<1?'var(--green)':b.ratio<3?'var(--amber)':'var(--muted2)'}">${ratioStr}</span>
+        ${hasProd?`<span class="bol-tag" style="background:var(--amber-dim);color:var(--amber)">+prod</span>`:`<span class="bol-tag" style="background:var(--surface2);color:var(--muted)">solo svc</span>`}
+      </div>`;
+    }).join('');
+
+    const penetPct=Math.min(e.pctProd/maxPct*100,100);
+    const prodBarPct=e.avgProd/maxAvgProd*100;
+
+    return `<div class="emp-card ${e.status}">
+      <div class="emp-header">
+        <div class="emp-avatar" style="background:${col}22;color:${col}">${e.name.charAt(0)}</div>
+        <div>
+          <div class="emp-name">${e.name}</div>
+          <div class="emp-sub">${e.n} boletas con servicios · ${MESES[month]} ${year}</div>
+        </div>
+        <div class="emp-status-badge">
+          <span class="status-pill ${e.statusClass}">${e.statusLabel}</span>
+          <span style="font-size:10px;font-family:'DM Mono',monospace;color:${col};font-weight:500">${e.pctProd.toFixed(0)}% con productos</span>
+        </div>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric">
+          <div class="metric-lbl">Boletas</div>
+          <div class="metric-val">${e.n}</div>
+          <div class="metric-sub">${e.nProd} con productos</div>
+        </div>
+        <div class="metric">
+          <div class="metric-lbl">Avg $ servicios</div>
+          <div class="metric-val" style="font-size:15px;color:var(--blue)">${formatP(e.avgSvc)}</div>
+          <div class="metric-sub">por boleta</div>
+        </div>
+        <div class="metric">
+          <div class="metric-lbl">Avg $ productos</div>
+          <div class="metric-val" style="font-size:15px;color:var(--amber)">${formatP(e.avgProd)}</div>
+          <div class="metric-sub">por boleta</div>
+        </div>
+        <div class="metric">
+          <div class="metric-lbl">Avg $ total</div>
+          <div class="metric-val" style="font-size:15px">${formatP(e.avgTotal)}</div>
+          <div class="metric-sub">por boleta</div>
+        </div>
+        <div class="metric">
+          <div class="metric-lbl">Ratio svc/prod</div>
+          <div class="metric-val" style="color:${e.avgRatio===null?'var(--muted)':e.avgRatio<1?'var(--green)':e.avgRatio<3?'var(--amber)':'var(--red)'};font-size:18px">
+            ${e.avgRatio!==null?e.avgRatio.toFixed(2):'—'}
+          </div>
+          <div class="metric-sub">${e.avgRatio===null?'sin productos':e.avgRatio<1?'más prod que svc':e.avgRatio<3?'equilibrado':'predomina svc'}</div>
+        </div>
+      </div>
+
+      <div class="pct-bar-wrap">
+        <div class="pct-bar-label">
+          <span class="pct-bar-title">Penetración de productos</span>
+          <span class="pct-bar-val" style="color:${col}">${e.pctProd.toFixed(1)}% de boletas</span>
+        </div>
+        <div class="pct-bar-track">
+          <div class="pct-bar-fill" style="width:${penetPct}%;background:${col}"></div>
+        </div>
+      </div>
+
+      <div class="boleta-section">
+        <div class="boleta-section-title" style="display:flex;justify-content:space-between">
+          <span>Detalle por boleta</span>
+          <span style="color:var(--blue)">$ servicios</span>
+          <span style="color:var(--amber)">$ productos</span>
+          <span>ratio</span>
+        </div>
+        <div class="boleta-scroll">${boletaRows}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function formatP(n){
+  if(!n&&n!==0)return'—';
+  return'$'+Math.round(n).toLocaleString('es-AR');
+}
+function toTitle(s){
+  if(!s)return s;
+  return s.toLowerCase().replace(/(?:^|\s)\S/g,c=>c.toUpperCase());
+}
+
+// ── SHELL INTEGRATION ──────────────────────────────────────
+window.addEventListener('message',function(evt){
+  if(!evt.data||evt.data.type!=='DBF_DATA')return;
+  const data=evt.data.files;
+  const keys=['boletas','bs','bp','emp','servicios'];
+  for(const key of keys){
+    if(data[key]){
+      FILES[key]=data[key];
+      const card=document.getElementById('card-'+key);
+      if(card)card.classList.add('loaded');
+      const st=document.getElementById('st-'+key);
+      if(st)st.textContent='✓ '+data[key].length+' reg.';
+    }
+  }
+  if(REQUIRED.every(k=>FILES[k])){
+    const up=document.getElementById('upload-screen');
+    if(up)up.style.display='none';
+    analyze();
+  }
+});
+window.addEventListener('load',()=>window.parent.postMessage({type:'MODULE_READY'},'*'));
+</script>
+</body>
+</html>

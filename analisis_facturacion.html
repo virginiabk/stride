@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análisis Facturación</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0f11;
+    --surface: #16181c;
+    --surface2: #1e2126;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text: #e8e9eb;
+    --muted: #666b74;
+    --accent: #c8f050;
+    --accent-dim: rgba(200,240,80,0.12);
+    --red: #ff5f5f;
+    --red-dim: rgba(255,95,95,0.12);
+    --green: #3ddc84;
+    --green-dim: rgba(61,220,132,0.12);
+    --blue: #5b9cf6;
+    --blue-dim: rgba(91,156,246,0.12);
+    --amber: #f5a623;
+    --amber-dim: rgba(245,166,35,0.12);
+    --purple: #b48bff;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .logo h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .logo .dot {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-bottom: 2px;
+    flex-shrink: 0;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  select {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  select:hover { border-color: var(--accent); }
+  select option { background: #1e2126; }
+
+  /* ── UPLOAD ZONE ── */
+  #upload-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 65px);
+    gap: 32px;
+    padding: 40px;
+  }
+
+  .upload-title {
+    text-align: center;
+  }
+  .upload-title h2 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+  .upload-title p {
+    font-size: 14px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .upload-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 260px);
+    gap: 16px;
+  }
+
+  .upload-card {
+    background: var(--surface);
+    border: 1px dashed var(--border2);
+    border-radius: 14px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .upload-card:hover { border-color: var(--accent); background: var(--surface2); }
+  .upload-card.loaded { border-color: var(--green); border-style: solid; }
+
+  .upload-card .icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+  .upload-card .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .upload-card .card-desc {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    line-height: 1.5;
+  }
+  .upload-card .status {
+    margin-top: 12px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+  }
+  .upload-card.loaded .status { color: var(--green); }
+
+  input[type=file] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .btn-analyze {
+    background: var(--accent);
+    color: #0e0f11;
+    border: none;
+    padding: 13px 36px;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: -0.01em;
+  }
+  .btn-analyze:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(200,240,80,0.25); }
+  .btn-analyze:disabled { opacity: 0.3; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* ── DASHBOARD ── */
+  #dashboard { display: none; padding: 28px 32px 48px; }
+
+  .period-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .period-label span {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* KPI row */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .kpi .kpi-lbl {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .kpi .kpi-val {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .kpi .kpi-sub {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+  }
+
+  /* Grid 2 col */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+  }
+
+  .panel-title {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 18px;
+  }
+  .chart-legend-item { display:flex;align-items:center;gap:6px;font-size:11px;
+    font-family:'DM Mono',monospace;color:var(--muted2);white-space:nowrap }
+  .chart-legend-dot { width:24px;height:3px;border-radius:2px;flex-shrink:0 }
+
+  /* Summary table */
+  .stbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .stbl th {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0 10px 10px 0;
+    text-align: right;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+  }
+  .stbl th:first-child { text-align: left; }
+  .stbl td {
+    padding: 9px 10px 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    text-align: right;
+    color: var(--muted);
+  }
+  .stbl td:first-child {
+    text-align: left;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .stbl tr:last-child td { border-bottom: none; }
+  .stbl .ok { color: var(--green); }
+  .stbl .bad { color: var(--red); }
+  .stbl .total-row td { color: var(--text); font-weight: 600; border-top: 1px solid var(--border2); border-bottom: none; padding-top: 12px; margin-top: 4px; }
+  .stbl .total-row td:first-child { font-family: 'Syne', sans-serif; }
+
+  /* Bar chart */
+  .bar-section { margin-bottom: 10px; }
+  .bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+  }
+  .bar-name { font-size: 13px; font-weight: 600; }
+  .bar-info { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+  .bar-track {
+    width: 100%;
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 3px;
+  }
+  .bar-fill { height: 100%; border-radius: 99px; transition: width 0.8s cubic-bezier(0.16,1,0.3,1); }
+  .bar-sub {
+    display: flex;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .bar-sub .ok { color: var(--green); }
+  .bar-sub .bad { color: var(--red); }
+
+  /* Stacked bar */
+  .stacked-bar {
+    display: flex;
+    height: 32px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .stacked-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    transition: width 0.8s cubic-bezier(0.16,1,0.3,1);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .note-box {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 14px;
+  }
+  .note-box b { color: var(--amber); font-weight: 500; }
+
+  /* Pending boletas table */
+  .pending-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .pending-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0 8px 10px 0;
+    text-align: right;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+  }
+  .pending-table th:first-child { text-align: left; }
+  .pending-table td {
+    padding: 7px 8px 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+  }
+  .pending-table td:first-child { text-align: left; color: var(--text); }
+  .pending-table tr:last-child td { border-bottom: none; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+  }
+  .badge-ef { background: var(--amber-dim); color: var(--amber); }
+  .badge-ot { background: var(--blue-dim); color: var(--blue); }
+
+  .scroll-table { max-height: 280px; overflow-y: auto; }
+  .scroll-table::-webkit-scrollbar { width: 4px; }
+  .scroll-table::-webkit-scrollbar-track { background: transparent; }
+  .scroll-table::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+  #no-data-msg {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="dot"></div>
+    <h1>Análisis Facturación</h1>
+  </div>
+  <div class="header-right">
+    <select id="period-select" onchange="renderDashboard()" style="display:none;">
+      <option value="">— Seleccionar período —</option>
+    </select>
+  </div>
+</header>
+
+<!-- UPLOAD SCREEN -->
+<div id="upload-screen">
+  <div class="upload-title">
+    <h2>Importar archivos DBF</h2>
+    <p>Seleccioná los tres archivos para comenzar el análisis</p>
+  </div>
+
+  <div class="upload-grid">
+    <label class="upload-card" id="card-boletas">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('boletas', this)">
+      <div class="icon">📋</div>
+      <div class="card-title">BOLETAS.DBF</div>
+      <div class="card-desc">Boletas cobradas<br>con fecha y monto</div>
+      <div class="status" id="status-boletas">Sin cargar</div>
+    </label>
+
+    <label class="upload-card" id="card-bv">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('bv', this)">
+      <div class="icon">💳</div>
+      <div class="card-title">BOLETASVALORES.DBF</div>
+      <div class="card-desc">Medios de pago<br>por boleta</div>
+      <div class="status" id="status-bv">Sin cargar</div>
+    </label>
+
+    <label class="upload-card" id="card-valores">
+      <input type="file" accept=".dbf,.DBF" onchange="loadFile('valores', this)">
+      <div class="icon">🏷️</div>
+      <div class="card-title">VALORES.DBF</div>
+      <div class="card-desc">Tabla de medios<br>de pago (1=Efectivo)</div>
+      <div class="status" id="status-valores">Sin cargar</div>
+    </label>
+  </div>
+
+  <button class="btn-analyze" id="btn-analyze" disabled onclick="analyze()">
+    Analizar →
+  </button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="period-label">
+    Período seleccionado: <span id="period-display">—</span>
+  </div>
+
+  <!-- Trend chart -->
+  <div class="panel" style="margin-bottom:20px">
+    <div class="panel-title" id="chart-title">Facturación acumulada diaria — últimos 6 meses</div>
+    <div id="chart-legend" style="display:flex;gap:16px;margin-bottom:12px;flex-wrap:wrap"></div>
+    <div style="position:relative;width:100%;height:260px">
+      <canvas id="trend-chart"></canvas>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-lbl">Total boletas</div>
+      <div class="kpi-val" id="kpi-total">—</div>
+      <div class="kpi-sub" id="kpi-total-sub"></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Con CAE ✓</div>
+      <div class="kpi-val ok" id="kpi-cae" style="color:var(--green)">—</div>
+      <div class="kpi-sub" id="kpi-cae-sub"></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Sin CAE ✗</div>
+      <div class="kpi-val" id="kpi-nocae" style="color:var(--red)">—</div>
+      <div class="kpi-sub" id="kpi-nocae-sub"></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Monto total</div>
+      <div class="kpi-val" id="kpi-monto" style="font-size:20px;">—</div>
+      <div class="kpi-sub" id="kpi-monto-sub"></div>
+    </div>
+    <div class="kpi" id="kpi-prodsvc-card" style="display:none">
+      <div class="kpi-lbl">Productos / Servicios</div>
+      <div style="display:flex;align-items:center;gap:0;margin-top:4px;border-radius:8px;overflow:hidden;height:32px">
+        <div id="kpi-prod-bar" style="background:var(--amber);display:flex;align-items:center;justify-content:center;
+          font-size:12px;font-weight:700;color:#0e0f11;font-family:'DM Mono',monospace;transition:width 0.6s;min-width:0;overflow:hidden;white-space:nowrap">
+        </div>
+        <div id="kpi-svc-bar" style="background:var(--blue);display:flex;align-items:center;justify-content:center;
+          font-size:12px;font-weight:700;color:#fff;font-family:'DM Mono',monospace;transition:width 0.6s;min-width:0;overflow:hidden;white-space:nowrap">
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:5px">
+        <span style="font-size:10px;font-family:'DM Mono',monospace;color:var(--amber)" id="kpi-prod-lbl">—</span>
+        <span style="font-size:10px;font-family:'DM Mono',monospace;color:var(--blue)" id="kpi-svc-lbl">—</span>
+      </div>
+      </div>
+  </div>
+
+  <!-- Row 1 -->
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Resumen por grupo de medio de pago</div>
+      <table class="stbl" id="tbl-resumen"></table>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Distribución CAE — total boletas</div>
+      <div class="stacked-bar" id="stacked-bar"></div>
+      <div class="legend" id="stacked-legend"></div>
+      <div class="panel-title" style="margin-top:20px; margin-bottom:14px;">Boletas sin CAE a regularizar</div>
+      <div id="bars-pending"></div>
+    </div>
+  </div>
+
+  <!-- Row 2 -->
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Desglose por medio de pago individual</div>
+      <table class="stbl" id="tbl-detalle"></table>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Listado boletas sin CAE</div>
+      <div class="scroll-table">
+        <table class="pending-table" id="tbl-pending"></table>
+      </div>
+      <div id="note-pending" class="note-box" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DBF READER ──────────────────────────────────────────────
+function parseDBF(buffer) {
+  const view = new DataView(buffer);
+  const numRecords = view.getUint32(4, true);
+  const headerSize = view.getUint16(8, true);
+  const recordSize = view.getUint16(10, true);
+
+  const fields = [];
+  let offset = 32;
+  while (offset < headerSize - 1) {
+    const terminator = view.getUint8(offset);
+    if (terminator === 0x0D) break;
+    if (offset + 32 > buffer.byteLength) break;
+    const nameBytes = new Uint8Array(buffer, offset, 11);
+    let name = '';
+    for (let i = 0; i < 11; i++) {
+      if (nameBytes[i] === 0) break;
+      name += String.fromCharCode(nameBytes[i]);
+    }
+    const type = String.fromCharCode(view.getUint8(offset + 11));
+    const length = view.getUint8(offset + 16);
+    fields.push({ name, type, length });
+    offset += 32;
+  }
+
+  const dec = new TextDecoder('latin1');
+  const records = [];
+  let recOffset = headerSize;
+
+  for (let i = 0; i < numRecords; i++) {
+    if (recOffset >= buffer.byteLength) break;
+    const deletedFlag = view.getUint8(recOffset);
+    recOffset++;
+    if (deletedFlag === 0x2A) { recOffset += recordSize - 1; continue; }
+    const rec = {};
+    for (const f of fields) {
+      const raw = new Uint8Array(buffer, recOffset, f.length);
+      const str = dec.decode(raw).trim();
+      recOffset += f.length;
+      if (f.type === 'N') rec[f.name] = str === '' ? 0 : parseFloat(str) || 0;
+      else if (f.type === 'D') {
+        if (str.length === 8) {
+          rec[f.name] = new Date(+str.slice(0,4), +str.slice(4,6)-1, +str.slice(6,8));
+        } else rec[f.name] = null;
+      }
+      else if (f.type === 'L') rec[f.name] = 'TYty'.includes(str[0]);
+      else rec[f.name] = str;
+    }
+    records.push(rec);
+  }
+  return records;
+}
+
+// ── STATE ──────────────────────────────────────────────────
+const state = { boletas: null, bv: null, valores: null, bp: null, bs: null };
+
+function loadFile(key, input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    state[key] = parseDBF(e.target.result);
+    document.getElementById('card-' + (key === 'bv' ? 'bv' : key)).classList.add('loaded');
+    document.getElementById('status-' + (key === 'bv' ? 'bv' : key)).textContent = `✓ ${file.name} (${state[key].length} reg.)`;
+    checkReady();
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function checkReady() {
+  const ready = state.boletas && state.bv && state.valores;
+  document.getElementById('btn-analyze').disabled = !ready;
+}
+
+// ── ANALYSIS ───────────────────────────────────────────────
+let analysisData = {};
+
+function analyze() {
+  const { boletas, bv, valores } = state;
+
+  // Build valores map
+  const valorMap = {};
+  for (const v of valores) valorMap[v.ID] = v.DESCRIPCIO || v.ID;
+
+  // Classify bv rows
+  const bvEnriched = bv.map(row => ({
+    ...row,
+    mdpNombre: valorMap[row.IDVALOR] || row.IDVALOR,
+    mdpGrupo: row.IDVALOR === '001' ? 'Efectivo' : 'Otros MDP'
+  }));
+
+  // Build bv index by boleta ID
+  const bvByBoleta = {};
+  for (const row of bvEnriched) {
+    if (!bvByBoleta[row.ID]) bvByBoleta[row.ID] = [];
+    bvByBoleta[row.ID].push(row);
+  }
+
+  // Classify each boleta's MDP
+  function getBolMDP(id) {
+    const rows = bvByBoleta[id] || [];
+    if (!rows.length) return 'Sin dato';
+    const ef = rows.filter(r => r.mdpGrupo === 'Efectivo').reduce((s,r) => s + r.MONTO, 0);
+    const ot = rows.filter(r => r.mdpGrupo === 'Otros MDP').reduce((s,r) => s + r.MONTO, 0);
+    if (ef > 0 && ot === 0) return 'Efectivo';
+    if (ot > 0 && ef === 0) return 'Otros MDP';
+    if (ef > 0 && ot > 0) return ef >= ot ? 'Efectivo' : 'Otros MDP';
+    return 'Sin dato';
+  }
+
+  // Get available periods
+  const periods = {};
+  for (const b of boletas) {
+    if (!b.FECHA) continue;
+    const d = b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA);
+    if (isNaN(d)) continue;
+    const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+    if (!periods[key]) periods[key] = true;
+  }
+
+  const periodKeys = Object.keys(periods).sort().reverse();
+  const sel = document.getElementById('period-select');
+  sel.innerHTML = periodKeys.map(k => {
+    const [y, m] = k.split('-');
+    const meses = ['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+    return `<option value="${k}">${meses[+m]} ${y}</option>`;
+  }).join('');
+  sel.style.display = '';
+
+  // Store enriched data globally
+  analysisData = { boletas, bvByBoleta, bvEnriched, valorMap, bp: state.bp, bs: state.bs };
+
+  document.getElementById('upload-screen').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+
+  renderDashboard();
+}
+
+function renderDashboard() {
+  const sel = document.getElementById('period-select');
+  const periodKey = sel.value;
+  if (!periodKey) return;
+
+  const [year, month] = periodKey.split('-').map(Number);
+  const meses = ['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  document.getElementById('period-display').textContent = `${meses[month]} ${year}`;
+
+  const { boletas, bvByBoleta, bvEnriched } = analysisData;
+
+  // Filter boletas for period
+  const mar = boletas.filter(b => {
+    const d = b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA);
+    return !isNaN(d) && d.getFullYear() === year && d.getMonth()+1 === month;
+  }).map(b => ({
+    ...b,
+    tieneCae: b.CAE > 0,
+    mdpGrupo: getBolMDP_inner(b.ID, bvByBoleta)
+  }));
+
+  // ── TREND CHART: last 6 months, daily monto ──
+  renderTrendChart(year, month);
+
+  if (!mar.length) {
+    document.getElementById('dashboard').innerHTML = '<div id="no-data-msg">No hay boletas para el período seleccionado.</div>';
+    return;
+  }
+
+  const total = mar.length;
+  const conCae = mar.filter(b => b.tieneCae);
+  const sinCae = mar.filter(b => !b.tieneCae && b.mdpGrupo !== 'Sin dato');
+  const montoTotal = mar.reduce((s,b) => s+b.MONTO, 0);
+  const montoCae = conCae.reduce((s,b) => s+b.MONTO, 0);
+  const montoNoCae = sinCae.reduce((s,b) => s+b.MONTO, 0);
+
+  // KPIs
+  const pct = v => Math.round(v * 10) / 10;
+  document.getElementById('kpi-total').textContent = total;
+  document.getElementById('kpi-total-sub').textContent = `${formatPeso(montoTotal)}`;
+  document.getElementById('kpi-cae').textContent = conCae.length;
+  document.getElementById('kpi-cae-sub').textContent = `${formatPeso(montoCae)} · ${pct(conCae.length/total*100)}%`;
+  document.getElementById('kpi-nocae').textContent = sinCae.length;
+  document.getElementById('kpi-nocae-sub').textContent = `${formatPeso(montoNoCae)} · ${pct(sinCae.length/total*100)}%`;
+  document.getElementById('kpi-monto').textContent = formatPeso(montoTotal);
+  document.getElementById('kpi-monto-sub').textContent = `${conCae.length + sinCae.length} boletas con pago`;
+
+  // ── PRODUCTOS / SERVICIOS card ──
+  const { bp, bs } = analysisData;
+  const periodBolIds = new Set(mar.map(b => b.ID));
+  const card = document.getElementById('kpi-prodsvc-card');
+  if (bp && bs) {
+    card.style.display = '';
+    const montoProd = bp.filter(r => periodBolIds.has(r.ID)).reduce((s, r) => s + (r.MONTO || 0), 0);
+    const montoSvc  = bs.filter(r => periodBolIds.has(r.ID)).reduce((s, r) => s + (r.PRECIO || 0), 0);
+    const total2 = montoProd + montoSvc;
+    if (total2 > 0) {
+      const pctProd = Math.round(montoProd / total2 * 100);
+      const pctSvc  = 100 - pctProd;
+      document.getElementById('kpi-prod-bar').style.width = pctProd + '%';
+      document.getElementById('kpi-prod-bar').textContent = pctProd >= 10 ? pctProd + '%' : '';
+      document.getElementById('kpi-svc-bar').style.width  = pctSvc  + '%';
+      document.getElementById('kpi-svc-bar').textContent  = pctSvc  >= 10 ? pctSvc  + '%' : '';
+      document.getElementById('kpi-prod-lbl').textContent = `Prod ${pctProd}% · ${formatPeso(montoProd)}`;
+      document.getElementById('kpi-svc-lbl').textContent  = `Svc ${pctSvc}% · ${formatPeso(montoSvc)}`;
+    }
+  } else {
+    card.style.display = 'none';
+  }
+
+  // Resumen por grupo
+  const grupos = ['Efectivo', 'Otros MDP'];
+  let tblResHtml = `<thead><tr>
+    <th>Grupo</th><th>Con CAE</th><th>Sin CAE</th><th>Total $</th>
+  </tr></thead><tbody>`;
+  let totalConCant=0, totalConMonto=0, totalSinCant=0, totalSinMonto=0;
+  for (const g of grupos) {
+    const gBols = mar.filter(b => b.mdpGrupo === g);
+    const gCon = gBols.filter(b => b.tieneCae);
+    const gSin = gBols.filter(b => !b.tieneCae);
+    const gMonto = gBols.reduce((s,b)=>s+b.MONTO,0);
+    totalConCant += gCon.length; totalConMonto += gCon.reduce((s,b)=>s+b.MONTO,0);
+    totalSinCant += gSin.length; totalSinMonto += gSin.reduce((s,b)=>s+b.MONTO,0);
+    tblResHtml += `<tr>
+      <td>${g}</td>
+      <td class="ok">${gCon.length} · ${formatPeso(gCon.reduce((s,b)=>s+b.MONTO,0))}</td>
+      <td class="bad">${gSin.length} · ${formatPeso(gSin.reduce((s,b)=>s+b.MONTO,0))}</td>
+      <td>${formatPeso(gMonto)}</td>
+    </tr>`;
+  }
+  tblResHtml += `<tr class="total-row">
+    <td>Total</td>
+    <td class="ok">${totalConCant} · ${formatPeso(totalConMonto)}</td>
+    <td class="bad">${totalSinCant} · ${formatPeso(totalSinMonto)}</td>
+    <td>${formatPeso(montoTotal)}</td>
+  </tr></tbody>`;
+  document.getElementById('tbl-resumen').innerHTML = tblResHtml;
+
+  // Stacked bar
+  const pctCon = conCae.length / total * 100;
+  const pctSin = sinCae.length / total * 100;
+  const pctSD  = (total - conCae.length - sinCae.length) / total * 100;
+  document.getElementById('stacked-bar').innerHTML = `
+    <div class="stacked-seg" style="width:${pctCon}%;background:var(--green);color:#0e0f11;">
+      ${pctCon > 8 ? conCae.length : ''}
+    </div>
+    <div class="stacked-seg" style="width:${pctSin}%;background:var(--red);color:#fff;">
+      ${pctSin > 5 ? sinCae.length : ''}
+    </div>
+    ${pctSD > 0 ? `<div class="stacked-seg" style="width:${pctSD}%;background:var(--surface2);color:var(--muted);">${pctSD > 5 ? '?' : ''}</div>` : ''}
+  `;
+  document.getElementById('stacked-legend').innerHTML = `
+    <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Con CAE (${conCae.length})</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Sin CAE (${sinCae.length})</div>
+    ${pctSD > 0 ? `<div class="legend-item"><div class="legend-dot" style="background:var(--surface2);border:1px solid var(--border2)"></div>Sin dato (${Math.round(total*pctSD/100)})</div>` : ''}
+  `;
+
+  // Bars: boletas sin cae por grupo
+  const COLORS = { Efectivo: '#f5a623', 'Otros MDP': '#5b9cf6' };
+  let barsPendHtml = '';
+  const maxMonto = Math.max(...grupos.map(g => mar.filter(b=>b.mdpGrupo===g&&!b.tieneCae).reduce((s,b)=>s+b.MONTO,0)));
+  for (const g of grupos) {
+    const gSin = mar.filter(b => b.mdpGrupo === g && !b.tieneCae);
+    const gMonto = gSin.reduce((s,b)=>s+b.MONTO,0);
+    const pct = maxMonto > 0 ? gMonto/maxMonto*100 : 0;
+    const col = COLORS[g] || '#888';
+    barsPendHtml += `<div class="bar-section">
+      <div class="bar-header">
+        <span class="bar-name">${g}</span>
+        <span class="bar-info">${gSin.length} bol · ${formatPeso(gMonto)}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col}"></div></div>
+    </div>`;
+  }
+  document.getElementById('bars-pending').innerHTML = barsPendHtml;
+
+  // Detalle por MDP individual
+  const bvMarIds = new Set(mar.map(b => b.ID));
+  const { bvEnriched: bvE, valorMap } = analysisData;
+  const bvMar = bvE.filter(r => bvMarIds.has(r.ID));
+
+  // Group by nombre + cae
+  const detMap = {};
+  for (const row of bvMar) {
+    const bol = mar.find(b => b.ID === row.ID);
+    if (!bol) continue;
+    const caeKey = bol.tieneCae ? 'con' : 'sin';
+    const key = `${row.mdpNombre}__${caeKey}`;
+    if (!detMap[key]) detMap[key] = { nombre: row.mdpNombre, cae: caeKey, cant: new Set(), monto: 0 };
+    detMap[key].cant.add(row.ID);
+    detMap[key].monto += row.MONTO;
+  }
+
+  // Consolidate names (TRANSFER + TRANSFEREN → Transferencia)
+  const nombreMap = {};
+  for (const v of Object.values(detMap)) {
+    const nombre = normalizeNombre(v.nombre);
+    const key = `${nombre}__${v.cae}`;
+    if (!nombreMap[key]) nombreMap[key] = { nombre, cae: v.cae, cant: new Set(), monto: 0 };
+    v.cant.forEach(id => nombreMap[key].cant.add(id));
+    nombreMap[key].monto += v.monto;
+  }
+
+  const detalleRows = Object.values(nombreMap);
+  const nombresUnicos = [...new Set(detalleRows.map(r => r.nombre))].sort();
+
+  let tblDetHtml = `<thead><tr><th>Medio</th><th>Con CAE</th><th>Sin CAE</th></tr></thead><tbody>`;
+  for (const nombre of nombresUnicos) {
+    const conRow = detalleRows.find(r => r.nombre === nombre && r.cae === 'con');
+    const sinRow = detalleRows.find(r => r.nombre === nombre && r.cae === 'sin');
+    tblDetHtml += `<tr>
+      <td>${nombre}</td>
+      <td class="ok">${conRow ? `${conRow.cant.size} · ${formatPeso(conRow.monto)}` : '—'}</td>
+      <td class="bad">${sinRow ? `${sinRow.cant.size} · ${formatPeso(sinRow.monto)}` : '—'}</td>
+    </tr>`;
+  }
+  tblDetHtml += '</tbody>';
+  document.getElementById('tbl-detalle').innerHTML = tblDetHtml;
+
+  // Pending boletas list
+  const pendBols = mar.filter(b => !b.tieneCae && b.mdpGrupo !== 'Sin dato').sort((a,b) => b.MONTO - a.MONTO);
+  let tblPendHtml = `<thead><tr>
+    <th>ID</th><th>Fecha</th><th>Medio</th><th>Monto</th>
+  </tr></thead><tbody>`;
+  for (const b of pendBols) {
+    const d = b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA);
+    const fechaStr = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+    const badgeClass = b.mdpGrupo === 'Efectivo' ? 'badge-ef' : 'badge-ot';
+    tblPendHtml += `<tr>
+      <td>${b.ID}</td>
+      <td>${fechaStr}</td>
+      <td><span class="badge ${badgeClass}">${b.mdpGrupo}</span></td>
+      <td>${formatPeso(b.MONTO)}</td>
+    </tr>`;
+  }
+  tblPendHtml += '</tbody>';
+  document.getElementById('tbl-pending').innerHTML = tblPendHtml;
+
+  // Note for $0 boletas
+  const sinDato = mar.filter(b => b.mdpGrupo === 'Sin dato');
+  const noteEl = document.getElementById('note-pending');
+  if (sinDato.length > 0) {
+    noteEl.style.display = '';
+    noteEl.innerHTML = `<b>Nota:</b> ${sinDato.length} boleta(s) con $0 y sin MDP registrado (posibles cortesías o anulaciones) no incluidas.`;
+  } else {
+    noteEl.style.display = 'none';
+  }
+}
+
+// ── HELPERS ────────────────────────────────────────────────
+function getBolMDP_inner(id, bvByBoleta) {
+  const rows = bvByBoleta[id] || [];
+  if (!rows.length) return 'Sin dato';
+  const ef = rows.filter(r => r.mdpGrupo === 'Efectivo').reduce((s,r) => s + r.MONTO, 0);
+  const ot = rows.filter(r => r.mdpGrupo === 'Otros MDP').reduce((s,r) => s + r.MONTO, 0);
+  if (ef > 0 && ot === 0) return 'Efectivo';
+  if (ot > 0 && ef === 0) return 'Otros MDP';
+  if (ef > 0 && ot > 0) return ef >= ot ? 'Efectivo' : 'Otros MDP';
+  return 'Sin dato';
+}
+
+function normalizeNombre(n) {
+  if (!n) return n;
+  const u = n.toUpperCase();
+  if (u.startsWith('TRANSFER')) return 'Transferencia';
+  if (u === 'EFECTIVO') return 'Efectivo';
+  if (u === 'DEBITO') return 'Débito';
+  if (u === 'CREDITO') return 'Crédito';
+  if (u === 'QR') return 'QR';
+  return n.charAt(0).toUpperCase() + n.slice(1).toLowerCase();
+}
+
+// ── TREND CHART ─────────────────────────────────────────────
+let trendChartInstance = null;
+
+function renderTrendChart(selYear, selMonth) {
+  const { boletas } = analysisData;
+
+  // Build last 6 months relative to selected period
+  const months = [];
+  for (let i = 5; i >= 0; i--) {
+    let m = selMonth - i;
+    let y = selYear;
+    while (m <= 0) { m += 12; y--; }
+    months.push({ year: y, month: m });
+  }
+
+  const MESES_SHORT = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+
+  // Palette: current month is accent, older months progressively dimmer
+  const PALETTE = [
+    'rgba(136,143,154,0.35)',
+    'rgba(136,143,154,0.45)',
+    'rgba(136,143,154,0.55)',
+    'rgba(91,156,246,0.65)',
+    'rgba(91,156,246,0.85)',
+    '#c8f050',  // current (selected) month
+  ];
+
+  // Build cumulative daily monto per month
+  const datasets = months.map((mo, idx) => {
+    const daily = new Array(32).fill(0); // index = day (1-31)
+    for (const b of boletas) {
+      if (!b.FECHA) continue;
+      const d = b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA);
+      if (d.getFullYear() === mo.year && d.getMonth() + 1 === mo.month) {
+        daily[d.getDate()] += b.MONTO || 0;
+      }
+    }
+    // Build cumulative data: each day = sum of all days up to that day
+    // Only include days that exist in the data (skip trailing nulls for current month)
+    const daysInMonth = new Date(mo.year, mo.month, 0).getDate();
+    let cumul = 0;
+    const data = Array.from({length: 31}, (_, i) => {
+      const day = i + 1;
+      if (day > daysInMonth) return null;
+      cumul += daily[day];
+      // For current month, stop at last day with data to avoid flat line
+      if (idx === 5 && daily[day] === 0) {
+        // Check if any future day in this month has data
+        const hasMore = daily.slice(day + 1, daysInMonth + 1).some(v => v > 0);
+        if (!hasMore) return cumul > 0 ? cumul : null;
+      }
+      return cumul;
+    });
+    const label = `${MESES_SHORT[mo.month]} ${mo.year}`;
+    const color = PALETTE[idx];
+    const isCurrent = idx === 5;
+    return {
+      label,
+      data,
+      borderColor: color,
+      backgroundColor: 'transparent',
+      borderWidth: isCurrent ? 2.5 : 1.5,
+      pointRadius: isCurrent ? 3 : 1,
+      pointHoverRadius: 5,
+      tension: 0.3,
+      spanGaps: false,
+    };
+  });
+
+  // Legend
+  document.getElementById('chart-legend').innerHTML = months.map((mo, idx) => {
+    const label = `${MESES_SHORT[mo.month]} ${mo.year}`;
+    const color = PALETTE[idx];
+    return `<div class="chart-legend-item">
+      <div class="chart-legend-dot" style="background:${color}"></div>
+      ${label}
+    </div>`;
+  }).join('');
+
+  // Destroy previous chart if exists
+  if (trendChartInstance) { trendChartInstance.destroy(); trendChartInstance = null; }
+
+  const ctx = document.getElementById('trend-chart');
+  if (!ctx) return;
+
+  const labels = Array.from({length: 31}, (_, i) => i + 1);
+
+  trendChartInstance = new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#16181c',
+          borderColor: 'rgba(255,255,255,0.13)',
+          borderWidth: 1,
+          titleColor: '#888f9a',
+          bodyColor: '#e8e9eb',
+          padding: 10,
+          callbacks: {
+            title: items => `Día ${items[0].label}`,
+            label: item => {
+              if (item.raw === null) return null;
+              return ` ${item.dataset.label}: $${Math.round(item.raw).toLocaleString('es-AR')}`;
+            },
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(255,255,255,0.05)' },
+          ticks: { color: '#5c6370', font: { family: "'DM Mono', monospace", size: 10 } },
+          title: { display: true, text: 'Día del mes', color: '#5c6370',
+            font: { family: "'DM Mono', monospace", size: 10 } }
+        },
+        y: {
+          grid: { color: 'rgba(255,255,255,0.05)' },
+          ticks: {
+            color: '#5c6370',
+            font: { family: "'DM Mono', monospace", size: 10 },
+            callback: v => '$' + (v >= 1000 ? (v/1000).toFixed(0) + 'k' : v)
+          },
+          title: { display: true, text: 'Monto acumulado ($)', color: '#5c6370',
+            font: { family: "'DM Mono', monospace", size: 10 } }
+        }
+      }
+    }
+  });
+}
+
+
+function formatPeso(n) {
+  if (!n && n !== 0) return '—';
+  return '$' + Math.round(n).toLocaleString('es-AR');
+}
+
+// ── SHELL INTEGRATION ──────────────────────────────────────
+window.addEventListener('message', function(evt) {
+  if (!evt.data || evt.data.type !== 'DBF_DATA') return;
+  const data = evt.data.files;
+  const keys = ['boletas', 'bv', 'valores', 'bp', 'bs'];
+  let loaded = 0;
+  for (const key of keys) {
+    if (data[key]) {
+      state[key] = data[key];
+      loaded++;
+      const st = document.getElementById('status-' + key) || document.getElementById('st-' + key);
+      if (st) st.textContent = '✓ ' + data[key].length + ' reg.';
+      const card = document.getElementById('card-' + key);
+      if (card) card.classList.add('loaded');
+    }
+  }
+  if (loaded > 0 && state.boletas && state.bv && state.valores) {
+    const up = document.getElementById('upload-screen');
+    if (up) up.style.display = 'none';
+    analyze();
+  }
+});
+window.addEventListener('load', () => window.parent.postMessage({ type: 'MODULE_READY' }, '*'));
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</body>
+</html>
