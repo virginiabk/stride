@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<title>Cronograma</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root[data-theme="dark"]  {--bg:#0e0f11;--surface:#16181c;--surface2:#1e2126;--surface3:#252830;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--text:#e8e9eb;--muted:#5c6370;--muted2:#888f9a;--accent:#c8f050;--red:#ff6b6b;--green:#3ddc84;--amber:#f5a623;--blue:#5b9cf6;--purple:#c084fc;}
+:root[data-theme="light"] {--bg:#f4f5f7;--surface:#ffffff;--surface2:#f0f1f4;--surface3:#e8eaef;--border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);--text:#1a1c22;--muted:#8b909e;--muted2:#6b7280;--accent:#5a7a00;--red:#dc2626;--green:#16a34a;--amber:#d97706;--blue:#2563eb;--purple:#7c3aed;}
+:root[data-theme="modern"]{--bg:#0a0e1a;--surface:#111827;--surface2:#1a2235;--surface3:#1f2d42;--border:rgba(99,179,237,0.1);--border2:rgba(99,179,237,0.2);--text:#e2e8f0;--muted:#4a6080;--muted2:#7a95b0;--accent:#38bdf8;--red:#f87171;--green:#34d399;--amber:#fbbf24;--blue:#818cf8;--purple:#a78bfa;}
+[data-theme="corporate"] h1,[data-theme="corporate"] h2,[data-theme="corporate"] h3{font-family:'Inter',sans-serif;letter-spacing:-0.01em}
+:root[data-theme="corporate"]{--font-body:'Inter',sans-serif;--font-mono:'Inter',sans-serif;--bg:#f0f2f5;--surface:#ffffff;--surface2:#f7f8fa;--surface3:#eceef2;--border:rgba(0,0,0,0.06);--border2:rgba(0,0,0,0.10);--text:#1e2330;--muted:#9299a8;--muted2:#6b7484;--accent:#3b5bdb;--red:#e03131;--green:#2f9e44;--amber:#e67700;--blue:#1971c2;--purple:#7048e8;}
+
+body{background:var(--bg);color:var(--text);font-family:var(--font-body,'Syne',sans-serif);min-height:100vh;display:flex;flex-direction:column}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:1px solid var(--border);flex-shrink:0;gap:12px}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-dot{width:8px;height:8px;background:var(--accent);border-radius:50%}
+.logo h1{font-size:15px;font-weight:800;letter-spacing:-0.02em}
+.header-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font-family:var(--font-body,'Syne',sans-serif);font-size:12px;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn-accent{background:var(--accent);color:#fff;border-color:transparent}
+.btn-accent:hover{opacity:0.88;border-color:transparent}
+.btn-sm{font-size:11px;padding:5px 10px;border-radius:6px}
+
+/* ── UPLOAD ── */
+#upload-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 52px);gap:20px;padding:40px}
+.upload-title h2{font-size:22px;font-weight:800;letter-spacing:-0.02em;margin-bottom:6px;text-align:center}
+.upload-title p{font-size:13px;color:var(--muted2);text-align:center}
+.upload-card{background:var(--surface);border:1.5px dashed var(--border2);border-radius:12px;padding:24px 40px;text-align:center;cursor:pointer;transition:all 0.15s;position:relative;overflow:hidden}
+.upload-card:hover,.upload-card.loaded{border-color:var(--accent)}
+.upload-card.loaded{border-style:solid;border-color:var(--green)}
+.upload-card input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.uc-icon{font-size:24px;margin-bottom:8px}
+.uc-name{font-size:11px;font-weight:700;font-family:var(--font-mono,'DM Mono',monospace);text-transform:uppercase;letter-spacing:0.05em}
+.uc-status{font-size:10px;color:var(--muted2);margin-top:6px}
+.upload-card.loaded .uc-status{color:var(--green)}
+
+/* ── MAIN ── */
+#main{padding:20px 24px;flex:1;display:flex;flex-direction:column;gap:16px}
+
+/* ── TOP BAR ── */
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.week-nav{display:flex;align-items:center;gap:8px}
+.week-title{font-size:16px;font-weight:700;letter-spacing:-0.01em}
+.week-sub{font-size:11px;color:var(--muted2);font-family:var(--font-mono,'DM Mono',monospace);margin-left:4px}
+.nav-btn{background:var(--surface2);border:1px solid var(--border2);color:var(--text);width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── SHIFT CONFIG INLINE ── */
+.shift-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+.shift-group{display:flex;align-items:center;gap:8px}
+.shift-swatch{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.shift-swatch.m{background:linear-gradient(135deg,#a5b4fc,#818cf8)}
+.shift-swatch.t{background:linear-gradient(135deg,#fbbf24,#f59e0b)}
+.shift-sep{width:1px;height:20px;background:var(--border2)}
+.sl{font-size:11px;color:var(--muted2);min-width:30px}
+.time-in{background:var(--surface2);border:1px solid var(--border2);color:var(--text);font-family:var(--font-mono,'DM Mono',monospace);font-size:12px;padding:5px 8px;border-radius:6px;outline:none;transition:border-color 0.15s;width:88px}
+.time-in:focus{border-color:var(--accent)}
+.sname-in{background:var(--surface2);border:1px solid var(--border2);color:var(--text);font-family:var(--font-body,'Syne',sans-serif);font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;outline:none;transition:border-color 0.15s;width:130px}
+.sname-in:focus{border-color:var(--accent)}
+
+/* ── VENDOR TOGGLES ── */
+.vendor-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.vbar-label{font-size:10px;font-family:var(--font-mono,'DM Mono',monospace);text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-right:4px}
+.vtoggle{font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;border:1.5px solid var(--border2);background:var(--surface2);color:var(--muted2);cursor:pointer;transition:all 0.15s;user-select:none}
+.vtoggle:hover{border-color:var(--accent)}
+.vtoggle.visible{border-color:var(--text);color:var(--text);background:var(--surface)}
+
+/* ── GRID WRAPPER ── */
+#grid-wrap{background:#fff;border:1px solid #e2e5ea;border-radius:12px;overflow:hidden;font-family:'Inter',sans-serif}
+
+/* ── CRONOGRAMA TABLE ── */
+#crono-table{width:100%;border-collapse:collapse;table-layout:fixed}
+
+/* header row */
+.th-empty{width:130px;padding:0;background:#f8f9fb}
+.th-day{text-align:center;padding:0;background:#f8f9fb;border-left:1px solid #e8eaef}
+.th-day-inner{padding:10px 8px 6px}
+.th-date{font-size:15px;font-weight:700;color:#1a1c22;line-height:1}
+.th-dow{font-size:11px;font-weight:500;color:#8b909e;margin-top:2px}
+.th-dow.sat{color:#d97706}
+.th-dow.sun{color:#dc2626}
+
+/* emp row */
+.td-emp{padding:10px 14px;border-top:1px solid #e8eaef;background:#f8f9fb;vertical-align:middle;white-space:nowrap}
+.emp-label{font-size:13px;font-weight:700;color:#1a1c22;letter-spacing:0.01em}
+
+/* shift cells */
+.td-cell{padding:5px 6px;border-left:1px solid #e8eaef;text-align:center;vertical-align:middle;cursor:pointer;user-select:none}
+.td-cell:hover .cell-empty{border-color:#a5b4fc;background:rgba(165,180,252,0.05)}
+
+.shift-block{border-radius:8px;padding:8px 6px;display:flex;align-items:center;justify-content:center;min-height:36px;transition:all 0.15s}
+.shift-block:hover{transform:scale(0.97)}
+.shift-block.m{background:linear-gradient(135deg,#a5b4fc 0%,#818cf8 100%)}
+.shift-block.t{background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 100%)}
+.shift-block-time{font-size:13px;font-weight:800;color:#fff;line-height:1;white-space:nowrap}
+
+.cell-empty{width:100%;min-height:36px;border-radius:8px;border:1.5px dashed #dde0e8;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.cell-empty-inner{font-size:14px;color:#d0d3da;line-height:1}
+
+/* day header */
+.th-day{text-align:center;padding:0;background:#f8f9fb;border-left:1px solid #e8eaef}
+.th-day-inner{padding:8px 6px 6px}
+.th-date{font-size:14px;font-weight:700;color:#1a1c22;line-height:1}
+.th-dow{font-size:10px;font-weight:500;color:#8b909e;margin-top:2px}
+.th-dow.sat{color:#d97706}
+.th-dow.sun{color:#dc2626}
+
+/* emp rows */
+.td-emp-name{padding:8px 14px;background:#f8f9fb;vertical-align:middle;white-space:nowrap;border-top:2px solid #e2e5ea}
+.td-emp-shift{padding:4px 14px;background:#f8f9fb;vertical-align:middle;white-space:nowrap}
+.emp-label{font-size:13px;font-weight:700;color:#1a1c22}
+.shift-row-label{font-size:10px;font-weight:600;color:#a0a5b0;letter-spacing:0.05em;display:flex;align-items:center;gap:5px}
+.srl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.srl-dot.m{background:#818cf8}
+.srl-dot.t{background:#f59e0b}
+.row-m td{border-top:1px solid #f0f1f4}
+.row-t td{border-top:1px solid #f0f1f4}
+.row-emp-start td{border-top:2px solid #e2e5ea}
+
+/* ── SHIFT PICKER POPUP ── */
+.shift-picker{position:absolute;z-index:300;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:12px;box-shadow:0 8px 28px rgba(0,0,0,0.15);min-width:200px;display:none;flex-direction:column;gap:8px}
+.shift-picker.open{display:flex}
+.sp-title{font-size:10px;font-family:var(--font-mono,'DM Mono',monospace);text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:2px}
+.sp-row{display:flex;gap:6px;flex-wrap:wrap}
+.sp-btn{flex:1;padding:8px 10px;border-radius:8px;border:1.5px solid var(--border2);background:var(--surface2);color:var(--text);cursor:pointer;font-size:12px;font-weight:600;transition:all 0.15s;text-align:center}
+.sp-btn:hover{border-color:var(--accent)}
+.sp-btn.sp-m{border-color:#818cf8;background:linear-gradient(135deg,#a5b4fc,#818cf8);color:#fff}
+.sp-btn.sp-t{border-color:#f59e0b;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#fff}
+.sp-btn.sp-both{background:linear-gradient(90deg,#818cf8,#f59e0b);color:#fff;border-color:transparent}
+.sp-btn.sp-clear{color:var(--red);border-color:var(--border2)}
+.sp-btn.sp-clear:hover{border-color:var(--red);background:rgba(220,38,38,0.06)}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.2s}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:14px;width:100%;max-width:360px;transform:translateY(10px);transition:transform 0.2s}
+.overlay.open .modal{transform:translateY(0)}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+.modal-hdr h3{font-size:15px;font-weight:700}
+.mclose{background:transparent;border:1px solid var(--border2);color:var(--muted2);width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.mclose:hover{border-color:var(--text);color:var(--text)}
+.modal-body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.mfield label{display:block;font-size:10px;font-family:var(--font-mono,'DM Mono',monospace);text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:5px}
+.mfield input{width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--text);font-family:var(--font-mono,'DM Mono',monospace);font-size:13px;padding:8px 12px;border-radius:7px;outline:none;transition:border-color 0.15s}
+.mfield input:focus{border-color:var(--accent)}
+.modal-footer{display:flex;gap:8px;padding:0 20px 16px;justify-content:flex-end}
+
+/* ── PRINT/EXPORT ── */
+#export-area{position:fixed;top:-9999px;left:-9999px;background:#fff;padding:20px 24px;width:1100px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><div class="logo-dot"></div><h1>Cronograma</h1></div>
+  <div class="header-right">
+    <button class="btn btn-sm" id="btn-reimport" style="display:none" onclick="showUpload()">↑ Reimportar</button>
+    <button class="btn btn-accent btn-sm" onclick="exportPNG()">📷 Exportar PNG</button>
+  </div>
+</header>
+
+<!-- UPLOAD -->
+<div id="upload-screen">
+  <div class="upload-title">
+    <h2>Cronograma semanal</h2>
+    <p>Importá el archivo de empleados para comenzar</p>
+  </div>
+  <label class="upload-card" id="card-emp">
+    <input type="file" accept=".dbf,.DBF" onchange="loadFileLocal('emp',this)">
+    <div class="uc-icon">👤</div>
+    <div class="uc-name">EMPLEADOS.DBF</div>
+    <div class="uc-status" id="st-emp">Sin cargar</div>
+  </label>
+  <button class="btn btn-accent" onclick="initCrono()" id="btn-go" disabled>Ver cronograma →</button>
+</div>
+
+<!-- MAIN -->
+<div id="main" style="display:none">
+
+  <!-- Top bar: week nav + export -->
+  <div class="top-bar">
+    <div class="week-nav">
+      <button class="nav-btn" onclick="changeWeek(-1)">‹</button>
+      <div>
+        <span class="week-title" id="week-title">Semana</span>
+        <span class="week-sub" id="week-sub"></span>
+      </div>
+      <button class="nav-btn" onclick="changeWeek(1)">›</button>
+      <button class="btn btn-sm" style="margin-left:8px" onclick="goToday()">Hoy</button>
+    </div>
+  </div>
+
+  <!-- Shift config inline -->
+  <div class="shift-bar">
+    <div class="shift-group">
+      <div class="shift-swatch m"></div>
+      <input class="sname-in" id="s-m-name" value="Turno Mañana" oninput="saveState();renderGrid()">
+      <span class="sl">De</span>
+      <input type="time" class="time-in" id="s-m-from" value="09:00" oninput="saveState();renderGrid()">
+      <span class="sl">a</span>
+      <input type="time" class="time-in" id="s-m-to"   value="14:00" oninput="saveState();renderGrid()">
+    </div>
+    <div class="shift-sep"></div>
+    <div class="shift-group">
+      <div class="shift-swatch t"></div>
+      <input class="sname-in" id="s-t-name" value="Turno Tarde" oninput="saveState();renderGrid()">
+      <span class="sl">De</span>
+      <input type="time" class="time-in" id="s-t-from" value="15:00" oninput="saveState();renderGrid()">
+      <span class="sl">a</span>
+      <input type="time" class="time-in" id="s-t-to"   value="21:00" oninput="saveState();renderGrid()">
+    </div>
+  </div>
+
+  <!-- Vendor visibility toggles -->
+  <div class="vendor-bar" id="vendor-bar">
+    <span class="vbar-label">Mostrar</span>
+  </div>
+
+  <!-- Grid -->
+  <div id="grid-wrap">
+    <table id="crono-table"></table>
+  </div>
+</div>
+
+<!-- shift picker removed -->
+
+<script>
+// ── STATE ────────────────────────────────────────────────
+const DIAS_KEYS = ['LUNES','MARTES','MIERCOLES','JUEVES','VIERNES','SABADO','DOMINGO'];
+const DIAS_SHORT = ['lun','mar','mié','jue','vie','sáb','dom'];
+const STORAGE_KEY = 'cronograma_v2';
+
+let EMPLEADOS = [];
+let HIDDEN_EMPS = new Set();
+// schedule[empId][absDay] = 'm'|'t'|'both'|'none'
+let SCHEDULE = {};
+let WEEK_OFFSET = 0; // weeks from current
+
+function getShifts() {
+  return {
+    m: { name: document.getElementById('s-m-name')?.value || 'Turno Mañana',
+         from: document.getElementById('s-m-from')?.value || '09:00',
+         to:   document.getElementById('s-m-to')?.value   || '14:00' },
+    t: { name: document.getElementById('s-t-name')?.value || 'Turno Tarde',
+         from: document.getElementById('s-t-from')?.value || '15:00',
+         to:   document.getElementById('s-t-to')?.value   || '21:00' }
+  };
+}
+
+function getWeekDates() {
+  const now = new Date();
+  // Monday of current week
+  const day = now.getDay(); // 0=sun
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - (day === 0 ? 6 : day - 1) + WEEK_OFFSET * 7);
+  monday.setHours(0,0,0,0);
+  return Array.from({length:7}, (_,i) => {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    return d;
+  });
+}
+
+function dateKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (s.schedule)   SCHEDULE    = s.schedule;
+    if (s.hidden)     HIDDEN_EMPS = new Set(s.hidden);
+    if (s.weekOffset) WEEK_OFFSET  = s.weekOffset;
+    if (s.shifts) {
+      if (s.shifts.m) {
+        if (document.getElementById('s-m-name')) document.getElementById('s-m-name').value = s.shifts.m.name;
+        if (document.getElementById('s-m-from')) document.getElementById('s-m-from').value = s.shifts.m.from;
+        if (document.getElementById('s-m-to'))   document.getElementById('s-m-to').value   = s.shifts.m.to;
+      }
+      if (s.shifts.t) {
+        if (document.getElementById('s-t-name')) document.getElementById('s-t-name').value = s.shifts.t.name;
+        if (document.getElementById('s-t-from')) document.getElementById('s-t-from').value = s.shifts.t.from;
+        if (document.getElementById('s-t-to'))   document.getElementById('s-t-to').value   = s.shifts.t.to;
+      }
+    }
+  } catch {}
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    schedule:    SCHEDULE,
+    hidden:      [...HIDDEN_EMPS],
+    weekOffset:  WEEK_OFFSET,
+    shifts:      getShifts()
+  }));
+}
+
+// ── DBF PARSE ────────────────────────────────────────────
+function parseDBF(buffer) {
+  const v = new DataView(buffer);
+  const nRec=v.getUint32(4,true), hSize=v.getUint16(8,true), rSize=v.getUint16(10,true);
+  const fields=[]; let off=32;
+  while(off+32<=buffer.byteLength){
+    if(v.getUint8(off)===0x0D) break;
+    const nb=new Uint8Array(buffer,off,11); let name='';
+    for(let i=0;i<11&&nb[i];i++) name+=String.fromCharCode(nb[i]);
+    fields.push({name, type:String.fromCharCode(v.getUint8(off+11)), len:v.getUint8(off+16)});
+    off+=32;
+  }
+  const dec=new TextDecoder('latin-1'), recs=[]; let rOff=hSize;
+  for(let i=0;i<nRec;i++){
+    if(rOff>=buffer.byteLength) break;
+    const del=v.getUint8(rOff); rOff++;
+    if(del===0x2A){rOff+=rSize-1;continue;}
+    const rec={};
+    for(const f of fields){
+      const raw=new Uint8Array(buffer,rOff,f.len), s=dec.decode(raw).trim(); rOff+=f.len;
+      if(f.type==='N') rec[f.name]=s===''?0:(parseFloat(s)||0);
+      else if(f.type==='L') rec[f.name]='TYty'.includes(s[0]);
+      else rec[f.name]=s;
+    }
+    recs.push(rec);
+  }
+  return recs;
+}
+
+function toTitleCase(s){return (s||'').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}
+
+// ── FILE ─────────────────────────────────────────────────
+function loadFileLocal(key, input){
+  const file=input.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    processEmps(parseDBF(e.target.result));
+    document.getElementById('card-emp').classList.add('loaded');
+    document.getElementById('st-emp').textContent=`✓ ${EMPLEADOS.length} empleados activos`;
+    document.getElementById('btn-go').disabled=false;
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function processEmps(recs){
+  EMPLEADOS = recs
+    .filter(r=>!r.INACTIVO)
+    .sort((a,b)=>(a.NOMBRE||'').localeCompare(b.NOMBRE||'','es'));
+  buildDefaultSchedule();
+}
+
+function buildDefaultSchedule(){
+  const dates = getWeekDates();
+  for(const emp of EMPLEADOS){
+    if(!SCHEDULE[emp.ID]) SCHEDULE[emp.ID]={};
+    for(let d=0;d<7;d++){
+      const dk = dateKey(dates[d]);
+      if(SCHEDULE[emp.ID][dk] === undefined){
+        // default: assign single-shift based on DBF hours
+        const dayKey = DIAS_KEYS[d];
+        const works = emp[dayKey]===true;
+        if(!works){ SCHEDULE[emp.ID][dk]='none'; continue; }
+        // pick shift based on start hour
+        const fromH = emp[`HORA${dayKey.slice(0,6)}`] || '10:00';
+        const startH = parseInt((fromH||'10:00').split(':')[0]);
+        SCHEDULE[emp.ID][dk] = {m: startH < 13, t: startH >= 13};
+      }
+    }
+  }
+}
+
+function initCrono(){
+  loadState();
+  buildDefaultSchedule();
+  document.getElementById('upload-screen').style.display='none';
+  document.getElementById('main').style.display='flex';
+  document.getElementById('btn-reimport').style.display='';
+  renderVendorBar();
+  renderGrid();
+}
+
+function showUpload(){
+  document.getElementById('upload-screen').style.display='flex';
+  document.getElementById('main').style.display='none';
+  document.getElementById('btn-reimport').style.display='none';
+}
+
+// ── WEEK NAVIGATION ──────────────────────────────────────
+function changeWeek(delta){ WEEK_OFFSET+=delta; buildDefaultSchedule(); saveState(); renderGrid(); }
+function goToday(){ WEEK_OFFSET=0; buildDefaultSchedule(); saveState(); renderGrid(); }
+
+// ── VENDOR BAR ───────────────────────────────────────────
+function renderVendorBar(){
+  const bar=document.getElementById('vendor-bar');
+  bar.innerHTML='<span class="vbar-label">Mostrar</span>' +
+    EMPLEADOS.map(emp=>{
+      const vis=!HIDDEN_EMPS.has(emp.ID);
+      return `<span class="vtoggle ${vis?'visible':''}" onclick="toggleVendor('${emp.ID}',this)">${toTitleCase(emp.NOMBRE)}</span>`;
+    }).join('');
+}
+
+function toggleVendor(id, el){
+  if(HIDDEN_EMPS.has(id)){ HIDDEN_EMPS.delete(id); el.classList.add('visible'); }
+  else{ HIDDEN_EMPS.add(id); el.classList.remove('visible'); }
+  saveState(); renderGrid();
+}
+
+// ── GRID RENDER ──────────────────────────────────────────
+function renderGrid(){
+  const dates = getWeekDates();
+  const S = getShifts();
+
+  // Week title
+  const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const d0=dates[0], d6=dates[6];
+  const weekNum = getWeekNum(d0);
+  document.getElementById('week-title').textContent=`Semana ${weekNum}`;
+  const sub = d0.getMonth()===d6.getMonth()
+    ? `${d0.getDate()}/${d0.getMonth()+1} – ${d6.getDate()}/${d6.getMonth()+1} · ${MESES[d0.getMonth()]} ${d0.getFullYear()}`
+    : `${d0.getDate()}/${d0.getMonth()+1} – ${d6.getDate()}/${d6.getMonth()+1} · ${d0.getFullYear()}`;
+  document.getElementById('week-sub').textContent=' · '+sub;
+
+  const visEmps = EMPLEADOS.filter(e=>!HIDDEN_EMPS.has(e.ID));
+
+  // Header
+  let html='<thead><tr><th class="th-empty"></th>';
+  for(let d=0;d<7;d++){
+    const dt=dates[d];
+    const dowCls = d===6?'sun':d===5?'sat':'';
+    html+=`<th class="th-day"><div class="th-day-inner">
+      <div class="th-date">${dt.getDate()}/${dt.getMonth()+1}</div>
+      <div class="th-dow ${dowCls}">${DIAS_SHORT[d]}</div>
+    </div></th>`;
+  }
+  html+='</tr></thead><tbody>';
+
+  // Two rows per employee: M and T
+  for(let ei=0; ei<visEmps.length; ei++){
+    const emp = visEmps[ei];
+    const sched = SCHEDULE[emp.ID]||{};
+
+    // Row 1: name + morning cells
+    html+=`<tr class="row-emp-start row-m">`;
+    html+=`<td class="td-emp-name" rowspan="2"><span class="emp-label">${toTitleCase(emp.NOMBRE||'')}</span></td>`;
+    for(let d=0;d<7;d++){
+      const dk=dateKey(dates[d]);
+      const val=sched[dk]||{m:false,t:false};
+      const hasM = val==='m'||val==='both'||(val&&val.m);
+      html+=`<td class="td-cell" onclick="toggleShift('${emp.ID}','${dk}','m')">`;
+      if(hasM){
+        html+=`<div class="shift-block m"><div class="shift-block-time">${S.m.from}–${S.m.to}</div></div>`;
+      } else {
+        html+=`<div class="cell-empty"><div class="cell-empty-inner">+</div></div>`;
+      }
+      html+='</td>';
+    }
+    html+='</tr>';
+
+    // Row 2: tarde cells
+    html+=`<tr class="row-t">`;
+    for(let d=0;d<7;d++){
+      const dk=dateKey(dates[d]);
+      const val=sched[dk]||{m:false,t:false};
+      const hasT = val==='t'||val==='both'||(val&&val.t);
+      html+=`<td class="td-cell" onclick="toggleShift('${emp.ID}','${dk}','t')">`;
+      if(hasT){
+        html+=`<div class="shift-block t"><div class="shift-block-time">${S.t.from}–${S.t.to}</div></div>`;
+      } else {
+        html+=`<div class="cell-empty"><div class="cell-empty-inner">+</div></div>`;
+      }
+      html+='</td>';
+    }
+    html+='</tr>';
+  }
+
+  html+='</tbody>';
+  document.getElementById('crono-table').innerHTML=html;
+}
+
+function toggleShift(empId, dk, shift){
+  if(!SCHEDULE[empId]) SCHEDULE[empId]={};
+  const cur = SCHEDULE[empId][dk];
+  let state = {m:false,t:false};
+  if(cur==='m')         state={m:true,t:false};
+  else if(cur==='t')    state={m:false,t:true};
+  else if(cur==='both') state={m:true,t:true};
+  else if(cur&&typeof cur==='object') state={...cur};
+  state[shift]=!state[shift];
+  SCHEDULE[empId][dk]=state;
+  saveState(); renderGrid();
+}
+
+
+function getWeekNum(d){
+  const jan4=new Date(d.getFullYear(),0,4);
+  const start=new Date(jan4);
+  start.setDate(jan4.getDate()-(jan4.getDay()||7)+1);
+  return Math.round((d-start)/(7*86400000))+1;
+}
+
+// picker replaced by direct toggleShift()
+
+// ── EXPORT PNG ───────────────────────────────────────────
+function exportPNG(){
+  const dates = getWeekDates();
+  const S = getShifts();
+  const visEmps = EMPLEADOS.filter(e=>!HIDDEN_EMPS.has(e.ID));
+  const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Outubro','Noviembre','Diciembre'];
+  const d0=dates[0], d6=dates[6];
+  const wn=getWeekNum(d0);
+  const titleStr=`Semana ${wn}  ·  ${d0.getDate()}/${d0.getMonth()+1} – ${d6.getDate()}/${d6.getMonth()+1}  ·  ${MESES[d0.getMonth()]} ${d0.getFullYear()}`;
+
+  const DPR = 2;
+  const COL_NAME = 140, COL_DAY = 110, ROW_H = 42, ROW_HDR = 52, PAD = 20;
+  const nDays = 7, nEmps = visEmps.length;
+  const W = PAD*2 + COL_NAME + COL_DAY * nDays;
+  const H = PAD*2 + 28 + 12 + ROW_HDR + ROW_H * 2 * nEmps;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(DPR, DPR);
+
+  // Background
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  let y = PAD;
+
+  // Title
+  ctx.font = 'bold 14px Inter, Arial, sans-serif';
+  ctx.fillStyle = '#1a1c22';
+  ctx.fillText(titleStr, PAD, y + 14);
+  y += 28 + 12;
+
+  // Draw rounded rect helper
+  function roundRect(x, y, w, h, r, fill, stroke) {
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.lineTo(x+w-r, y); ctx.arcTo(x+w, y, x+w, y+r, r);
+    ctx.lineTo(x+w, y+h-r); ctx.arcTo(x+w, y+h, x+w-r, y+h, r);
+    ctx.lineTo(x+r, y+h); ctx.arcTo(x, y+h, x, y+h-r, r);
+    ctx.lineTo(x, y+r); ctx.arcTo(x, y, x+r, y, r);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+
+  // Table border
+  const tableX = PAD, tableY = y;
+  const tableW = COL_NAME + COL_DAY * nDays;
+  roundRect(tableX, tableY, tableW, ROW_HDR + ROW_H * 2 * nEmps, 10, '#ffffff', '#e2e5ea');
+  ctx.save(); ctx.beginPath();
+  ctx.moveTo(tableX+10, tableY);
+  ctx.lineTo(tableX+tableW-10, tableY); ctx.arcTo(tableX+tableW, tableY, tableX+tableW, tableY+10, 10);
+  ctx.lineTo(tableX+tableW, tableY+ROW_HDR+ROW_H*2*nEmps-10); ctx.arcTo(tableX+tableW, tableY+ROW_HDR+ROW_H*2*nEmps, tableX+tableW-10, tableY+ROW_HDR+ROW_H*2*nEmps, 10);
+  ctx.lineTo(tableX+10, tableY+ROW_HDR+ROW_H*2*nEmps); ctx.arcTo(tableX, tableY+ROW_HDR+ROW_H*2*nEmps, tableX, tableY+ROW_HDR+ROW_H*2*nEmps-10, 10);
+  ctx.lineTo(tableX, tableY+10); ctx.arcTo(tableX, tableY, tableX+10, tableY, 10);
+  ctx.closePath(); ctx.clip();
+
+  // Header row background
+  ctx.fillStyle = '#f8f9fb';
+  ctx.fillRect(tableX, tableY, tableW, ROW_HDR);
+
+  // Day headers
+  for (let d = 0; d < 7; d++) {
+    const dt = dates[d];
+    const x = tableX + COL_NAME + COL_DAY * d;
+    // Separator line
+    ctx.strokeStyle = '#e8eaef'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, tableY); ctx.lineTo(x, tableY + ROW_HDR + ROW_H * 2 * nEmps); ctx.stroke();
+    // Date
+    ctx.font = 'bold 14px Inter, Arial, sans-serif';
+    ctx.fillStyle = '#1a1c22';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${dt.getDate()}/${dt.getMonth()+1}`, x + COL_DAY/2, tableY + 22);
+    // Day of week
+    ctx.font = '11px Inter, Arial, sans-serif';
+    ctx.fillStyle = d === 6 ? '#dc2626' : d === 5 ? '#d97706' : '#8b909e';
+    ctx.fillText(DIAS_SHORT[d], x + COL_DAY/2, tableY + 38);
+  }
+
+  // Employee rows
+  for (let ei = 0; ei < visEmps.length; ei++) {
+    const emp = visEmps[ei];
+    const sched = SCHEDULE[emp.ID] || {};
+    const rowY = tableY + ROW_HDR + ei * ROW_H * 2;
+
+    // Row separator
+    ctx.strokeStyle = '#e2e5ea'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(tableX, rowY); ctx.lineTo(tableX + tableW, rowY); ctx.stroke();
+
+    // Name cell background
+    ctx.fillStyle = '#f8f9fb';
+    ctx.fillRect(tableX, rowY, COL_NAME, ROW_H * 2);
+
+    // Name text
+    ctx.font = 'bold 12px Inter, Arial, sans-serif';
+    ctx.fillStyle = '#1a1c22';
+    ctx.textAlign = 'left';
+    const name = toTitleCase(emp.NOMBRE || '');
+    ctx.fillText(name, tableX + 12, rowY + ROW_H - 4);
+
+    // M/T label
+    ctx.font = '9px Inter, Arial, sans-serif';
+    ctx.fillStyle = '#818cf8';
+    ctx.fillText('M', tableX + 12, rowY + ROW_H + 14);
+    ctx.fillStyle = '#f59e0b';
+    ctx.fillText('T', tableX + 12, rowY + ROW_H * 2 - 8);
+
+    // Thin separator between M and T rows
+    ctx.strokeStyle = '#f0f1f4'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(tableX, rowY + ROW_H); ctx.lineTo(tableX + tableW, rowY + ROW_H); ctx.stroke();
+
+    // Day cells
+    for (let d = 0; d < 7; d++) {
+      const dk = dateKey(dates[d]);
+      const val = sched[dk] || {m:false, t:false};
+      const hasM = val==='m'||val==='both'||(val&&val.m);
+      const hasT = val==='t'||val==='both'||(val&&val.t);
+      const cx = tableX + COL_NAME + COL_DAY * d;
+      const cellPad = 5;
+
+      // Morning cell
+      if (hasM) {
+        const grad = ctx.createLinearGradient(cx+cellPad, rowY+cellPad, cx+COL_DAY-cellPad, rowY+ROW_H-cellPad);
+        grad.addColorStop(0, '#a5b4fc'); grad.addColorStop(1, '#818cf8');
+        roundRect(cx+cellPad, rowY+cellPad, COL_DAY-cellPad*2, ROW_H-cellPad*2, 7, grad, null);
+        ctx.font = 'bold 12px Inter, Arial, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${S.m.from}–${S.m.to}`, cx+COL_DAY/2, rowY+ROW_H/2+4);
+      } else {
+        roundRect(cx+cellPad, rowY+cellPad, COL_DAY-cellPad*2, ROW_H-cellPad*2, 7, null, '#dde0e8');
+        ctx.strokeStyle = '#dde0e8'; ctx.setLineDash([4,3]);
+        ctx.setLineDash([]);
+      }
+
+      // Afternoon cell
+      if (hasT) {
+        const grad2 = ctx.createLinearGradient(cx+cellPad, rowY+ROW_H+cellPad, cx+COL_DAY-cellPad, rowY+ROW_H*2-cellPad);
+        grad2.addColorStop(0, '#fbbf24'); grad2.addColorStop(1, '#f59e0b');
+        roundRect(cx+cellPad, rowY+ROW_H+cellPad, COL_DAY-cellPad*2, ROW_H-cellPad*2, 7, grad2, null);
+        ctx.font = 'bold 12px Inter, Arial, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${S.t.from}–${S.t.to}`, cx+COL_DAY/2, rowY+ROW_H+ROW_H/2+4);
+      } else {
+        roundRect(cx+cellPad, rowY+ROW_H+cellPad, COL_DAY-cellPad*2, ROW_H-cellPad*2, 7, null, '#dde0e8');
+      }
+    }
+  }
+
+  ctx.restore();
+
+  // Download
+  canvas.toBlob(blob => {
+    const yy=String(new Date().getFullYear()).slice(2);
+    const mm=String(new Date().getMonth()+1).padStart(2,'0');
+    const dd=String(new Date().getDate()).padStart(2,'0');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `Cronograma_${yy}${mm}${dd}.png`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }, 'image/png');
+}
+
+
+// ── SHELL INTEGRATION ────────────────────────────────────
+window.addEventListener('message', evt=>{
+  if(!evt.data) return;
+  if(evt.data.type==='DBF_DATA'){
+    const emp=evt.data.files?.emp;
+    if(emp && emp.length){
+      processEmps(emp);
+      document.getElementById('card-emp').classList.add('loaded');
+      document.getElementById('st-emp').textContent=`✓ ${emp.length} empleados`;
+      document.getElementById('btn-go').disabled=false;
+      initCrono();
+    }
+  } else if(evt.data.type==='THEME_CHANGE'){
+    document.documentElement.setAttribute('data-theme', evt.data.theme);
+  }
+});
+
+window.addEventListener('load',()=>{
+  window.parent.postMessage({type:'MODULE_READY'},'*');
+});
+</script>
+</body>
+</html>

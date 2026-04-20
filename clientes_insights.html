@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Insights Clientes</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -305,25 +305,106 @@ table.data tr:hover td { background: var(--surface2); }
 }
 .cname-link:hover { color: var(--accent); }
 
+/* ── CLIENT CARDS GRID ─────────────────────────────────── */
+.client-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.cc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.cc:hover { border-color: var(--border2); box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.cc-header { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; }
+.cc-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+.cc-name { font-size: 14px; font-weight: 600; flex: 1; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-visits { font-size: 11px; font-weight: 500; color: var(--muted2); flex-shrink: 0; }
+.cc-kpis { display: flex; gap: 16px; margin-bottom: 12px; }
+.cc-kpi { flex: 1; }
+.cc-kpi-val { font-size: 16px; font-weight: 700; line-height: 1.15; }
+.cc-kpi-lbl { font-size: 10px; color: var(--muted2); margin-top: 2px; }
+.cc-bar { height: 3px; border-radius: 99px; background: var(--surface2); margin-bottom: 11px; overflow: hidden; }
+.cc-bar-fill { height: 100%; border-radius: 99px; }
+.cc-footer { font-size: 11px; color: var(--muted2); }
+
+/* Sort / gender buttons */
+.gs-btn {
+  font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 20px;
+  border: 1px solid var(--border2); background: transparent; color: var(--muted2);
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.gs-btn:hover { border-color: var(--accent); color: var(--text); }
+.gs-active { background: var(--amber); color: #fff; border-color: transparent; }
+.sort-btn {
+  font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 20px;
+  border: 1px solid var(--border2); background: transparent; color: var(--muted2);
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.sort-btn:hover { border-color: var(--accent); color: var(--text); }
+.sort-active { background: var(--amber); color: #fff; border-color: transparent; }
+
+/* ── MODAL REDESIGN ──────────────────────────────────────── */
+/* (overrides existing modal styles) */
+
 /* ── PERIOD PICKER ─────────────────────────────────────── */
-.period-picker{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 28px;
+.period-picker{display:none!important;.period-picker-x{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 28px;
   border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:61px;z-index:90}
-.pp-btn{font-family:'DM Mono',monospace;font-size:11px;padding:5px 12px;border-radius:20px;
+.pp-btn{font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:5px 12px;border-radius:20px;
   border:1px solid var(--border2);background:transparent;color:var(--muted2);
   cursor:pointer;transition:all 0.15s;white-space:nowrap}
 .pp-btn:hover{border-color:var(--accent);color:var(--text)}
 .pp-btn.active{background:var(--accent);color:#0e0f11;border-color:transparent;font-weight:500}
 .pp-sep{width:1px;height:18px;background:var(--border2);margin:0 2px}
-.pp-date{font-family:'DM Mono',monospace;font-size:11px;padding:5px 10px;
+.pp-date{font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:5px 10px;
   background:var(--surface2);border:1px solid var(--border2);color:var(--text);
   border-radius:7px;outline:none;cursor:pointer;transition:border-color 0.15s}
 .pp-date:focus{border-color:var(--accent)}
 .pp-date::-webkit-calendar-picker-indicator{filter:invert(0.6)}
-.pp-label{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);white-space:nowrap}
-.pp-range-display{font-size:11px;font-family:'DM Mono',monospace;color:var(--muted2);
+.pp-label{font-size:10px;font-family:var(--font-mono,'DM Mono',monospace);color:var(--muted);white-space:nowrap}
+.pp-range-display{font-size:11px;font-family:var(--font-mono,'DM Mono',monospace);color:var(--muted2);
   margin-left:auto;white-space:nowrap}
 .pp-range-display b{color:var(--accent)}
 
+
+/* ── THEME VARS ─────────────────────────────────────────── */
+:root[data-theme="dark"] {
+  --bg:#0e0f11;--surface:#16181c;--surface2:#1e2126;--surface3:#252830;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#e8e9eb;--muted:#5c6370;--muted2:#888f9a;
+  --accent:#c8f050;--red:#ff6b6b;--green:#3ddc84;--amber:#f5a623;
+  --blue:#5b9cf6;--purple:#c084fc;--teal:#2dd4bf;
+}
+:root[data-theme="light"] {
+  --bg:#f4f5f7;--surface:#ffffff;--surface2:#f0f1f4;--surface3:#e8eaef;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
+  --text:#1a1c22;--muted:#8b909e;--muted2:#6b7280;
+  --accent:#5a7a00;--red:#dc2626;--green:#16a34a;--amber:#d97706;
+  --blue:#2563eb;--purple:#7c3aed;--teal:#0d9488;
+}
+:root[data-theme="modern"] {
+  --bg:#0a0e1a;--surface:#111827;--surface2:#1a2235;--surface3:#1f2d42;
+  --border:rgba(99,179,237,0.1);--border2:rgba(99,179,237,0.2);
+  --text:#e2e8f0;--muted:#4a6080;--muted2:#7a95b0;
+  --accent:#38bdf8;--red:#f87171;--green:#34d399;--amber:#fbbf24;
+  --blue:#818cf8;--purple:#a78bfa;--teal:#2dd4bf;
+}
+
+[data-theme="corporate"] h1,[data-theme="corporate"] h2,[data-theme="corporate"] h3{font-family:'Inter',sans-serif;letter-spacing:-0.01em}
+[data-theme="corporate"] .panel-title,[data-theme="corporate"] .day-header{letter-spacing:-0.01em}
+:root[data-theme="corporate"] {--font-body:'Inter',sans-serif;--font-mono:'Inter',sans-serif;--bg:#f0f2f5;--surface:#ffffff;--surface2:#f7f8fa;--surface3:#eceef2;--border:rgba(0,0,0,0.06);--border2:rgba(0,0,0,0.10);--text:#1e2330;--muted:#9299a8;--muted2:#6b7484;--accent:#3b5bdb;--red:#e03131;--green:#2f9e44;--amber:#e67700;--blue:#1971c2;--purple:#7048e8;--teal:#0c8599;}
+
+
+#period-picker { display: none !important; }
 </style>
 </head>
 <body>
@@ -339,7 +420,7 @@ table.data tr:hover td { background: var(--surface2); }
   </div>
 </header>
     <!-- PERIOD PICKER -->
-    <div class="period-picker" id="period-picker" style="display:none">
+    <div class="period-picker" id="period-picker" style="display:none!important;visibility:hidden">
       <button class="pp-btn" id="pp-todo"  onclick="setPeriod('todo',this)">Todo</button>
       <button class="pp-btn" id="pp-3m"    onclick="setPeriod('3m',this)">3 meses</button>
       <button class="pp-btn" id="pp-prev"  onclick="setPeriod('prev',this)">Mes anterior</button>
@@ -382,34 +463,43 @@ table.data tr:hover td { background: var(--surface2); }
   <div class="tabs">
     <div class="tab active" onclick="switchTab('resumen')">Resumen</div>
     <div class="tab" onclick="switchTab('rfm')">Segmentación RFM</div>
-    <div class="tab" onclick="switchTab('frecuentes')">Más frecuentes</div>
-    <div class="tab" onclick="switchTab('riesgo')">En riesgo</div>
     <div class="tab" onclick="switchTab('cumples')">Cumpleaños</div>
-    <div class="tab" onclick="switchTab('todos')">Todos los clientes</div>
+    <div class="tab" onclick="switchTab('incompletos')">Datos incompletos</div>
   </div>
 
   <!-- TAB: RESUMEN -->
   <div class="tab-content active" id="tab-resumen">
     <div class="kpi-grid" id="kpi-grid"></div>
-    <div class="grid-2">
-      <div class="panel">
-        <div class="panel-title">Segmentación de clientes</div>
-        <div id="seg-bars"></div>
+    <div style="margin-bottom:20px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <span style="font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted2)">Todos los clientes</span>
+        <button onclick="exportContactsCSV()" style="font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:6px 14px;border-radius:8px;border:1px solid var(--border2);background:var(--surface);color:var(--accent);cursor:pointer;transition:all 0.15s;font-weight:500" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border2)'">⬇ Exportar Google Contacts</button>
       </div>
-      <div class="panel">
-        <div class="panel-title">Estado de actividad</div>
-        <div id="risk-bars"></div>
+      <!-- Search + Filters bar -->
+      <div style="background:var(--surface);border-radius:16px;padding:18px 20px;margin-bottom:16px;border:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="position:relative;flex:1;min-width:200px">
+            <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px">🔍</span>
+            <input type="text" id="todos-search" placeholder="Buscar por nombre..." oninput="filterAll(this.value)"
+              style="width:100%;padding:9px 14px 9px 36px;background:var(--surface2);border:1px solid var(--border2);border-radius:10px;color:var(--text);font-family:var(--font-body,'Syne',sans-serif);font-size:13px;outline:none;transition:border-color 0.15s"
+              onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border2)'">
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span style="font-size:12px;color:var(--muted2);font-weight:500">Género:</span>
+            <button id="gs-todos" class="gs-btn gs-active" onclick="filterAllSexo('todos',this)">Todos</button>
+            <button id="gs-f"     class="gs-btn" onclick="filterAllSexo('f',this)">♀ Mujer</button>
+            <button id="gs-m"     class="gs-btn" onclick="filterAllSexo('m',this)">♂ Hombre</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap" id="todos-sort-btns">
+            <button class="sort-btn sort-active" onclick="sortAll('visits',this)">↓ Visitas</button>
+            <button class="sort-btn" onclick="sortAll('total',this)">↓ Monto</button>
+            <button class="sort-btn" onclick="sortAll('last',this)">↓ Más reciente</button>
+            <button class="sort-btn" onclick="sortAll('nombre',this)">↓ Nombre A-Z</button>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="grid-2">
-      <div class="panel">
-        <div class="panel-title">Clientes VIP y frecuentes</div>
-        <div class="client-list" id="top-clients"></div>
-      </div>
-      <div class="panel">
-        <div class="panel-title">Próximos cumpleaños (30 días)</div>
-        <div class="scroll-list" id="bday-preview"></div>
-      </div>
+      <!-- Cards grid -->
+      <div class="client-cards-grid" id="client-cards-grid"></div>
     </div>
   </div>
 
@@ -436,41 +526,31 @@ table.data tr:hover td { background: var(--surface2); }
       </div>
     </div>
     <div class="panel">
-      <div class="panel-title" style="display:flex;align-items:center;justify-content:space-between">
+      <div class="panel-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
         <span>Clientes por segmento RFM</span>
-        <button onclick="exportRFMXLSX()" style="font-family:'DM Mono',monospace;font-size:11px;padding:5px 14px;border-radius:7px;border:1px solid var(--border2);background:var(--surface2);color:var(--accent);cursor:pointer;transition:all 0.15s;font-weight:500" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border2)'">⬇ Exportar XLSX</button>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span id="contacted-file-name" style="font-family:var(--font-mono,'DM Mono',monospace);font-size:10px;color:var(--muted);display:none"></span>
+          <label title="Cargar archivo contactados.json" style="font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:5px 12px;border-radius:7px;border:1px solid var(--border2);background:var(--surface2);color:var(--muted2);cursor:pointer;transition:all 0.15s;font-weight:500;white-space:nowrap" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--text)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--muted2)'">
+            ↑ Cargar contactados
+            <input type="file" accept=".json" style="display:none" onchange="loadContactedFile(this)">
+          </label>
+          <button onclick="saveContactedFile()" title="Descargar contactados.json actualizado" style="font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:5px 12px;border-radius:7px;border:1px solid var(--border2);background:var(--surface2);color:var(--muted2);cursor:pointer;transition:all 0.15s;font-weight:500;white-space:nowrap" onmouseover="this.style.borderColor='var(--green)';this.style.color='var(--green)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--muted2)'">⬇ Guardar contactados</button>
+          <button onclick="exportRFMXLSX()" style="font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:5px 14px;border-radius:7px;border:1px solid var(--border2);background:var(--surface2);color:var(--accent);cursor:pointer;transition:all 0.15s;font-weight:500;white-space:nowrap" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border2)'">⬇ Exportar XLSX</button>
+        </div>
       </div>
       <div class="filter-row" id="rfm-seg-filters"></div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap">
+        <span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:10px;color:var(--muted)">Sexo:</span>
+        <button class="filter-btn active" id="sfilt-todos"  onclick="setRFMSexo('todos',this)">Todos</button>
+        <button class="filter-btn"        id="sfilt-f"      onclick="setRFMSexo('f',this)">♀ F</button>
+        <button class="filter-btn"        id="sfilt-m"      onclick="setRFMSexo('m',this)">♂ M</button>
+        <button class="filter-btn"        id="sfilt-x"      onclick="setRFMSexo('x',this)">— Sin dato</button>
+        <span id="sexo-count" style="font-family:var(--font-mono,'DM Mono',monospace);font-size:10px;color:var(--muted2);margin-left:4px"></span>
+      </div>
       <input type="text" class="search-bar" placeholder="Buscar por nombre..." oninput="filterRFM(this.value)" style="margin-bottom:10px">
       <div class="tbl-wrap" style="max-height:480px">
         <table class="data" id="tbl-rfm"></table>
       </div>
-    </div>
-  </div>
-
-  <!-- TAB: FRECUENTES -->
-  <div class="tab-content" id="tab-frecuentes">
-    <div class="panel">
-      <div class="panel-title">Clientes más frecuentes — ordenados por visitas</div>
-      <div class="tbl-wrap">
-        <table class="data" id="tbl-frecuentes"></table>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB: RIESGO -->
-  <div class="tab-content" id="tab-riesgo">
-    <div style="margin-bottom:16px">
-      <div class="filter-row" id="risk-filters">
-        <button class="filter-btn active" onclick="filterRisk('todos',this)">Todos</button>
-        <button class="filter-btn" onclick="filterRisk('Dormido',this)">Dormidos (&gt;90 días)</button>
-        <button class="filter-btn" onclick="filterRisk('En riesgo',this)">En riesgo (61-90 días)</button>
-        <button class="filter-btn" onclick="filterRisk('Atención',this)">Atención (31-60 días)</button>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="panel-title" id="risk-panel-title">Clientes a recuperar</div>
-      <div class="scroll-list" id="risk-list"></div>
     </div>
   </div>
 
@@ -483,41 +563,57 @@ table.data tr:hover td { background: var(--surface2); }
     </div>
   </div>
 
-  <!-- TAB: TODOS -->
-  <div class="tab-content" id="tab-todos">
+  <!-- TAB: DATOS INCOMPLETOS -->
+  <div class="tab-content" id="tab-incompletos">
     <div class="panel">
-      <div class="panel-title" style="display:flex;align-items:center;justify-content:space-between">
-        <span>Base completa de clientes con historial</span>
-        <button onclick="exportContactsCSV()" style="font-family:'DM Mono',monospace;font-size:11px;padding:5px 14px;border-radius:7px;border:1px solid var(--border2);background:var(--surface2);color:var(--accent);cursor:pointer;transition:all 0.15s;font-weight:500" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border2)'">⬇ Exportar Google Contacts</button>
+      <div class="panel-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <span>Datos incompletos</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span id="incompletos-count" style="font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;color:var(--muted)"></span>
+          <button onclick="exportIncompletosPDF()" style="font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:5px 12px;border-radius:7px;border:1px solid var(--border2);background:var(--surface2);color:var(--muted2);cursor:pointer;transition:all 0.15s;font-weight:500" onmouseover="this.style.borderColor='var(--red)';this.style.color='var(--red)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--muted2)'">⬇ Exportar PDF</button>
+        </div>
       </div>
-      <input type="text" class="search-bar" placeholder="Buscar por nombre o teléfono..." oninput="filterAll(this.value)">
-      <div class="filter-row">
-        <button class="filter-btn active" onclick="filterAllSeg('todos',this)">Todos</button>
-        <button class="filter-btn" onclick="filterAllSeg('VIP',this)">VIP</button>
-        <button class="filter-btn" onclick="filterAllSeg('Frecuente',this)">Frecuente</button>
-        <button class="filter-btn" onclick="filterAllSeg('Regular',this)">Regular</button>
-        <button class="filter-btn" onclick="filterAllSeg('Nuevo',this)">Nuevo</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <label style="display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;color:var(--muted2);cursor:pointer">
+          <input type="checkbox" id="inc-sin-tel" checked onchange="renderIncompletos()"> Sin teléfono
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;color:var(--muted2);cursor:pointer">
+          <input type="checkbox" id="inc-sin-cumple" checked onchange="renderIncompletos()"> Sin cumpleaños
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;color:var(--muted2);cursor:pointer">
+          <input type="checkbox" id="inc-sin-anio" onchange="renderIncompletos()"> Sin año de nacimiento
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;color:var(--muted2);cursor:pointer">
+          <input type="checkbox" id="inc-sin-apellido" checked onchange="renderIncompletos()"> Sin apellido
+        </label>
       </div>
       <div class="tbl-wrap" style="max-height:520px">
-        <table class="data" id="tbl-todos"></table>
+        <table class="data" id="tbl-incompletos"></table>
       </div>
     </div>
   </div>
-</div>
 
 <!-- MODAL -->
 <div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
-  <div class="modal">
-    <div class="modal-header">
-      <div class="modal-avatar" id="modal-avatar"></div>
-      <div class="modal-title">
-        <h3 id="modal-name"></h3>
-        <p id="modal-sub"></p>
+  <div class="modal" style="max-width:640px;border-radius:16px">
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 22px 16px;flex-shrink:0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div id="modal-avatar" style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0"></div>
+        <div>
+          <h3 id="modal-name" style="font-size:17px;font-weight:700;margin-bottom:3px"></h3>
+          <p id="modal-sub" style="font-size:12px;color:var(--muted2);display:flex;align-items:center;gap:6px;flex-wrap:wrap"></p>
+        </div>
       </div>
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+        <button id="modal-whatsapp-btn" onclick="openWhatsapp()" style="display:none;align-items:center;gap:6px;padding:8px 16px;background:#25D366;color:#fff;border:none;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">💬 WhatsApp</button>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
     </div>
-    <div class="modal-kpis" id="modal-kpis"></div>
-    <div class="modal-body" id="modal-body"></div>
+    <!-- KPIs -->
+    <div id="modal-kpis" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:16px 22px;flex-shrink:0;border-bottom:1px solid var(--border)"></div>
+    <!-- Body -->
+    <div class="modal-body" id="modal-body" style="padding:16px 22px 22px;overflow-y:auto;max-height:52vh"></div>
   </div>
 </div>
 
@@ -566,11 +662,14 @@ function parseDBF(buffer) {
 }
 
 // ── STATE ──────────────────────────────────────────────────
-const FILES = { clientes: null, boletas: null, bs: null, bp: null, emp: null };
+const FILES = { clientes: null, boletas: null, bs: null, bp: null, emp: null, servicios: null, productos: null, bv: null, valores: null };
 let STATS = [], ALL_STATS = [], BDAYS = [], BOLETAS_BY_CLIENT = {}, RFM_DATA = [];
 let BS_BY_BOL = {}, BP_BY_BOL = {}, EMP_MAP = {};
+let SERVICIOS_MAP = {}, PRODUCTOS_MAP = {}, BV_BY_BOL = {}, VALORES_MAP = {};
 let riskFilter = 'todos', segFilter = 'todos', searchQuery = '';
-let rfmSegFilter = 'todos', rfmSearchQ = '';
+let rfmSegFilter = 'todos', rfmSearchQ = '', rfmSexoFilter = 'todos';
+let rfmSortCol = 'score', rfmSortDir = 'desc'; // default: score descending
+let rfmHideContacted = false;
 
 function loadFile(key, input) {
   const file = input.files[0];
@@ -611,6 +710,14 @@ function analyze() {
   if (FILES.bs) for (const r of FILES.bs) { if (!BS_BY_BOL[r.ID]) BS_BY_BOL[r.ID] = []; BS_BY_BOL[r.ID].push(r); }
   BP_BY_BOL = {};
   if (FILES.bp) for (const r of FILES.bp) { if (!BP_BY_BOL[r.ID]) BP_BY_BOL[r.ID] = []; BP_BY_BOL[r.ID].push(r); }
+  SERVICIOS_MAP = {};
+  if (FILES.servicios) for (const r of FILES.servicios) SERVICIOS_MAP[r.ID] = (r.DESCRIPCIO || r.ID || '').trim();
+  PRODUCTOS_MAP = {};
+  if (FILES.productos) for (const r of FILES.productos) PRODUCTOS_MAP[r.ID] = (r.DESCRIPCIO || r.ID || '').trim();
+  BV_BY_BOL = {};
+  if (FILES.bv) for (const r of FILES.bv) { if (!BV_BY_BOL[r.ID]) BV_BY_BOL[r.ID] = []; BV_BY_BOL[r.ID].push(r); }
+  VALORES_MAP = {};
+  if (FILES.valores) for (const r of FILES.valores) VALORES_MAP[r.ID] = (r.DESCRIPCIO || r.NOMBRE || r.ID || '').trim();
 
   // Store globally for re-use on period change
   window._BOLETAS_ALL = boletas;
@@ -621,8 +728,8 @@ function analyze() {
   document.getElementById('header-tag').style.display = '';
   document.getElementById('btn-reimport').style.display = '';
 
-  // Init period picker — will call onPeriodChange → analyzeForPeriod
-  initPeriodPicker(boletas);
+  // No period filter — analyze all data directly
+  analyzeForPeriod(boletas, cMap);
 }
 
 function analyzeForPeriod(boletas, cMap) {
@@ -639,22 +746,25 @@ function analyzeForPeriod(boletas, cMap) {
   for (const b of filteredBoletas) { if (b.FECHA && b.FECHA > todayDate) todayDate = b.FECHA; }
   if (todayDate.getFullYear() === 2020) todayDate = new Date();
 
-  // Visits per client
+  // Visits per client — key by YYYY-MM-DD to deduplicate same-day boletas
   const visits = {}, montos = {};
   for (const b of filteredBoletas) {
     const cid = b.IDCLIENTE;
     if (!cid || !b.FECHA) continue;
     const c = cMap[cid];
     if (!c || (c.NOMAPE || '').toUpperCase().includes('SIN NOMBRE')) continue;
-    if (!visits[cid]) { visits[cid] = []; montos[cid] = 0; }
-    visits[cid].push(b.FECHA);
+    if (!visits[cid]) { visits[cid] = new Map(); montos[cid] = 0; }
+    // Use date string as key so same-day boletas count as 1 visit
+    const dk = `${b.FECHA.getFullYear()}-${b.FECHA.getMonth()}-${b.FECHA.getDate()}`;
+    visits[cid].set(dk, b.FECHA);
     montos[cid] += b.MONTO || 0;
   }
 
   // Build stats
   const stats = [];
-  for (const [cid, vlist] of Object.entries(visits)) {
+  for (const [cid, dMap] of Object.entries(visits)) {
     const c = cMap[cid];
+    const vlist = [...dMap.values()]; // unique-day dates
     const n = vlist.length;
     const last  = new Date(Math.max(...vlist.map(d => d.getTime())));
     const first = new Date(Math.min(...vlist.map(d => d.getTime())));
@@ -671,9 +781,11 @@ function analyzeForPeriod(boletas, cMap) {
       rawNombre: toTitleCase(c.NOMBRE || ''),
       rawApellido: toTitleCase(c.APELLIDO || ''),
       tel: c.TELEFONO || c.CELULAR || '',
+      sexo: Math.round(c.SEXO || 0),  // 0=sin dato, 1=F, 2=M
       visits: n, last, first, daysAgo, total, avgTicket, avgInterval,
       segment, risk,
       cumpleDia: c.CUMPLEDIA || 0, cumpleMes: c.CUMPLEMES || 0,
+      birthYear: c.TWITTER ? parseInt(c.TWITTER.trim()) || 0 : 0,
     });
   }
 
@@ -711,12 +823,7 @@ function analyzeForPeriod(boletas, cMap) {
 
   // Header tag
   const M=['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-  const ptxt = PERIOD_FROM
-    ? ` · ${M[PERIOD_FROM.getMonth()+1]} ${PERIOD_FROM.getFullYear()}` +
-      (PERIOD_FROM.getMonth()!==PERIOD_TO.getMonth()||PERIOD_FROM.getFullYear()!==PERIOD_TO.getFullYear()
-        ? `–${M[PERIOD_TO.getMonth()+1]} ${PERIOD_TO.getFullYear()}` : '')
-    : '';
-  document.getElementById('header-tag').textContent = `${ALL_STATS.length} clientes activos${ptxt}`;
+  document.getElementById('header-tag').textContent = `${ALL_STATS.length} clientes activos`;
 
   // RFM computation
   const rScore = r => r<=15?5 : r<=30?4 : r<=60?3 : r<=90?2 : 1;
@@ -747,12 +854,6 @@ function analyzeForPeriod(boletas, cMap) {
 // ── RENDER ALL ─────────────────────────────────────────────
 function renderAll() {
   renderKPIs();
-  renderSegBars();
-  renderRiskBars();
-  renderTopClients();
-  renderBdayPreview();
-  renderFrecuentes();
-  renderRiskList();
   renderBdayFull();
   renderTodos();
   renderRFM();
@@ -792,7 +893,7 @@ function renderSegBars() {
     const pct = (cnt / total * 100).toFixed(1);
     html += `<div class="seg-row">
       <div class="seg-header">
-        <span class="seg-name">${seg.label} <span style="font-size:10px;color:var(--muted2);font-family:'DM Mono',monospace;font-weight:400">${seg.desc}</span></span>
+        <span class="seg-name">${seg.label} <span style="font-size:10px;color:var(--muted2);font-family:var(--font-mono,'DM Mono',monospace);font-weight:400">${seg.desc}</span></span>
         <span class="seg-info">${cnt} · ${pct}%</span>
       </div>
       <div class="seg-track"><div class="seg-fill" style="width:${pct}%;background:${seg.color}"></div></div>
@@ -816,7 +917,7 @@ function renderRiskBars() {
     const pct = (cnt / total * 100).toFixed(1);
     html += `<div class="seg-row">
       <div class="seg-header">
-        <span class="seg-name">${r.label} <span style="font-size:10px;color:var(--muted2);font-family:'DM Mono',monospace;font-weight:400">${r.desc}</span></span>
+        <span class="seg-name">${r.label} <span style="font-size:10px;color:var(--muted2);font-family:var(--font-mono,'DM Mono',monospace);font-weight:400">${r.desc}</span></span>
         <span class="seg-info">${cnt} · ${pct}%</span>
       </div>
       <div class="seg-track"><div class="seg-fill" style="width:${pct}%;background:${r.color}"></div></div>
@@ -895,43 +996,93 @@ function renderBdayFull() {
     : '<div class="empty">Sin cumpleaños en los próximos 60 días</div>';
 }
 
-// ── ALL CLIENTS ────────────────────────────────────────────
-let allSearchQ = '', allSegF = 'todos';
+// ── ALL CLIENTS (card grid) ────────────────────────────────
+let allSearchQ = '', allSegF = 'todos', allSexoF = 'todos', allSortKey = 'visits';
+
+const AVATAR_COLORS = [
+  {bg:'rgba(245,166,35,0.15)',  color:'#d97706', border:'#d97706'},
+  {bg:'rgba(91,156,246,0.15)', color:'#2563eb', border:'#2563eb'},
+  {bg:'rgba(61,220,132,0.15)', color:'#16a34a', border:'#16a34a'},
+  {bg:'rgba(192,132,252,0.15)',color:'#7c3aed', border:'#7c3aed'},
+  {bg:'rgba(45,212,191,0.15)', color:'#0d9488', border:'#0d9488'},
+  {bg:'rgba(255,107,107,0.15)',color:'#dc2626', border:'#dc2626'},
+];
+function avatarColor(id) {
+  return AVATAR_COLORS[id.charCodeAt(id.length-1) % AVATAR_COLORS.length];
+}
+
 function renderTodos() {
   let filtered = ALL_STATS;
-  if (allSegF !== 'todos') filtered = filtered.filter(s => s.segment === allSegF);
   if (allSearchQ) {
     const q = allSearchQ.toLowerCase();
-    filtered = filtered.filter(s =>
-      s.nombre.toLowerCase().includes(q) || (s.tel || '').includes(q)
-    );
+    filtered = filtered.filter(s => s.nombre.toLowerCase().includes(q) || (s.tel||'').includes(q));
   }
-  filtered = [...filtered].sort((a,b) => a.nombre.localeCompare(b.nombre, 'es'));
-  const rows = filtered.map(s => `<tr>
-    <td><span class="cname-link" onclick="openModal('${s.id}')">${s.nombre}</span></td>
-    <td style="text-align:left">${segBadge(s.segment)}</td>
-    <td style="text-align:left">${riskBadge(s.risk)}</td>
-    <td>${s.visits}</td>
-    <td>${formatP(s.total)}</td>
-    <td>${formatP(s.avgTicket)}</td>
-    <td>${formatDate(s.last)}</td>
-    <td>${s.daysAgo}</td>
-    <td style="color:var(--muted2)">${s.tel || '—'}</td>
-  </tr>`).join('');
-  document.getElementById('tbl-todos').innerHTML = `
-    <thead><tr>
-      <th style="text-align:left">Nombre</th>
-      <th style="text-align:left">Segmento</th>
-      <th style="text-align:left">Estado</th>
-      <th>Visitas</th><th>Total $</th><th>Ticket</th>
-      <th>Última visita</th><th>Días</th><th>Teléfono</th>
-    </tr></thead><tbody>${rows || '<tr><td colspan="9" style="text-align:center;padding:32px;color:var(--muted2)">Sin resultados</td></tr>'}</tbody>`;
+  if (allSexoF === 'f') filtered = filtered.filter(s => s.sexo === 1);
+  else if (allSexoF === 'm') filtered = filtered.filter(s => s.sexo === 2);
+
+  filtered = [...filtered].sort((a,b) => {
+    if (allSortKey === 'visits') return b.visits - a.visits;
+    if (allSortKey === 'total')  return b.total - a.total;
+    if (allSortKey === 'last')   return (b.last?.getTime()||0) - (a.last?.getTime()||0);
+    if (allSortKey === 'nombre') return a.nombre.localeCompare(b.nombre, 'es');
+    return 0;
+  });
+
+  const MONTHS_ES = ['','ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+
+  const cards = filtered.map(s => {
+    const ac = avatarColor(s.id);
+    const initials = s.nombre.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+    const lastStr = s.last
+      ? `${s.last.getDate()} de ${MONTHS_ES[s.last.getMonth()+1]} de ${s.last.getFullYear()}`
+      : '—';
+    const monthsActive = s.first && s.last
+      ? Math.max(1, Math.round((s.last - s.first) / (30.44 * 86400000)))
+      : 1;
+    const maxVisits = Math.max(1, ...ALL_STATS.map(x => x.visits));
+    const visitPct = Math.round((s.visits / maxVisits) * 100);
+
+    return `<div class="cc" onclick="openModal('${s.id}')">
+      <div class="cc-header">
+        <div class="cc-avatar" style="background:${ac.bg};color:${ac.color}">${initials}</div>
+        <span class="cc-name">${s.nombre}</span>
+        <span class="cc-visits">${s.visits} visitas</span>
+      </div>
+      <div class="cc-kpis">
+        <div class="cc-kpi">
+          <div class="cc-kpi-val" style="color:var(--green)">${formatP(s.total)}</div>
+          <div class="cc-kpi-lbl">Total gastado</div>
+        </div>
+        <div class="cc-kpi">
+          <div class="cc-kpi-val" style="color:var(--amber)">${formatP(s.avgTicket)}</div>
+          <div class="cc-kpi-lbl">Ticket prom.</div>
+        </div>
+        <div class="cc-kpi">
+          <div class="cc-kpi-val">${monthsActive}</div>
+          <div class="cc-kpi-lbl">Meses activo</div>
+        </div>
+      </div>
+      <div class="cc-bar"><div class="cc-bar-fill" style="width:${visitPct}%;background:var(--accent)"></div></div>
+      <div class="cc-footer">Última visita: ${lastStr}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('client-cards-grid').innerHTML =
+    cards || '<div class="empty" style="grid-column:1/-1">Sin resultados</div>';
 }
-function filterAll(q) { allSearchQ = q; renderTodos(); }
-function filterAllSeg(seg, btn) {
-  allSegF = seg;
-  document.querySelectorAll('#tab-todos .filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+
+function filterAll(q)  { allSearchQ = q; renderTodos(); }
+function filterAllSeg(seg, btn) { allSegF = seg; renderTodos(); }
+function filterAllSexo(sexo, btn) {
+  allSexoF = sexo;
+  document.querySelectorAll('.gs-btn').forEach(b => b.classList.remove('gs-active'));
+  btn.classList.add('gs-active');
+  renderTodos();
+}
+function sortAll(key, btn) {
+  allSortKey = key;
+  document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('sort-active'));
+  btn.classList.add('sort-active');
   renderTodos();
 }
 
@@ -939,10 +1090,26 @@ function filterAllSeg(seg, btn) {
 function exportContactsCSV() {
   if (!ALL_STATS.length) { alert('No hay datos para exportar.'); return; }
 
-  const MESES_PAD = ['','01','02','03','04','05','06','07','08','09','10','11','12'];
-  const headers = ['First Name','Last Name','Phone 1 - Type','Phone 1 - Value','Birthday'];
+  const MESES_ABR_ES = ['','ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+
+  const headers = [
+    'Name','Prefix','First Name','Middle Name','Last Name','Name Suffix',
+    'Phonetic First Name','Phonetic Middle Name','Phonetic Last Name','Nickname','File As',
+    'E-mail 1 - Label','E-mail 1 - Value',
+    'Phone 1 - Label','Phone 1 - Value',
+    'Address 1 - Label','Address 1 - Country','Address 1 - Street','Address 1 - Extended Address',
+    'Address 1 - City','Address 1 - Region','Address 1 - Postal Code','Address 1 - PO Box',
+    'Organization Name','Organization Title','Organization Department',
+    'Birthday',
+    'Event 1 - Label','Event 1 - Value',
+    'Relation 1 - Label','Relation 1 - Value',
+    'Website 1 - Label','Website 1 - Value',
+    'Custom Field 1 - Label','Custom Field 1 - Value',
+    'Notes','Labels'
+  ];
 
   const rows = ALL_STATS.map(s => {
+    // Name parts
     let first = s.rawNombre || '';
     let last  = s.rawApellido || '';
     if (!first && !last && s.nombre) {
@@ -951,27 +1118,73 @@ function exportContactsCSV() {
       first = parts.join(' ') || last;
       last  = parts.length ? last : '';
     }
-    const phone = s.tel || '';
+    const fullName = [first, last].filter(Boolean).join(' ');
+
+    // Phone — Argentine format: +54XXXXXXXXXX
+    let phone = s.tel ? s.tel.replace(/\D/g, '') : '';
+    if (phone) {
+      if (phone.startsWith('549')) phone = '+54' + phone.slice(3);
+      else if (phone.startsWith('54')) phone = '+' + phone;
+      else if (phone.startsWith('0')) phone = '+54' + phone.slice(1);
+      else phone = '+54' + phone;
+    }
+
+    // Email
+    const cli = (window._CLI_MAP || {})[s.id] || {};
+    const email = cli.MAIL || '';
+
+    // Birthday — use year from TWITTER field if available
+    const MESES_ES = ['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
     let birthday = '';
     if (s.cumpleDia && s.cumpleMes) {
-      const d = String(s.cumpleDia).padStart(2, '0');
-      const m = MESES_PAD[s.cumpleMes] || '';
-      if (m) birthday = `--${m}-${d}`;
+      const dia = Math.round(s.cumpleDia);
+      const mes = MESES_ES[Math.round(s.cumpleMes)] || '';
+      if (mes) {
+        if (s.birthYear && s.birthYear > 1900 && s.birthYear <= new Date().getFullYear()) {
+          birthday = `${dia} de ${mes} de ${s.birthYear}`;
+        } else {
+          birthday = `${dia} de ${mes}`;
+        }
+      }
     }
-    return [first, last, 'Mobile', phone, birthday];
+
+    // Sexo → Custom Field
+    const sexoNum = typeof s.sexo === 'number' ? s.sexo : 0;
+    const sexoVal = sexoNum === 1 ? 'F' : sexoNum === 2 ? 'M' : 'x';
+    const sexoLabel = sexoNum !== 0 ? 'Sexo' : '';
+
+    // Notes
+    const lastVisit = s.last
+      ? `${String(s.last.getDate()).padStart(2,'0')}/${String(s.last.getMonth()+1).padStart(2,'0')}/${s.last.getFullYear()}`
+      : '—';
+    const notes = `${s.visits} visita${s.visits!==1?'s':''} | Última visita: ${lastVisit} | Facturado: ${formatP(s.total)}`;
+
+    return [
+      fullName, '', first, '', last, '', '', '', '', '', '',   // Name fields
+      email ? '* Home' : '', email,                            // E-mail
+      phone ? 'Mobile' : '', phone,                            // Phone
+      '', '', '', '', '', '', '', '',                          // Address (all empty)
+      '', '', '',                                              // Organization
+      birthday,                                                // Birthday
+      '', '',                                                  // Event
+      '', '',                                                  // Relation
+      '', '',                                                  // Website
+      sexoLabel, sexoNum !== 0 ? sexoVal : '',                 // Custom Field (Sexo)
+      notes, ''                                                // Notes, Labels
+    ];
   });
 
   const esc = v => `"${String(v).replace(/"/g, '""')}"`;
-  const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(esc).join(',')).join('\r\n');
-
-  // Download via <a> with data URI — works without popups or blob URLs
-  const uri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-  const a = document.createElement('a');
-  a.href = uri;
-  a.download = 'contactos_salon.csv';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  const csvContent = [headers, ...rows].map(r => r.map(esc).join(',')).join('\r\n');
+  const encoder = new TextEncoder();
+  const bomBytes = [0xEF, 0xBB, 0xBF];
+  const csvBytes = Array.from(encoder.encode(csvContent));
+  window.parent.postMessage({
+    type: 'DOWNLOAD_FILE_BYTES',
+    filename: 'contactos_salon.csv',
+    bytes: [...bomBytes, ...csvBytes],
+    mime: 'text/csv;charset=utf-8;'
+  }, '*');
 }
 
 // ── RFM ────────────────────────────────────────────────────
@@ -1018,7 +1231,7 @@ function renderRFM() {
         <span class="seg-name" style="display:flex;align-items:center;gap:7px">
           <span style="width:8px;height:8px;border-radius:2px;background:${seg.color};flex-shrink:0;display:inline-block"></span>
           ${seg.key}
-          <span style="font-size:10px;color:var(--muted2);font-family:'DM Mono',monospace;font-weight:400">${seg.desc}</span>
+          <span style="font-size:10px;color:var(--muted2);font-family:var(--font-mono,'DM Mono',monospace);font-weight:400">${seg.desc}</span>
         </span>
         <span class="seg-info">${cnt} · ${pct}%</span>
       </div>
@@ -1126,22 +1339,164 @@ function drawRFMCanvas(data) {
   }
 }
 
+// ── CONTACT TRACKING (archivo JSON local) ──────────────────
+let _contactedMap = {};  // { clientId: { fecha, segmento } }
+
+function loadContacted() {
+  return _contactedMap;
+}
+function saveContacted(map) {
+  _contactedMap = map;
+}
+
+function loadContactedFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      _contactedMap = JSON.parse(e.target.result);
+      const n = Object.keys(_contactedMap).length;
+      const el = document.getElementById('contacted-file-name');
+      if (el) { el.textContent = `${file.name} · ${n} registros`; el.style.display = ''; }
+      renderRFMTable();
+    } catch {
+      alert('Error al leer el archivo. Asegurate de seleccionar un JSON válido.');
+    }
+  };
+  reader.readAsText(file);
+  input.value = ''; // reset so same file can be re-loaded
+}
+
+function saveContactedFile() {
+  const n = Object.keys(_contactedMap).length;
+  if (!n) { alert('No hay contactados registrados todavía.'); return; }
+  const json = JSON.stringify(_contactedMap, null, 2);
+  // Post to parent shell to trigger download (sandbox blocks direct download)
+  window.parent.postMessage({ type: 'DOWNLOAD_FILE', filename: 'RFM.json', content: json, mime: 'application/json' }, '*');
+}
+
+function toggleContacted(id, segmento) {
+  const map = loadContacted();
+  if (map[id] && map[id].segmento === segmento) {
+    delete map[id];
+  } else {
+    const now = new Date();
+    const fecha = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+    // Find full client data for the JSON
+    const d = RFM_DATA.find(x => x.id === id) || {};
+    const lastVisit = d.last ? `${String(d.last.getDate()).padStart(2,'0')}/${String(d.last.getMonth()+1).padStart(2,'0')}/${d.last.getFullYear()}` : '';
+    // Preserve existing respondio/agendoTurno if re-marking
+    const prev = map[id] || {};
+    map[id] = {
+      nombre: d.nombre || '',
+      fecha,
+      segmento,
+      score: d.rfmScore || 0,
+      ultimaVisita: lastVisit,
+      respondio: prev.respondio || false,
+      agendoTurno: prev.agendoTurno || false,
+    };
+  }
+  saveContacted(map);
+  renderRFMTable();
+}
+
+function toggleRespondio(id) {
+  const map = loadContacted();
+  if (!map[id]) return;
+  map[id].respondio = !map[id].respondio;
+  if (!map[id].respondio) map[id].agendoTurno = false; // si no respondió, tampoco agendó
+  saveContacted(map);
+  renderRFMTable();
+}
+
+function toggleAgendo(id) {
+  const map = loadContacted();
+  if (!map[id]) return;
+  map[id].agendoTurno = !map[id].agendoTurno;
+  if (map[id].agendoTurno) map[id].respondio = true; // si agendó, implica que respondió
+  saveContacted(map);
+  renderRFMTable();
+}
+
+function clearContacted() {
+  if (!confirm('¿Borrar todo el historial de contactados en memoria? (El archivo JSON no se modifica)')) return;
+  _contactedMap = {};
+  const el = document.getElementById('contacted-file-name');
+  if (el) el.style.display = 'none';
+  renderRFMTable();
+}
+
+function toggleHideContacted() {
+  rfmHideContacted = !rfmHideContacted;
+  renderRFMTable();
+}
+
+function sortRFM(col) {
+  if (rfmSortCol === col) rfmSortDir = rfmSortDir === 'asc' ? 'desc' : 'asc';
+  else { rfmSortCol = col; rfmSortDir = col === 'nombre' || col === 'segmento' ? 'asc' : 'desc'; }
+  renderRFMTable();
+}
+
+function setRFMSexo(val, btn) {
+  rfmSexoFilter = val;
+  document.querySelectorAll('#sfilt-todos,#sfilt-f,#sfilt-m,#sfilt-x').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRFMTable();
+}
+
 function renderRFMTable() {
   let filtered = RFM_DATA;
   if (rfmSegFilter !== 'todos') filtered = filtered.filter(d => d.rfmSegment === rfmSegFilter);
+  if (rfmSexoFilter !== 'todos') {
+    const sexoNum = rfmSexoFilter === 'f' ? 1 : rfmSexoFilter === 'm' ? 2 : 0;
+    filtered = filtered.filter(d => d.sexo === sexoNum);
+  }
   if (rfmSearchQ) {
     const q = rfmSearchQ.toLowerCase();
     filtered = filtered.filter(d => d.nombre.toLowerCase().includes(q));
   }
-  filtered = [...filtered].sort((a,b) => b.rfmScore - a.rfmScore || b.total - a.total);
+
+  // Update sexo count badge
+  const el = document.getElementById('sexo-count');
+  if (el && rfmSexoFilter !== 'todos') el.textContent = `${filtered.length} clientes`;
+  else if (el) el.textContent = '';
+
+  // Sort
+  filtered = [...filtered].sort((a,b) => {
+    let av, bv;
+    switch(rfmSortCol) {
+      case 'nombre':  av = a.nombre; bv = b.nombre; break;
+      case 'score':   av = a.rfmScore; bv = b.rfmScore; break;
+      case 'segmento':av = a.rfmSegment; bv = b.rfmSegment; break;
+      case 'total':   av = a.total; bv = b.total; break;
+      case 'ultima':  av = a.last ? a.last.getTime() : 0; bv = b.last ? b.last.getTime() : 0; break;
+      default:        av = a.rfmScore; bv = b.rfmScore;
+    }
+    if (typeof av === 'string') {
+      const cmp = av.localeCompare(bv, 'es');
+      return rfmSortDir === 'asc' ? cmp : -cmp;
+    }
+    return rfmSortDir === 'asc' ? av - bv : bv - av;
+  });
 
   const segCol = RFM_SEGS.reduce((o,s)=>(o[s.key]=s.color,o),{});
+  const contacted = loadContacted();
+
+  // Hide clients that were contacted AND are still in the same segment
+  if (rfmHideContacted) {
+    filtered = filtered.filter(d => {
+      const c = contacted[d.id];
+      return !c || c.segmento !== d.rfmSegment;
+    });
+  }
 
   const scoreBar = (sc, col) => {
     const bars = Array.from({length:5},(_,i) =>
       `<span style="display:inline-block;width:7px;height:10px;border-radius:2px;margin-right:2px;background:${i<sc?col:'rgba(255,255,255,0.08)'}"></span>`
     ).join('');
-    return `<span style="display:flex;align-items:center;gap:0">${bars}<span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);margin-left:5px">${sc}</span></span>`;
+    return `<span style="display:flex;align-items:center;gap:0">${bars}<span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;color:var(--muted2);margin-left:5px">${sc}</span></span>`;
   };
 
   const MESES_ABR = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -1152,19 +1507,53 @@ function renderRFMTable() {
   const rows = filtered.map(d => {
     const col = segCol[d.rfmSegment] || '#888';
     const bdStr = fmtBirthday(d);
-    return `<tr>
+    const c = contacted[d.id];
+    // Segment changed since last contact?
+    const segChanged = c && c.segmento !== d.rfmSegment;
+    const checkStyle = c
+      ? `background:${segChanged?'rgba(245,166,35,0.15)':'rgba(61,220,132,0.12)'};border-color:${segChanged?'var(--amber)':'var(--green)'}`
+      : 'background:transparent';
+    const checkTitle = c
+      ? `Contactado el ${c.fecha} · segmento: ${c.segmento}${segChanged?' (⚠ cambió a '+d.rfmSegment+')':''}`
+      : 'Marcar como contactado';
+
+    const contactCell = `
+      <td style="text-align:center;padding:6px 8px;min-width:90px">
+        <label title="${checkTitle}" style="display:inline-flex;align-items:center;gap:0;cursor:pointer">
+          <input type="checkbox" ${c?'checked':''} onchange="toggleContacted('${d.id}','${d.rfmSegment}','${d.nombre}',${d.rfmScore})"
+            style="display:none">
+          <span style="width:22px;height:22px;border-radius:6px;border:1px solid var(--border2);
+            display:flex;align-items:center;justify-content:center;font-size:13px;
+            transition:all 0.15s;${checkStyle}">
+            ${c ? (segChanged ? '⚠' : '✓') : ''}
+          </span>
+        </label>
+        ${c ? `<div style="font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;color:var(--muted);margin-top:3px;white-space:nowrap">${c.fecha}</div>` : ''}
+        ${c ? `
+        <div style="display:flex;gap:4px;justify-content:center;margin-top:5px">
+          <button onclick="toggleRespondio('${d.id}')" title="¿Respondió?" style="font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;padding:2px 6px;border-radius:4px;border:1px solid ${c.respondio?'var(--green)':'var(--border2)'};background:${c.respondio?'rgba(61,220,132,0.15)':'transparent'};color:${c.respondio?'var(--green)':'var(--muted)'};cursor:pointer;white-space:nowrap;transition:all 0.15s">
+            ${c.respondio?'✓':''} Resp.
+          </button>
+          <button onclick="toggleAgendo('${d.id}')" title="¿Agendó turno?" style="font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;padding:2px 6px;border-radius:4px;border:1px solid ${c.agendoTurno?'var(--accent)':'var(--border2)'};background:${c.agendoTurno?'rgba(200,240,80,0.15)':'transparent'};color:${c.agendoTurno?'var(--accent)':'var(--muted)'};cursor:pointer;white-space:nowrap;transition:all 0.15s">
+            ${c.agendoTurno?'✓':''} Turno
+          </button>
+        </div>` : ''}
+      </td>`;
+
+    return `<tr style="${c && !segChanged ? 'opacity:0.55' : ''}">
+      ${contactCell}
       <td>
         <span class="cname-link" onclick="openModal('${d.id}')">${d.nombre}</span>
-        ${bdStr ? `<span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--amber);margin-left:7px;opacity:0.85">🎂 ${bdStr}</span>` : ''}
+        ${bdStr ? `<span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:10px;color:var(--amber);margin-left:7px;opacity:0.85">🎂 ${bdStr}</span>` : ''}
       </td>
       <td style="text-align:left">
-        <span style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-family:'DM Mono',monospace;
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-family:var(--font-mono,'DM Mono',monospace);
           padding:3px 9px;border-radius:20px;background:${col}22;color:${col};font-weight:500">
           <span style="width:6px;height:6px;border-radius:50%;background:${col};flex-shrink:0"></span>
           ${d.rfmSegment}
         </span>
       </td>
-      <td style="text-align:center"><span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:700;color:${col}">${d.rfmScore}</span></td>
+      <td style="text-align:center"><span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:13px;font-weight:700;color:${col}">${d.rfmScore}</span></td>
       <td>${scoreBar(d.rSc, '#c8f050')}</td>
       <td>${scoreBar(d.fSc, '#3ddc84')}</td>
       <td>${scoreBar(d.mSc, '#5b9cf6')}</td>
@@ -1172,28 +1561,48 @@ function renderRFMTable() {
       <td>${formatP(d.total)}</td>
       <td>${d.daysAgo} días</td>
       <td style="color:var(--muted2)">${d.tel || '—'}</td>
+      ${contactCell}
     </tr>`;
   }).join('');
 
+  const contactedTotal = Object.keys(contacted).length;
+  const contactedFiltered = filtered.filter(d => contacted[d.id]).length;
+  const changedSeg = filtered.filter(d => contacted[d.id] && contacted[d.id].segmento !== d.rfmSegment).length;
+
+  const sortTh = (col, label, align='left') => {
+    const active = rfmSortCol === col;
+    const arrow = active ? (rfmSortDir === 'asc' ? ' ↑' : ' ↓') : '';
+    const style = `text-align:${align};cursor:pointer;user-select:none;white-space:nowrap${active?';color:var(--accent)':''}`;
+    return `<th style="${style}" onclick="sortRFM('${col}')">${label}${arrow}</th>`;
+  };
+
   document.getElementById('tbl-rfm').innerHTML = `
     <thead><tr>
-      <th style="text-align:left">Cliente</th>
-      <th style="text-align:left">Segmento</th>
-      <th style="text-align:center">Score</th>
-      <th style="text-align:left">R (recencia)</th>
-      <th style="text-align:left">F (frecuencia)</th>
-      <th style="text-align:left">M (valor)</th>
+      <th style="text-align:center">
+        <span style="display:flex;align-items:center;justify-content:center;gap:6px">
+          Contactado
+          ${contactedTotal > 0 ? `<span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;padding:1px 6px;border-radius:10px;background:rgba(61,220,132,0.12);color:var(--green)">${contactedFiltered}/${filtered.length}</span>` : ''}
+          ${changedSeg > 0 ? `<span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;padding:1px 6px;border-radius:10px;background:rgba(245,166,35,0.15);color:var(--amber)" title="${changedSeg} cambiaron de segmento">⚠ ${changedSeg}</span>` : ''}
+          ${contactedTotal > 0 ? `<span onclick="clearContacted()" title="Borrar historial" style="cursor:pointer;font-size:11px;color:var(--muted);margin-left:2px" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--muted)'">✕</span>` : ''}
+          ${contactedTotal > 0 ? `<span onclick="toggleHideContacted(this)" title="${rfmHideContacted?'Mostrar todos':'Ocultar ya contactados en mismo segmento'}" style="cursor:pointer;font-size:10px;padding:1px 6px;border-radius:10px;border:1px solid ${rfmHideContacted?'var(--green)':'var(--border2)'};background:${rfmHideContacted?'rgba(61,220,132,0.12)':'transparent'};color:${rfmHideContacted?'var(--green)':'var(--muted)'};margin-left:2px">${rfmHideContacted?'👁 pendientes':'👁 ocultar'}</span>` : ''}
+        </span>
+      </th>
+      ${sortTh('nombre', 'Cliente', 'left')}
+      ${sortTh('segmento', 'Segmento', 'left')}
+      ${sortTh('score', 'Score', 'center')}
+      <th style="text-align:left">R</th>
+      <th style="text-align:left">F</th>
+      <th style="text-align:left">M</th>
       <th>Visitas</th>
-      <th>Total $</th>
-      <th>Última</th>
+      ${sortTh('total', 'Total $', 'right')}
+      ${sortTh('ultima', 'Última', 'left')}
       <th>Teléfono</th>
     </tr></thead>
-    <tbody>${rows || '<tr><td colspan="10" style="text-align:center;padding:32px;color:var(--muted2)">Sin resultados</td></tr>'}</tbody>`;
+    <tbody>${rows || '<tr><td colspan="11" style="text-align:center;padding:32px;color:var(--muted2)">Sin resultados</td></tr>'}</tbody>`;
 }
 
 function setRFMFilter(seg, btn) {
   rfmSegFilter = seg;
-  // Refresh buttons with correct colors
   renderRFM();
 }
 
@@ -1255,7 +1664,7 @@ function exportRFMXLSX() {
     return xml;
   }
 
-  // Collect sheets
+  // Collect sheets — per-segment first, then "Todos" at the end
   const sheets = [];
   for (const seg of SEG_ORDER) {
     const sheetName = SHEET_MAP[seg];
@@ -1265,6 +1674,12 @@ function exportRFMXLSX() {
       .map(d => [d.nombre, fmtBd(d), d.rfmSegment, d.rfmScore, d.daysAgo, d.tel || '']);
     sheets.push({ name: sheetName, xml: makeSheet([HEADERS, ...rows]) });
   }
+
+  // "Todos" sheet — all clients sorted by daysAgo desc
+  const todosRows = [...RFM_DATA]
+    .sort((a, b) => b.daysAgo - a.daysAgo)
+    .map(d => [d.nombre, fmtBd(d), d.rfmSegment, d.rfmScore, d.daysAgo, d.tel || '']);
+  sheets.push({ name: 'Todos', xml: makeSheet([HEADERS, ...todosRows]) });
 
   // ── Assemble ZIP (XLSX = ZIP of XML files) ──
   // Use a minimal ZIP builder (no dependency)
@@ -1328,15 +1743,19 @@ function exportRFMXLSX() {
     entries.forEach((e, i) => {
       const cd = new Uint8Array([
         0x50,0x4B,0x01,0x02, // sig
-        20,0, 20,0,          // versions
-        0,8,                  // flags
-        0,0, 0,0,0,0,         // compression, mod
+        20,0, 20,0,          // versions (host, needed)
+        0,8,                  // flags (UTF-8)
+        0,0,                  // compression: stored
+        0,0, 0,0,             // mod time, mod date
         ...u32le(e.crc),
         ...u32le(e.size),
         ...u32le(e.size),
         ...u16le(e.nameBytes.length),
-        0,0, 0,0, 0,0,        // extra, comment, disk
-        0,0, 0,0,0,0,0,0,    // attrs
+        0,0,                  // extra field length
+        0,0,                  // file comment length
+        0,0,                  // disk number start
+        0,0,                  // internal attrs
+        0,0,0,0,              // external attrs
         ...u32le(offsets[i]),
         ...e.nameBytes,
       ]);
@@ -1396,85 +1815,172 @@ ${sheetRels}
   const dateStr = `${String(today.getDate()).padStart(2,'0')}-${String(today.getMonth()+1).padStart(2,'0')}-${today.getFullYear()}`;
   const filename = `RFM_clientes_${dateStr}.xlsx`;
 
-  // Download via in-page overlay (compatible with sandboxed iframes)
-  const b64 = btoa(String.fromCharCode(...zipData));
-  const prev = document.getElementById('_rfm_dl_overlay');
-  if (prev) prev.remove();
-  const ov = document.createElement('div');
-  ov.id = '_rfm_dl_overlay';
-  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px';
-  ov.innerHTML = `<div style="background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:28px;width:100%;max-width:480px;display:flex;flex-direction:column;gap:16px;text-align:center">
-    <div style="font-size:22px">📊</div>
-    <div style="font-size:15px;font-weight:700;color:var(--text)">Archivo listo para descargar</div>
-    <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--muted2)">${filename}<br>${sheets.length} solapas · ${RFM_DATA.length} clientes</div>
-    <a href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,${b64}"
-       download="${filename}"
-       style="display:block;padding:12px;background:var(--accent);color:#0e0f11;border-radius:9px;font-size:13px;font-weight:700;text-decoration:none"
-       onclick="setTimeout(()=>document.getElementById('_rfm_dl_overlay').remove(),500)">
-      ⬇ Descargar ${filename}
-    </a>
-    <button onclick="document.getElementById('_rfm_dl_overlay').remove()"
-      style="padding:8px;background:transparent;border:1px solid var(--border2);border-radius:8px;color:var(--muted2);font-size:12px;cursor:pointer">Cancelar</button>
-  </div>`;
-  document.body.appendChild(ov);
+  // Send as plain array (no base64, no corruption)
+  window.parent.postMessage(
+    { type: 'DOWNLOAD_FILE_BYTES', filename, bytes: Array.from(zipData), mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+    '*'
+  );
 }
 
 // ── MODAL ──────────────────────────────────────────────────
+let _modalClientId = null;
 function openModal(cid) {
+  _modalClientId = cid;
   const s = ALL_STATS.find(x => x.id === cid);
   if (!s) return;
 
-  const colors = ['rgba(200,240,80,0.15)','var(--green-dim)','var(--blue-dim)','var(--purple-dim)','var(--amber-dim)','var(--teal-dim)'];
-  const textColors = ['var(--accent)','var(--green)','var(--blue)','var(--purple)','var(--amber)','var(--teal)'];
-  const ci = s.id.charCodeAt(s.id.length-1) % 6;
+  const ac = avatarColor(s.id);
   const initials = s.nombre.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
 
-  document.getElementById('modal-avatar').style.background = colors[ci];
-  document.getElementById('modal-avatar').style.color = textColors[ci];
-  document.getElementById('modal-avatar').textContent = initials;
+  const MESES_ABR  = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const DIAS_ES    = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const MESES_FULL = ['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+  // Birthday string
+  let bdStr = '';
+  if (s.cumpleDia && s.cumpleMes) {
+    const dia = String(Math.round(s.cumpleDia)).padStart(2,'0');
+    const mes = MESES_ABR[Math.round(s.cumpleMes)] || '';
+    bdStr = mes ? (s.birthYear && s.birthYear > 1900 ? `${dia}/${mes.slice(0,3)}` : `${dia}/${mes.slice(0,3)}`) : '';
+  }
+
+  // Avatar
+  const av = document.getElementById('modal-avatar');
+  av.style.background = ac.bg;
+  av.style.color = ac.color;
+  av.textContent = initials;
+
+  // Name
   document.getElementById('modal-name').textContent = s.nombre;
-  document.getElementById('modal-sub').textContent =
-    [s.tel || null, s.segment, s.risk + ' · última visita ' + formatDate(s.last)].filter(Boolean).join(' · ');
 
-  document.getElementById('modal-kpis').innerHTML = `
-    <div class="modal-kpi"><div class="lbl">Visitas</div><div class="val">${s.visits}</div></div>
-    <div class="modal-kpi"><div class="lbl">Total</div><div class="val" style="font-size:14px">${formatP(s.total)}</div></div>
-    <div class="modal-kpi"><div class="lbl">Ticket prom.</div><div class="val" style="font-size:14px">${formatP(s.avgTicket)}</div></div>
-    <div class="modal-kpi"><div class="lbl">Frec. prom.</div><div class="val" style="font-size:14px">${s.avgInterval ? s.avgInterval+'d' : '—'}</div></div>
-  `;
+  // Sub — birthday + ID
+  const subParts = [];
+  if (bdStr) subParts.push(`<span style="color:var(--amber);font-weight:600">🎂 ${bdStr}</span>`);
+  subParts.push(`<span style="color:var(--muted2)">ID: ${s.id}</span>`);
+  if (s.tel) subParts.push(`<span style="color:var(--muted2)">${s.tel}</span>`);
+  document.getElementById('modal-sub').innerHTML = subParts.join(' · ');
 
-  // Build visit history
+  // WhatsApp button
+  const waBtn = document.getElementById('modal-whatsapp-btn');
+  if (waBtn) {
+    waBtn.style.display = s.tel ? 'inline-flex' : 'none';
+  }
+
+  // KPIs — match image: Visitas · Total gastado · Ticket prom. · Meses activo · Primera visita
+  const monthsActive = s.first && s.last
+    ? Math.max(1, Math.round((s.last - s.first) / (30.44 * 86400000)))
+    : 1;
+  const firstStr = s.first
+    ? `${s.first.getDate()} de ${MESES_ABR[s.first.getMonth()+1]} de ${s.first.getFullYear()}`
+    : '—';
+
+  const mkpi = (val, lbl, col) => `<div style="background:var(--surface2);border-radius:10px;padding:12px 10px"><div style="font-size:15px;font-weight:700;color:${col};line-height:1.2">${val}</div><div style="font-size:10px;color:var(--muted2);margin-top:3px">${lbl}</div></div>`;
+  document.getElementById('modal-kpis').innerHTML =
+    mkpi(s.visits, 'Visitas', 'var(--amber)') +
+    mkpi(formatP(s.total), 'Total gastado', 'var(--green)') +
+    mkpi(formatP(s.avgTicket), 'Ticket prom.', 'var(--amber)') +
+    mkpi(monthsActive, 'Meses activo', 'var(--text)') +
+    mkpi(firstStr, 'Primera visita', 'var(--muted2)');
+
+  // Visit history
   const bols = BOLETAS_BY_CLIENT[cid] || [];
   const MDP_NAMES = { '001':'Efectivo','002':'Débito','003':'Crédito','004':'QR','005':'Transfer','006':'Transfer' };
 
-  let bodyHtml = `<div class="modal-section-title">${bols.length} visita${bols.length!==1?'s':''} registradas</div>`;
+  // Activity squares (last 12 months, 1 per month)
+  const now = s.last || new Date();
+  const actMonths = [];
+  for (let i = 11; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const key = `${d.getFullYear()}-${d.getMonth()}`;
+    actMonths.push(key);
+  }
+  const visitMonths = new Set(bols.map(b => b.FECHA ? `${b.FECHA.getFullYear()}-${b.FECHA.getMonth()}` : ''));
+  const actSquares = actMonths.map(k =>
+    `<div style="width:22px;height:22px;border-radius:5px;background:${visitMonths.has(k)?'var(--amber)':'var(--surface2)'};border:1px solid var(--border)"></div>`
+  ).join('');
+
+  let bodyHtml = `
+    <div style="font-size:11px;color:var(--muted2);margin-bottom:6px">Actividad mensual</div>
+    <div style="display:flex;gap:3px;flex-wrap:wrap;margin-bottom:18px">${actSquares}</div>
+    <div style="font-size:11px;color:var(--muted2);margin-bottom:4px">Historial de visitas</div>`;
+
+  // Group boletas by date (YYYY-MM-DD key), merge same-day ones
+  const byDate = new Map();
   for (const b of bols) {
-    const dateStr = formatDate(b.FECHA);
-    const caeTag = b.CAE > 0
-      ? `<span style="font-size:9px;color:var(--green);font-family:'DM Mono',monospace;margin-left:6px">CAE ✓</span>`
-      : `<span style="font-size:9px;color:var(--red);font-family:'DM Mono',monospace;margin-left:6px">s/CAE</span>`;
+    const d = b.FECHA;
+    if (!d) continue;
+    const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    if (!byDate.has(key)) byDate.set(key, { fecha: d, boletas: [] });
+    byDate.get(key).boletas.push(b);
+  }
+  // Sort dates descending
+  const sortedDates = [...byDate.entries()].sort((a,b) => b[0].localeCompare(a[0]));
 
-    // Boleta ID (strip leading zeros)
-    const bolId = b.ID ? `<span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted2);margin-left:8px">#${b.ID.replace(/^0+/,'')}</span>` : '';
+  for (const [, group] of sortedDates) {
+    const d = group.fecha;
+    const fechaLarga = `${DIAS_ES[d.getDay()]}, ${d.getDate()} de ${MESES_FULL[d.getMonth()+1]} de ${d.getFullYear()}`;
+    const totalMonto = group.boletas.reduce((s, b) => s + (b.MONTO || 0), 0);
 
-    // Collect unique employee IDs from BS and BP for this boleta
-    const empIds = new Set();
-    (BS_BY_BOL[b.ID] || []).forEach(r => r.IDEMPLEADO && empIds.add(r.IDEMPLEADO));
-    (BP_BY_BOL[b.ID] || []).forEach(r => r.IDEMPLEADO && empIds.add(r.IDEMPLEADO));
-    const empChips = [...empIds].map(eid => {
-      const name = EMP_MAP[eid] || eid;
-      return `<span style="font-size:9px;font-family:'DM Mono',monospace;padding:1px 8px;border-radius:20px;background:var(--surface3);color:var(--muted2);border:1px solid var(--border2)">${name}</span>`;
-    }).join('');
+    // Collect IDs
+    const ids = group.boletas.map(b => b.ID ? `#${b.ID.replace(/^0+/,'')}` : '').filter(Boolean);
 
-    bodyHtml += `<div class="visit-row">
-      <div class="visit-date">${dateStr}${caeTag}${bolId}</div>
-      <div class="visit-svcs" id="vsvc-${b.ID}">${empChips || '<span style="color:var(--muted)">—</span>'}</div>
-      <div class="visit-monto">${formatP(b.MONTO)}</div>
+    // Merge service chips across all boletas
+    const svcChips = group.boletas.flatMap(b =>
+      (BS_BY_BOL[b.ID] || []).map(r => {
+        const name = SERVICIOS_MAP[r.IDSERVICIO] || '';
+        return name ? `<span style="font-size:11px;padding:3px 10px;border-radius:6px;background:var(--accent-dim,rgba(200,240,80,0.1));color:var(--accent);border:1px solid var(--accent-border,rgba(200,240,80,0.25));font-weight:500">${name}</span>` : '';
+      }).filter(Boolean)
+    );
+
+    // Merge product chips across all boletas
+    const prodChips = group.boletas.flatMap(b =>
+      (BP_BY_BOL[b.ID] || []).map(r => {
+        const name = PRODUCTOS_MAP[r.IDPRODUCTO] || '';
+        const qty = r.CANTIDAD && parseFloat(r.CANTIDAD) > 1 ? ` ×${Math.round(r.CANTIDAD)}` : '';
+        return name ? `<span style="font-size:11px;padding:3px 10px;border-radius:6px;background:var(--surface2);color:var(--muted2);border:1px solid var(--border)">${name}${qty}</span>` : '';
+      }).filter(Boolean)
+    );
+
+    const allChips = [...svcChips, ...prodChips];
+
+    // Merge payment chips
+    const pagos = group.boletas.flatMap(b =>
+      (BV_BY_BOL?.[b.ID] || []).map(bv => {
+        const vname = VALORES_MAP?.[bv.IDVALOR] || MDP_NAMES[bv.IDVALOR] || bv.IDVALOR || '';
+        return vname ? `<span style="font-size:11px;padding:2px 9px;border-radius:5px;background:var(--surface2);color:var(--muted2);border:1px solid var(--border)">${vname}</span>` : '';
+      }).filter(Boolean)
+    );
+
+    const idsHtml = ids.map(id =>
+      `<span style="font-size:10px;font-family:var(--font-mono,'DM Mono',monospace);color:var(--muted);background:var(--surface2);padding:1px 6px;border-radius:4px">${id}</span>`
+    ).join(' ');
+
+    bodyHtml += `<div style="border-bottom:1px solid var(--border);padding:12px 0">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:${(allChips.length||pagos.length)?'8px':'0'}">
+        <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap">
+          <span style="font-size:13px;font-weight:600">${fechaLarga}</span>
+          ${idsHtml}
+        </div>
+        <span style="font-size:14px;font-weight:700;color:var(--green);flex-shrink:0;margin-left:12px">${formatP(totalMonto)}</span>
+      </div>
+      ${allChips.length ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:${pagos.length?'6px':'0'}">${allChips.join('')}</div>` : ''}
+      ${pagos.length ? `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap"><span style="font-size:10px;color:var(--muted)">Pago:</span>${pagos.join(' ')}</div>` : ''}
     </div>`;
   }
+
+  if (!bols.length) bodyHtml += `<div style="text-align:center;padding:32px;color:var(--muted2);font-size:13px">Sin visitas registradas</div>`;
+
   document.getElementById('modal-body').innerHTML = bodyHtml;
   document.getElementById('modal-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+}
+
+function openWhatsapp() {
+  const s = _modalClientId ? ALL_STATS.find(x => x.id === _modalClientId) : null;
+  if (!s || !s.tel) return;
+  const phone = s.tel.replace(/\D/g,'');
+  const full = phone.startsWith('54') ? phone : '54' + phone;
+  window.open(`https://wa.me/${full}`, '_blank');
 }
 
 function closeModal() {
@@ -1540,19 +2046,169 @@ function toTitleCase(str) {
   return str.toLowerCase().replace(/(?:^|\s)\S/g, c => c.toUpperCase());
 }
 
+// ── DATOS INCOMPLETOS ─────────────────────────────────────
+function renderIncompletos() {
+  if (!ALL_STATS.length) return;
+  const sinTel      = document.getElementById('inc-sin-tel')?.checked;
+  const sinCumple   = document.getElementById('inc-sin-cumple')?.checked;
+  const sinAnio     = document.getElementById('inc-sin-anio')?.checked;
+  const sinApellido = document.getElementById('inc-sin-apellido')?.checked;
+
+  // Get raw client data from _CLI_MAP
+  const cliMap = window._CLI_MAP || {};
+
+  let rows = ALL_STATS
+    .map(s => {
+      const c = cliMap[s.id] || {};
+      const noTel      = !s.tel;
+      const noCumple   = !s.cumpleDia || !s.cumpleMes;
+      const noAnio     = !s.birthYear || s.birthYear <= 1900;
+      const noApellido = !s.rawApellido || !s.rawApellido.trim();
+      const missing    = [];
+      if (noTel)      missing.push('tel');
+      if (noCumple)   missing.push('cumple');
+      if (noAnio)     missing.push('anio');
+      if (noApellido) missing.push('apellido');
+      return { s, c, noTel, noCumple, noAnio, noApellido, missing };
+    })
+    .filter(({ noTel, noCumple, noAnio, noApellido }) =>
+      (sinTel && noTel) || (sinCumple && noCumple) || (sinAnio && noAnio) || (sinApellido && noApellido)
+    )
+    .sort((a, b) => a.s.id.localeCompare(b.s.id, undefined, { numeric: true }));
+
+  const count = document.getElementById('incompletos-count');
+  if (count) count.textContent = `${rows.length} clientes`;
+
+  const MESES_ABR = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const fmtBd = s => {
+    if (!s.cumpleDia || !s.cumpleMes) return '—';
+    const d = Math.round(s.cumpleDia), m = MESES_ABR[Math.round(s.cumpleMes)];
+    return s.birthYear && s.birthYear > 1900 ? `${d} ${m} ${s.birthYear}` : `${d} ${m}`;
+  };
+
+  const missing_badge = tags => tags.map(t => {
+    const label = t === 'tel' ? 'Tel' : t === 'cumple' ? 'Cumple' : 'Año';
+    return `<span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;padding:1px 6px;border-radius:4px;background:rgba(220,38,38,0.1);color:var(--red);border:1px solid rgba(220,38,38,0.2)">${label}</span>`;
+  }).join(' ');
+
+  const tableRows = rows.map(({ s, missing }) => `<tr>
+    <td style="font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;color:var(--muted)">${s.id.replace(/^0+/,'')}</td>
+    <td><span class="cname-link" onclick="openModal('${s.id}')">${s.nombre}</span></td>
+    <td style="color:${s.tel?'var(--text)':'var(--red)'}">${s.tel || '—'}</td>
+    <td style="color:${(s.cumpleDia&&s.cumpleMes)?'var(--text)':'var(--red)'}">${fmtBd(s)}</td>
+    <td>${missing_badge(missing)}</td>
+  </tr>`).join('');
+
+  document.getElementById('tbl-incompletos').innerHTML = `
+    <thead><tr>
+      <th style="text-align:left">ID</th>
+      <th style="text-align:left">Cliente</th>
+      <th>Teléfono</th>
+      <th>Cumpleaños</th>
+      <th>Faltan</th>
+    </tr></thead>
+    <tbody>${tableRows || '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--muted2)">Sin resultados con los filtros seleccionados</td></tr>'}</tbody>`;
+}
+
+function exportIncompletosPDF() {
+  const sinTel      = document.getElementById('inc-sin-tel')?.checked;
+  const sinCumple   = document.getElementById('inc-sin-cumple')?.checked;
+  const sinAnio     = document.getElementById('inc-sin-anio')?.checked;
+  const sinApellido = document.getElementById('inc-sin-apellido')?.checked;
+  const cliMap = window._CLI_MAP || {};
+  const MESES_FULL = ['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+  let rows = ALL_STATS
+    .map(s => {
+      const noTel      = !s.tel;
+      const noCumple   = !s.cumpleDia || !s.cumpleMes;
+      const noAnio     = !s.birthYear || s.birthYear <= 1900;
+      const noApellido = !s.rawApellido || !s.rawApellido.trim();
+      const missing    = [];
+      if (noTel)      missing.push('Teléfono');
+      if (noCumple)   missing.push('Cumpleaños');
+      if (noAnio)     missing.push('Año nac.');
+      if (noApellido) missing.push('Apellido');
+      return { s, noTel, noCumple, noAnio, noApellido, missing };
+    })
+    .filter(({ noTel, noCumple, noAnio, noApellido }) =>
+      (sinTel && noTel) || (sinCumple && noCumple) || (sinAnio && noAnio) || (sinApellido && noApellido)
+    )
+    .sort((a, b) => a.s.id.localeCompare(b.s.id, undefined, { numeric: true }));
+
+  const fmtBd = s => {
+    if (!s.cumpleDia || !s.cumpleMes) return '—';
+    const d = Math.round(s.cumpleDia), m = MESES_FULL[Math.round(s.cumpleMes)];
+    return s.birthYear && s.birthYear > 1900 ? `${d} de ${m} de ${s.birthYear}` : `${d} de ${m}`;
+  };
+
+  const today = new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const filterDesc = [sinTel&&'sin teléfono',sinCumple&&'sin cumpleaños',sinAnio&&'sin año',sinApellido&&'sin apellido'].filter(Boolean).join(', ');
+
+  const tableRows = rows.map(({ s, missing }) => `
+    <tr>
+      <td>${s.id.replace(/^0+/,'')}</td>
+      <td>${s.nombre}</td>
+      <td>${s.tel || '—'}</td>
+      <td>${fmtBd(s)}</td>
+      <td>${missing.join(', ')}</td>
+    </tr>`).join('');
+
+  const html = `<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; color: #1a1c22; }
+  h1 { font-size: 13pt; font-weight: 700; margin-bottom: 2px; }
+  .meta { font-size: 8pt; color: #666; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: #f0f2f5; font-size: 8pt; font-weight: 600; text-transform: uppercase;
+       letter-spacing: 0.05em; padding: 5px 6px; border-bottom: 2px solid #ccc; text-align: left; }
+  td { padding: 4px 6px; border-bottom: 1px solid #e8eaef; vertical-align: top; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  .miss { color: #dc2626; font-size: 8pt; }
+  @media print {
+    @page { margin: 12mm 10mm; size: A4 portrait; }
+    body { font-size: 8pt; }
+    th { font-size: 7.5pt; padding: 4px 5px; }
+    td { padding: 3px 5px; font-size: 8pt; }
+  }
+</style>
+</head><body>
+<h1>Clientes con datos incompletos</h1>
+<div class="meta">Generado: ${today} · Filtros: ${filterDesc || 'todos'} · ${rows.length} clientes</div>
+<table>
+  <thead><tr><th>ID</th><th>Nombre</th><th>Teléfono</th><th>Cumpleaños</th><th>Faltan</th></tr></thead>
+  <tbody>${tableRows}</tbody>
+</table>
+</body></html>`;
+
+  const now = new Date();
+  const yy = String(now.getFullYear()).slice(2);
+  const mm = String(now.getMonth()+1).padStart(2,'0');
+  const dd = String(now.getDate()).padStart(2,'0');
+  const filename = `DatosIncompletos_${yy}${mm}${dd}.pdf`;
+
+  // Send HTML to shell for print (window.open blocked in srcdoc sandbox)
+  window.parent.postMessage({ type: 'PRINT_HTML', html, filename }, '*');
+}
+
 function switchTab(name) {
-  const tabs = ['resumen','rfm','frecuentes','riesgo','cumples','todos'];
+  const tabs = ['resumen','rfm','cumples','incompletos'];
   document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', tabs[i] === name));
   document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
   document.getElementById('tab-'+name).classList.add('active');
-  if (name === 'rfm') drawRFMCanvas(RFM_DATA); // redraw after visibility
+  if (name === 'rfm') drawRFMCanvas(RFM_DATA);
+  if (name === 'incompletos') renderIncompletos();
 }
 
 // ── SHELL INTEGRATION: receive pre-loaded DBF data from parent ──
 window.addEventListener('message', function(evt) {
   if (!evt.data || evt.data.type !== 'DBF_DATA') return;
+  // Apply theme immediately if provided
+  if (evt.data.theme) document.documentElement.setAttribute('data-theme', evt.data.theme);
   const data = evt.data.files;
-  const keys = ['clientes', 'boletas', 'bs', 'bp', 'emp'];
+  const keys = ['clientes', 'boletas', 'bs', 'bp', 'emp', 'servicios', 'productos', 'bv', 'valores'];
   let loaded = 0;
   for (const key of keys) {
     if (data[key]) {
@@ -1573,7 +2229,20 @@ window.addEventListener('message', function(evt) {
   }
 });
 // Signal to parent that this module is ready to receive data
-window.addEventListener('load', () => window.parent.postMessage({type:'MODULE_READY'}, '*'));
+window.addEventListener('load', () => {
+  window.parent.postMessage({type:'MODULE_READY'}, '*');
+  // Request current theme from shell
+  window.parent.postMessage({type:'GET_THEME'}, '*');
+});
+
+// ── THEME SYNC ──────────────────────────────────────────────
+window.addEventListener('message', function(evt) {
+  if (!evt.data) return;
+  if (evt.data.type === 'THEME_CHANGE' || evt.data.type === 'THEME_CURRENT') {
+    document.documentElement.setAttribute('data-theme', evt.data.theme);
+  }
+});
+
 
 
 // ── PERIOD PICKER ──────────────────────────────────────────
@@ -1600,6 +2269,7 @@ function initPeriodPicker(allBoletas) {
   document.getElementById('pp-to').value   = fmtDateInput(PERIOD_TO);
   updatePickerDisplay();
   document.getElementById('period-picker').style.display = 'flex';
+  onPeriodChange();
 }
 
 function setPeriod(preset, btn) {
@@ -1643,9 +2313,7 @@ function fmtDateInput(d){
   return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 function inPeriod(fecha){
-  if(!fecha||!PERIOD_FROM||!PERIOD_TO)return false;
-  const d=fecha instanceof Date?fecha:new Date(fecha);
-  return d>=PERIOD_FROM && d<=PERIOD_TO;
+  return fecha != null; // no period filter — show all dates
 }
 
 </script>

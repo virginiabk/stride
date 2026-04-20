@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<title>Consultas SQL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root[data-theme="dark"]  { --bg:#0e0f11;--surface:#16181c;--surface2:#1e2126;--surface3:#252830;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--text:#e8e9eb;--muted:#5c6370;--muted2:#888f9a;--accent:#c8f050;--red:#ff6b6b;--green:#3ddc84;--amber:#f5a623;--blue:#5b9cf6; }
+:root[data-theme="light"] { --bg:#f4f5f7;--surface:#ffffff;--surface2:#f0f1f4;--surface3:#e8eaef;--border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);--text:#1a1c22;--muted:#8b909e;--muted2:#6b7280;--accent:#5a7a00;--red:#dc2626;--green:#16a34a;--amber:#d97706;--blue:#2563eb; }
+:root[data-theme="modern"]{ --bg:#0a0e1a;--surface:#111827;--surface2:#1a2235;--surface3:#1f2d42;--border:rgba(99,179,237,0.1);--border2:rgba(99,179,237,0.2);--text:#e2e8f0;--muted:#4a6080;--muted2:#7a95b0;--accent:#38bdf8;--red:#f87171;--green:#34d399;--amber:#fbbf24;--blue:#818cf8; }
+[data-theme="corporate"] h1,[data-theme="corporate"] h2,[data-theme="corporate"] h3{font-family:'Inter',sans-serif;letter-spacing:-0.01em}
+:root[data-theme="corporate"] {--font-body:'Inter',sans-serif;--font-mono:'Inter',sans-serif;--bg:#f0f2f5;--surface:#ffffff;--surface2:#f7f8fa;--surface3:#eceef2;--border:rgba(0,0,0,0.06);--border2:rgba(0,0,0,0.10);--text:#1e2330;--muted:#9299a8;--muted2:#6b7484;--accent:#3b5bdb;--red:#e03131;--green:#2f9e44;--amber:#e67700;--blue:#1971c2;--purple:#7048e8;--teal:#0c8599;}
+body { background:var(--bg);color:var(--text);font-family:var(--font-body,'Syne',sans-serif);height:100vh;display:flex;flex-direction:column;overflow:hidden; }
+header { display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid var(--border);flex-shrink:0;gap:16px; }
+.logo { display:flex;align-items:center;gap:9px; }
+.logo-dot { width:8px;height:8px;background:var(--accent);border-radius:50%; }
+.logo h1 { font-size:16px;font-weight:800;letter-spacing:-0.02em; }
+#db-status { font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;color:var(--muted2);display:flex;align-items:center;gap:6px; }
+#db-status-dot { width:6px;height:6px;border-radius:50%;background:var(--muted); }
+#app-layout { flex:1;display:flex;overflow:hidden; }
+#sidebar { width:260px;min-width:260px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden; }
+.sidebar-section { padding:14px 16px 10px;border-bottom:1px solid var(--border); }
+.sidebar-label { font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px;display:block; }
+.date-nav { display:flex;align-items:center;gap:6px; }
+.date-nav-btn { background:var(--surface2);border:1px solid var(--border2);color:var(--text);width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;transition:border-color 0.15s;flex-shrink:0; }
+.date-nav-btn:hover { border-color:var(--accent);color:var(--accent); }
+#date-selector { flex:1;background:var(--surface2);border:1px solid var(--border2);color:var(--text);font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:5px 8px;border-radius:6px;outline:none;cursor:pointer; }
+#date-selector::-webkit-calendar-picker-indicator { filter:invert(0.5); }
+#active-tables { display:flex;flex-wrap:wrap;gap:4px;min-height:28px; }
+.table-badge { font-family:var(--font-mono,'DM Mono',monospace);font-size:10px;padding:3px 8px;background:var(--surface3);border:1px solid var(--border2);border-radius:5px;cursor:pointer;color:var(--muted2);transition:all 0.15s; }
+.table-badge:hover { border-color:var(--accent);color:var(--accent); }
+#queries-scroll { flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px; }
+.query-card { background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:10px 12px;cursor:pointer;transition:all 0.15s;position:relative; }
+.query-card:hover { border-color:var(--accent); }
+.query-card-name { font-size:12px;font-weight:600;color:var(--text);display:block;margin-bottom:5px;padding-right:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.q-chip { font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;padding:2px 6px;background:rgba(200,240,80,0.1);border:1px solid rgba(200,240,80,0.2);color:var(--accent);border-radius:4px; }
+.query-delete { position:absolute;top:7px;right:8px;color:var(--muted);font-size:13px;cursor:pointer;padding:2px;transition:color 0.15s; }
+.query-delete:hover { color:var(--red); }
+.queries-empty { font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;color:var(--muted);text-align:center;padding:16px 0; }
+#workspace { flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0; }
+.kpi-grid { display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border-bottom:1px solid var(--border);flex-shrink:0; }
+.kpi-cell { background:var(--surface);padding:14px 20px; }
+.kpi-label { font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:5px; }
+.kpi-value { font-size:18px;font-weight:800;letter-spacing:-0.02em;color:var(--text); }
+.kpi-cell:nth-child(4) .kpi-value { color:var(--green); }
+.kpi-cell:nth-child(5) .kpi-value { color:var(--blue); }
+.editor-area { padding:14px 20px;border-bottom:1px solid var(--border);flex-shrink:0;background:var(--surface); }
+#sql-query { width:100%;height:72px;background:var(--bg);border:1px solid var(--border2);color:var(--text);font-family:var(--font-mono,'DM Mono',monospace);font-size:12px;padding:10px 14px;border-radius:8px;resize:none;outline:none;transition:border-color 0.15s;margin-bottom:10px;line-height:1.6; }
+#sql-query:focus { border-color:var(--accent); }
+.editor-actions { display:flex;gap:8px;align-items:center; }
+#query-name-input { flex:1;background:var(--surface2);border:1px solid var(--border2);color:var(--text);font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:7px 12px;border-radius:7px;outline:none;transition:border-color 0.15s; }
+#query-name-input::placeholder { color:var(--muted); }
+#query-name-input:focus { border-color:var(--accent); }
+.btn { font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;font-weight:500;padding:7px 14px;border-radius:7px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);cursor:pointer;transition:all 0.15s;white-space:nowrap; }
+.btn:hover { border-color:var(--accent);color:var(--accent); }
+.btn-run { background:var(--accent);color:#0e0f11;border-color:transparent;font-weight:700; }
+.btn-run:hover { opacity:0.9;border-color:transparent;color:#0e0f11; }
+#results-area { flex:1;overflow:auto;background:var(--bg); }
+#results-msg { font-family:var(--font-mono,'DM Mono',monospace);font-size:12px;color:var(--muted2);padding:28px;text-align:center; }
+#results-msg.error { color:var(--red);text-align:left; }
+.results-table { width:100%;border-collapse:collapse;font-family:var(--font-mono,'DM Mono',monospace);font-size:11px; }
+.results-table th { background:var(--surface);color:var(--muted2);font-size:9px;text-transform:uppercase;letter-spacing:0.07em;padding:9px 14px;text-align:left;position:sticky;top:0;border-bottom:1px solid var(--border2);white-space:nowrap; }
+.results-table td { padding:7px 14px;border-bottom:1px solid var(--border);color:var(--text);white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis; }
+.results-table tr:hover td { background:var(--surface); }
+.row-count { font-family:var(--font-mono,'DM Mono',monospace);font-size:10px;color:var(--muted);padding:8px 14px;border-top:1px solid var(--border);background:var(--bg); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="logo-dot"></div><h1>Consultas SQL</h1></div>
+  <div id="db-status"><div id="db-status-dot"></div><span id="db-status-text">Esperando datos...</span></div>
+</header>
+<div id="app-layout">
+  <aside id="sidebar">
+    <div class="sidebar-section">
+      <span class="sidebar-label">Fecha</span>
+      <div class="date-nav">
+        <button class="date-nav-btn" onclick="changeDate(-1)">&#8249;</button>
+        <input type="date" id="date-selector" onchange="updateKPIs()">
+        <button class="date-nav-btn" onclick="changeDate(1)">&#8250;</button>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <span class="sidebar-label">Tablas cargadas</span>
+      <div id="active-tables"><span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:10px;color:var(--muted)">Importar desde el menú principal</span></div>
+    </div>
+    <div class="sidebar-section" style="border-bottom:none;padding-bottom:6px"><span class="sidebar-label">Consultas guardadas</span></div>
+    <div id="queries-scroll"><div class="queries-empty">Sin consultas guardadas</div></div>
+  </aside>
+  <main id="workspace">
+    <div class="kpi-grid">
+      <div class="kpi-cell"><div class="kpi-label">Boletas (día)</div><div class="kpi-value" id="kpi-serv">—</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Fact. servicios</div><div class="kpi-value" id="kpi-cash-serv">—</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Fact. productos</div><div class="kpi-value" id="kpi-cash-prod">—</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Total día</div><div class="kpi-value" id="kpi-day">—</div></div>
+      <div class="kpi-cell"><div class="kpi-label" id="kpi-month-label">Total mes</div><div class="kpi-value" id="kpi-month">—</div></div>
+    </div>
+    <div class="editor-area">
+      <textarea id="sql-query">SELECT * FROM BOLETAS WHERE IDDEVOLUCI = '' AND ABIERTA = 'false' LIMIT 50;</textarea>
+      <div class="editor-actions">
+        <input type="text" id="query-name-input" placeholder="Nombre de la consulta...">
+        <button class="btn" onclick="saveQuery()">&#x1F4BE; Guardar</button>
+        <button class="btn btn-run" onclick="runQuery()">&#x26A1; Ejecutar</button>
+      </div>
+    </div>
+    <div id="results-area"><div id="results-msg">Ejecutá una consulta para ver resultados</div></div>
+  </main>
+</div>
+<script>
+// ── DATA STORE ────────────────────────────────────────────
+const TABLES = {};
+
+const TABLE_NAMES = {
+  boletas:'BOLETAS', bv:'BOLETASVALORES', valores:'VALORES',
+  bs:'BOLETASSERVICIOS', servicios:'SERVICIOS', bp:'BOLETASPRODUCTOS',
+  emp:'EMPLEADOS', clientes:'CLIENTES', productos:'PRODUCTOS',
+  proveedores:'PROVEEDORES', stock:'STOCK'
+};
+
+function loadTablesFromData(filesData) {
+  let count = 0;
+  for (const [key, records] of Object.entries(filesData)) {
+    if (!records || !records.length) continue;
+    const tName = TABLE_NAMES[key] || key.toUpperCase();
+    TABLES[tName] = records.map(row => {
+      const r = {};
+      for (const [k, v] of Object.entries(row)) {
+        if (v instanceof Date) r[k] = v.getFullYear() + String(v.getMonth()+1).padStart(2,'0') + String(v.getDate()).padStart(2,'0');
+        else if (v === true)  r[k] = 'true';
+        else if (v === false) r[k] = 'false';
+        else r[k] = v == null ? '' : String(v);
+      }
+      return r;
+    });
+    count++;
+  }
+  updateTableUI();
+  setStatus(`${count} tabla${count!==1?'s':''} cargada${count!==1?'s':''}`);
+  updateKPIs();
+}
+
+function setStatus(text) {
+  document.getElementById('db-status-text').textContent = text;
+  document.getElementById('db-status-dot').style.background = 'var(--green)';
+}
+
+// ── DATE ─────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('date-selector').valueAsDate = new Date();
+});
+
+function changeDate(delta) {
+  const sel = document.getElementById('date-selector');
+  const d = new Date(sel.value + 'T12:00:00');
+  d.setDate(d.getDate() + delta);
+  sel.valueAsDate = d;
+  updateKPIs();
+}
+
+// ── KPIs ─────────────────────────────────────────────────
+function isValid(b) {
+  return (!b.IDDEVOLUCI || b.IDDEVOLUCI.trim() === '') && b.ABIERTA !== 'true';
+}
+
+function updateKPIs() {
+  const dateRaw = document.getElementById('date-selector').value;
+  if (!dateRaw || !TABLES['BOLETAS']) return;
+  const dateStr = dateRaw.replace(/-/g,'');
+  const monthPfx = dateStr.slice(0,6);
+  const fmt = n => '$\u00A0' + Number(n||0).toLocaleString('es-AR');
+
+  const dayBols = TABLES['BOLETAS'].filter(b => b.FECHA === dateStr && isValid(b));
+
+  // Services and products by boleta ID set
+  const dayIds = new Set(dayBols.map(b => b.ID));
+
+  let servMonto = 0;
+  if (TABLES['BOLETASSERVICIOS']) {
+    for (const r of TABLES['BOLETASSERVICIOS']) {
+      if (dayIds.has(r.ID)) servMonto += parseFloat(r.PRECIO)||0;
+    }
+  }
+  let prodMonto = 0;
+  if (TABLES['BOLETASPRODUCTOS']) {
+    for (const r of TABLES['BOLETASPRODUCTOS']) {
+      if (dayIds.has(r.ID)) prodMonto += parseFloat(r.MONTO)||0;
+    }
+  }
+
+  const dayTotal = dayBols.reduce((s,b) => s + (parseFloat(b.MONTO)||0), 0);
+  const monthMonto = TABLES['BOLETAS']
+    .filter(b => b.FECHA && b.FECHA.startsWith(monthPfx) && isValid(b))
+    .reduce((s,b) => s + (parseFloat(b.MONTO)||0), 0);
+
+  document.getElementById('kpi-serv').textContent = dayBols.length || '—';
+  document.getElementById('kpi-cash-serv').textContent = servMonto ? fmt(servMonto) : '—';
+  document.getElementById('kpi-cash-prod').textContent = prodMonto ? fmt(prodMonto) : '—';
+  document.getElementById('kpi-day').textContent = dayTotal ? fmt(dayTotal) : '—';
+  document.getElementById('kpi-month').textContent = monthMonto ? fmt(monthMonto) : '—';
+  document.getElementById('kpi-month-label').textContent = `Total ${monthPfx.slice(0,4)}/${monthPfx.slice(4,6)}`;
+
+  // Auto daily detail — boletas of the day with client name and visit count
+  const hasCli = !!TABLES['CLIENTES'];
+  const hasBS  = !!TABLES['BOLETASSERVICIOS'];
+
+  // Client name map
+  const cliMap = {};
+  if (hasCli) for (const c of TABLES['CLIENTES']) {
+    cliMap[c.ID] = (c.NOMAPE || ((c.NOMBRE||'') + ' ' + (c.APELLIDO||'')).trim()) || 'Final';
+  }
+
+  // Count unique visit DAYS per client (all-time) — not boletas
+  const visitDaysByClient = {};
+  if (hasCli) {
+    const daysByClient = {};
+    for (const b of TABLES['BOLETAS']) {
+      if (!isValid(b) || !b.IDCLIENTE || !b.FECHA) continue;
+      if (!daysByClient[b.IDCLIENTE]) daysByClient[b.IDCLIENTE] = new Set();
+      daysByClient[b.IDCLIENTE].add(b.FECHA);
+    }
+    for (const [cid, days] of Object.entries(daysByClient)) {
+      visitDaysByClient[cid] = days.size;
+    }
+  }
+
+  const rows = dayBols.map(b => {
+    const cliName = hasCli ? (cliMap[b.IDCLIENTE] || 'Final') : 'Final';
+    const vCount = visitDaysByClient[b.IDCLIENTE];
+    const clienteCol = (hasCli && b.IDCLIENTE && vCount != null) ? `${cliName} (${vCount})` : cliName;
+    return {
+      ID: b.ID.replace(/^0+/,''),
+      HORA: b.HORA || '',
+      CLIENTE: clienteCol,
+      MONTO: fmt(parseFloat(b.MONTO)||0),
+      ESTADO: b.ESTADO || ''
+    };
+  }).sort((a,b) => (b.HORA||'').localeCompare(a.HORA||''));
+
+  if (rows.length) {
+    renderResults(rows);
+  } else {
+    document.getElementById('results-area').innerHTML =
+      `<div id="results-msg">Sin boletas para ${dateRaw}</div>`;
+  }
+}
+
+// ── SQL ENGINE ────────────────────────────────────────────
+// Supports: SELECT [cols|*] FROM table [WHERE expr] [ORDER BY col [ASC|DESC]] [LIMIT n]
+// WHERE supports: =, !=, <>, <, >, <=, >=, LIKE, IS NULL, IS NOT NULL, AND, OR, ()
+
+function runQuery() {
+  const sql = document.getElementById('sql-query').value.trim();
+  if (!sql) return;
+  try {
+    const result = executeSQL(sql);
+    renderResults(result);
+  } catch(e) {
+    document.getElementById('results-area').innerHTML =
+      `<div id="results-msg" class="error">⚠ ${e.message}</div>`;
+  }
+}
+
+function executeSQL(sql) {
+  const clean = sql.replace(/\s+/g,' ').trim().replace(/;$/, '');
+
+  const m = clean.match(/^SELECT\s+([\s\S]+?)\s+FROM\s+(\w+)([\s\S]*)$/i);
+  if (!m) throw new Error('Sintaxis: SELECT columnas FROM tabla [WHERE ...] [ORDER BY ...] [LIMIT n]');
+
+  const [, colsPart, tableName, rest] = m;
+  const tName = tableName.toUpperCase();
+  if (!TABLES[tName]) {
+    const avail = Object.keys(TABLES).join(', ') || 'ninguna';
+    throw new Error(`Tabla "${tName}" no encontrada. Disponibles: ${avail}`);
+  }
+
+  let rows = [...TABLES[tName]];
+
+  // WHERE
+  const whereM = rest.match(/\bWHERE\b([\s\S]+?)(?:\bORDER BY\b|\bLIMIT\b|$)/i);
+  if (whereM) rows = rows.filter(row => evalWhere(whereM[1].trim(), row));
+
+  // ORDER BY
+  const orderM = rest.match(/\bORDER BY\b([\s\S]+?)(?:\bLIMIT\b|$)/i);
+  if (orderM) {
+    const parts = orderM[1].trim().split(',').map(p => {
+      const tok = p.trim().split(/\s+/);
+      return { col: tok[0].replace(/[`'"]/g,'').toUpperCase(), desc: /^DESC$/i.test(tok[1]||'') };
+    });
+    rows.sort((a, b) => {
+      for (const { col, desc } of parts) {
+        const av = a[col] ?? '', bv = b[col] ?? '';
+        const na = parseFloat(av), nb = parseFloat(bv);
+        const useNum = !isNaN(na) && !isNaN(nb) && av.trim() !== '' && bv.trim() !== '';
+        const cmp = useNum ? (na - nb) : av < bv ? -1 : av > bv ? 1 : 0;
+        if (cmp !== 0) return desc ? -cmp : cmp;
+      }
+      return 0;
+    });
+  }
+
+  // LIMIT
+  const limitM = rest.match(/\bLIMIT\b\s*(\d+)/i);
+  if (limitM) rows = rows.slice(0, parseInt(limitM[1]));
+
+  // Columns
+  const colStr = colsPart.trim();
+  if (colStr === '*') return rows;
+  const cols = colStr.split(',').map(c => c.trim().replace(/[`'"]/g,'').toUpperCase());
+  return rows.map(row => {
+    const r = {};
+    for (const c of cols) r[c] = row[c] ?? '';
+    return r;
+  });
+}
+
+// ── WHERE EVALUATOR ───────────────────────────────────────
+function evalWhere(expr, row) {
+  try { return evalExpr(tokenize(expr), row); }
+  catch { return true; }
+}
+
+function tokenize(expr) {
+  // Returns array of tokens: strings, parens, operators
+  const tokens = [];
+  let i = 0;
+  while (i < expr.length) {
+    if (expr[i] === ' ' || expr[i] === '\t' || expr[i] === '\n') { i++; continue; }
+    if (expr[i] === '(') { tokens.push('('); i++; continue; }
+    if (expr[i] === ')') { tokens.push(')'); i++; continue; }
+    if (expr[i] === "'") {
+      let j = i+1;
+      while (j < expr.length && expr[j] !== "'") j++;
+      tokens.push({ type:'literal', val: expr.slice(i+1, j) }); i = j+1; continue;
+    }
+    // Read word/number/operator
+    let j = i;
+    while (j < expr.length && expr[j] !== ' ' && expr[j] !== '\t' && expr[j] !== '\n' && expr[j] !== '(' && expr[j] !== ')' && expr[j] !== "'") j++;
+    const word = expr.slice(i, j);
+    if (word) tokens.push(word);
+    i = j;
+  }
+  return tokens;
+}
+
+function evalExpr(tokens, row) {
+  // Recursive descent: OR > AND > NOT > comparison
+  let pos = 0;
+
+  function peek() { return tokens[pos]; }
+  function consume() { return tokens[pos++]; }
+
+  function parseOr() {
+    let left = parseAnd();
+    while (pos < tokens.length && typeof peek() === 'string' && peek().toUpperCase() === 'OR') {
+      consume();
+      const right = parseAnd();
+      left = left || right;
+    }
+    return left;
+  }
+
+  function parseAnd() {
+    let left = parseNot();
+    while (pos < tokens.length && typeof peek() === 'string' && peek().toUpperCase() === 'AND') {
+      consume();
+      const right = parseNot();
+      left = left && right;
+    }
+    return left;
+  }
+
+  function parseNot() {
+    if (typeof peek() === 'string' && peek().toUpperCase() === 'NOT') {
+      consume(); return !parsePrimary();
+    }
+    return parsePrimary();
+  }
+
+  function parsePrimary() {
+    if (peek() === '(') {
+      consume(); // (
+      const val = parseOr();
+      if (peek() === ')') consume(); // )
+      return val;
+    }
+    return parseComparison();
+  }
+
+  function parseComparison() {
+    const left = parseValue();
+
+    // IS [NOT] NULL
+    if (typeof peek() === 'string' && peek().toUpperCase() === 'IS') {
+      consume();
+      let negate = false;
+      if (typeof peek() === 'string' && peek().toUpperCase() === 'NOT') { consume(); negate = true; }
+      if (typeof peek() === 'string' && peek().toUpperCase() === 'NULL') consume();
+      const isNull = left === null || left === undefined || left === '';
+      return negate ? !isNull : isNull;
+    }
+
+    // LIKE
+    if (typeof peek() === 'string' && peek().toUpperCase() === 'LIKE') {
+      consume();
+      const pat = parseValue();
+      const re = new RegExp('^' + String(pat).replace(/%/g,'.*').replace(/_/g,'.') + '$', 'i');
+      return re.test(String(left ?? ''));
+    }
+
+    // NOT LIKE
+    if (typeof peek() === 'string' && peek().toUpperCase() === 'NOT') {
+      const saved = pos; consume();
+      if (typeof peek() === 'string' && peek().toUpperCase() === 'LIKE') {
+        consume();
+        const pat = parseValue();
+        const re = new RegExp('^' + String(pat).replace(/%/g,'.*').replace(/_/g,'.') + '$', 'i');
+        return !re.test(String(left ?? ''));
+      }
+      pos = saved; // backtrack
+    }
+
+    // Comparison operators
+    const op = peek();
+    if (typeof op === 'string' && /^(=|!=|<>|<=|>=|<|>)$/.test(op)) {
+      consume();
+      const right = parseValue();
+      const lv = left ?? '', rv = right ?? '';
+      const ln = parseFloat(lv), rn = parseFloat(rv);
+      const useNum = !isNaN(ln) && !isNaN(rn) && String(lv).trim() !== '' && String(rv).trim() !== '';
+      const a = useNum ? ln : String(lv).toLowerCase();
+      const b = useNum ? rn : String(rv).toLowerCase();
+      if (op === '=')  return a == b;
+      if (op === '!=' || op === '<>') return a != b;
+      if (op === '<')  return a < b;
+      if (op === '>')  return a > b;
+      if (op === '<=') return a <= b;
+      if (op === '>=') return a >= b;
+    }
+
+    // Standalone boolean value (shouldn't normally happen but be safe)
+    return Boolean(left);
+  }
+
+  function parseValue() {
+    const tok = peek();
+    if (!tok) return '';
+    // String literal token
+    if (typeof tok === 'object' && tok.type === 'literal') { consume(); return tok.val; }
+    // Numeric literal
+    if (typeof tok === 'string' && /^-?[\d.]+$/.test(tok)) { consume(); return tok; }
+    // NULL keyword
+    if (typeof tok === 'string' && tok.toUpperCase() === 'NULL') { consume(); return null; }
+    // TRUE/FALSE
+    if (typeof tok === 'string' && tok.toUpperCase() === 'TRUE')  { consume(); return 'true'; }
+    if (typeof tok === 'string' && tok.toUpperCase() === 'FALSE') { consume(); return 'false'; }
+    // Column name
+    if (typeof tok === 'string' && /^[A-Z_][A-Z0-9_]*$/i.test(tok)) {
+      consume();
+      const col = tok.replace(/[`'"]/g,'').toUpperCase();
+      return row[col] ?? '';
+    }
+    consume(); return tok;
+  }
+
+  const result = parseOr();
+  return Boolean(result);
+}
+
+// ── TABLE UI ─────────────────────────────────────────────
+function updateTableUI() {
+  const el = document.getElementById('active-tables');
+  const names = Object.keys(TABLES);
+  if (!names.length) {
+    el.innerHTML = '<span style="font-family:\'DM Mono\',monospace;font-size:10px;color:var(--muted)">Sin tablas</span>';
+    return;
+  }
+  el.innerHTML = names.map(t =>
+    `<span class="table-badge" onclick="loadTableQuery('${t}')">${t}</span>`
+  ).join('');
+}
+
+function loadTableQuery(t) {
+  document.getElementById('sql-query').value = `SELECT * FROM ${t} LIMIT 50;`;
+  runQuery();
+}
+
+// ── RENDER ────────────────────────────────────────────────
+function renderResults(rows) {
+  const target = document.getElementById('results-area');
+  if (!rows || !rows.length) {
+    target.innerHTML = '<div id="results-msg">Sin resultados</div>';
+    return;
+  }
+  const cols = Object.keys(rows[0]);
+  let html = `<table class="results-table"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`;
+  for (const row of rows) {
+    html += `<tr>${cols.map(c=>`<td title="${row[c]??''}">${row[c]??''}</td>`).join('')}</tr>`;
+  }
+  html += `</tbody></table><div class="row-count">${rows.length} fila${rows.length!==1?'s':''}</div>`;
+  target.innerHTML = html;
+}
+
+// ── SAVED QUERIES ─────────────────────────────────────────
+const STORAGE_KEY = 'saved_sqls_v2';
+
+function saveQuery() {
+  const sql = document.getElementById('sql-query').value.trim();
+  if (!sql) return;
+  const name = document.getElementById('query-name-input').value.trim()
+    || 'Consulta ' + new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+  const tables = Object.keys(TABLES).filter(t => new RegExp(`\\b${t}\\b`,'i').test(sql));
+  const existing = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+  existing.push({ id: Date.now(), name, sql, tables });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+  document.getElementById('query-name-input').value = '';
+  renderSavedQueries();
+}
+
+function deleteQuery(id, e) {
+  e.stopPropagation();
+  const existing = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(existing.filter(q=>q.id!==id)));
+  renderSavedQueries();
+}
+
+function renderSavedQueries() {
+  const container = document.getElementById('queries-scroll');
+  const queries = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+  if (!queries.length) { container.innerHTML = '<div class="queries-empty">Sin consultas guardadas</div>'; return; }
+  container.innerHTML = [...queries].reverse().map(q=>`
+    <div class="query-card" onclick="loadQuery(${q.id})">
+      <span class="query-delete" onclick="deleteQuery(${q.id},event)">×</span>
+      <span class="query-card-name">${q.name}</span>
+      <div>${(q.tables||[]).map(t=>`<span class="q-chip">${t}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+function loadQuery(id) {
+  const q = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]').find(x=>x.id===id);
+  if (!q) return;
+  document.getElementById('sql-query').value = q.sql;
+  document.getElementById('query-name-input').value = q.name;
+}
+
+// ── SHELL INTEGRATION ─────────────────────────────────────
+window.addEventListener('message', function(evt) {
+  if (!evt.data) return;
+  if (evt.data.type === 'DBF_DATA') {
+    loadTablesFromData(evt.data.files);
+  } else if (evt.data.type === 'THEME_CHANGE' || evt.data.type === 'THEME_CURRENT') {
+    document.documentElement.setAttribute('data-theme', evt.data.theme);
+  }
+});
+
+window.addEventListener('load', () => {
+  window.parent.postMessage({ type: 'MODULE_READY' }, '*');
+  window.parent.postMessage({type:'GET_THEME'}, '*');
+  renderSavedQueries();
+});
+</script>
+</body>
+</html>

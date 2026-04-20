@@ -1,0 +1,15 @@
+{
+  "_comment": "Mapeo de nombres de archivos DBF a claves internas del panel",
+  "_instrucciones": "Editá los valores de la derecha para que coincidan con los nombres exactos de tus archivos DBF (sin extensión, sin distinguir mayúsculas)",
+  "boletas":     "BOLETAS",
+  "bv":          "BOLETASVALORES",
+  "valores":     "VALORES",
+  "bs":          "BOLETASSERVICIOS",
+  "servicios":   "SERVICIOS",
+  "bp":          "BOLETASPRODUCTOS",
+  "emp":         "EMPLEADOS",
+  "clientes":    "CLIENTES",
+  "productos":   "PRODUCTOS",
+  "proveedores": "PROVEEDORES",
+  "stock":       "STOCK"
+}

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inventario & Pedidos</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
 :root {
@@ -17,7 +17,7 @@
   --blue:#5b9cf6; --blue-dim:rgba(91,156,246,0.12);
   --purple:#c084fc; --teal:#2dd4bf;
 }
-body { background:var(--bg); color:var(--text); font-family:'Syne',sans-serif; min-height:100vh; }
+body { background:var(--bg); color:var(--text); font-family:var(--font-body,'Syne',sans-serif); min-height:100vh; }
 
 header {
   display:flex; align-items:center; justify-content:space-between;
@@ -28,7 +28,7 @@ header {
 .logo-dot { width:8px; height:8px; background:var(--accent); border-radius:50%; }
 .logo h1 { font-size:16px; font-weight:800; letter-spacing:-0.02em; }
 .header-right { display:flex; align-items:center; gap:10px; }
-.header-tag { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted2);
+.header-tag { font-family:var(--font-mono,'DM Mono',monospace); font-size:11px; color:var(--muted2);
   background:var(--surface2); border:1px solid var(--border2); padding:4px 10px; border-radius:6px; }
 
 /* UPLOAD */
@@ -36,7 +36,7 @@ header {
   justify-content:center; min-height:calc(100vh - 61px); gap:28px; padding:40px 20px; }
 .upload-title { text-align:center; }
 .upload-title h2 { font-size:28px; font-weight:800; letter-spacing:-0.03em; margin-bottom:6px; }
-.upload-title p { font-size:13px; color:var(--muted2); font-family:'DM Mono',monospace; }
+.upload-title p { font-size:13px; color:var(--muted2); font-family:var(--font-mono,'DM Mono',monospace); }
 .upload-grid { display:grid; grid-template-columns:repeat(3,200px); gap:12px; }
 .upload-card { background:var(--surface); border:1px dashed var(--border2); border-radius:12px;
   padding:20px 14px; text-align:center; cursor:pointer; transition:all 0.15s; position:relative; overflow:hidden; }
@@ -44,15 +44,15 @@ header {
 .upload-card.loaded { border-color:var(--green); border-style:solid; }
 .uc-icon { font-size:20px; margin-bottom:8px; }
 .uc-name { font-size:10px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
-  margin-bottom:4px; font-family:'DM Mono',monospace; }
-.uc-desc { font-size:10px; color:var(--muted2); font-family:'DM Mono',monospace; line-height:1.4; }
-.uc-opt { display:inline-block; margin-bottom:5px; font-size:9px; font-family:'DM Mono',monospace;
+  margin-bottom:4px; font-family:var(--font-mono,'DM Mono',monospace); }
+.uc-desc { font-size:10px; color:var(--muted2); font-family:var(--font-mono,'DM Mono',monospace); line-height:1.4; }
+.uc-opt { display:inline-block; margin-bottom:5px; font-size:9px; font-family:var(--font-mono,'DM Mono',monospace);
   color:var(--amber); background:rgba(245,166,35,0.12); padding:1px 7px; border-radius:20px; }
-.uc-status { margin-top:8px; font-size:10px; font-family:'DM Mono',monospace; color:var(--muted2); }
+.uc-status { margin-top:8px; font-size:10px; font-family:var(--font-mono,'DM Mono',monospace); color:var(--muted2); }
 .upload-card.loaded .uc-status { color:var(--green); }
 input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; }
 .btn-accent { background:var(--accent); color:#0e0f11; border:none; padding:12px 32px;
-  border-radius:9px; font-family:'Syne',sans-serif; font-size:14px; font-weight:700;
+  border-radius:9px; font-family:var(--font-body,'Syne',sans-serif); font-size:14px; font-weight:700;
   cursor:pointer; transition:all 0.15s; }
 .btn-accent:hover { background:#d4f560; }
 .btn-accent:disabled { opacity:0.3; cursor:not-allowed; }
@@ -70,18 +70,18 @@ input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; }
 /* KPIs */
 .kpi-grid { display:grid; gap:12px; margin-bottom:20px; }
 .kpi { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
-.kpi-lbl { font-size:10px; font-family:'DM Mono',monospace; color:var(--muted2);
+.kpi-lbl { font-size:10px; font-family:var(--font-mono,'DM Mono',monospace); color:var(--muted2);
   text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px; }
 .kpi-val { font-size:26px; font-weight:800; letter-spacing:-0.03em; line-height:1; margin-bottom:3px; }
-.kpi-sub { font-size:11px; font-family:'DM Mono',monospace; color:var(--muted2); }
+.kpi-sub { font-size:11px; font-family:var(--font-mono,'DM Mono',monospace); color:var(--muted2); }
 .grid-2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; margin-bottom:16px; }
 .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:16px; }
 .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; }
-.panel-title { font-size:10px; font-family:'DM Mono',monospace; color:var(--muted2);
+.panel-title { font-size:10px; font-family:var(--font-mono,'DM Mono',monospace); color:var(--muted2);
   text-transform:uppercase; letter-spacing:0.07em; margin-bottom:14px; }
 
 /* STATUS BADGES */
-.badge { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-family:'DM Mono',monospace;
+.badge { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-family:var(--font-mono,'DM Mono',monospace);
   font-weight:500; padding:2px 9px; border-radius:20px; white-space:nowrap; }
 .b-sin-stock { background:var(--red-dim); color:var(--red); }
 .b-critico    { background:rgba(251,146,60,0.15); color:#fb923c; }
@@ -89,11 +89,11 @@ input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; }
 .b-ok         { background:var(--green-dim); color:var(--green); }
 .b-sin-mov    { background:var(--surface3); color:var(--muted2); }
 .abc-a { background:rgba(200,240,80,0.15); color:var(--accent); font-size:10px; font-weight:700;
-  padding:1px 6px; border-radius:4px; font-family:'DM Mono',monospace; }
+  padding:1px 6px; border-radius:4px; font-family:var(--font-mono,'DM Mono',monospace); }
 .abc-b { background:var(--blue-dim); color:var(--blue); font-size:10px; font-weight:700;
-  padding:1px 6px; border-radius:4px; font-family:'DM Mono',monospace; }
+  padding:1px 6px; border-radius:4px; font-family:var(--font-mono,'DM Mono',monospace); }
 .abc-c { background:var(--surface3); color:var(--muted2); font-size:10px; font-weight:700;
-  padding:1px 6px; border-radius:4px; font-family:'DM Mono',monospace; }
+  padding:1px 6px; border-radius:4px; font-family:var(--font-mono,'DM Mono',monospace); }
 
 /* TABLE */
 .tbl-wrap { overflow-x:auto; }
@@ -103,24 +103,24 @@ input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; }
 .scroll-y::-webkit-scrollbar { width:4px; }
 .scroll-y::-webkit-scrollbar-thumb { background:var(--border2); border-radius:4px; }
 table.data { width:100%; border-collapse:collapse; font-size:12px; }
-table.data th { font-family:'DM Mono',monospace; font-size:9px; font-weight:500; text-transform:uppercase;
+table.data th { font-family:var(--font-mono,'DM Mono',monospace); font-size:9px; font-weight:500; text-transform:uppercase;
   letter-spacing:0.07em; color:var(--muted2); padding:0 10px 10px; text-align:right;
   border-bottom:1px solid var(--border2); position:sticky; top:0; background:var(--surface); white-space:nowrap; }
 table.data th:first-child { text-align:left; }
 table.data td { padding:8px 10px; border-bottom:1px solid var(--border);
-  font-family:'DM Mono',monospace; font-size:12px; color:var(--muted2); text-align:right; }
-table.data td:first-child { text-align:left; color:var(--text); font-family:'Syne',sans-serif;
+  font-family:var(--font-mono,'DM Mono',monospace); font-size:12px; color:var(--muted2); text-align:right; }
+table.data td:first-child { text-align:left; color:var(--text); font-family:var(--font-body,'Syne',sans-serif);
   font-size:13px; font-weight:600; }
 table.data tr:last-child td { border-bottom:none; }
 table.data tr:hover td { background:var(--surface2); }
 
 /* SEARCH & FILTER */
 .search-bar { width:100%; padding:8px 14px; background:var(--surface2); border:1px solid var(--border2);
-  border-radius:8px; color:var(--text); font-family:'DM Mono',monospace; font-size:12px;
+  border-radius:8px; color:var(--text); font-family:var(--font-mono,'DM Mono',monospace); font-size:12px;
   outline:none; margin-bottom:12px; transition:border-color 0.15s; }
 .search-bar:focus { border-color:var(--accent); }
 .filter-row { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
-.filter-btn { font-family:'DM Mono',monospace; font-size:11px; padding:5px 12px; border-radius:20px;
+.filter-btn { font-family:var(--font-mono,'DM Mono',monospace); font-size:11px; padding:5px 12px; border-radius:20px;
   border:1px solid var(--border2); background:transparent; color:var(--muted2); cursor:pointer; transition:all 0.15s; }
 .filter-btn:hover { border-color:var(--accent); color:var(--text); }
 .filter-btn.active { background:var(--accent); color:#0e0f11; border-color:transparent; font-weight:500; }
@@ -132,15 +132,15 @@ table.data tr:hover td { background:var(--surface2); }
 /* ORDER BUILDER */
 .order-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; gap:12px; }
 .prov-select { background:var(--surface2); border:1px solid var(--border2); color:var(--text);
-  font-family:'DM Mono',monospace; font-size:12px; padding:8px 12px; border-radius:8px;
+  font-family:var(--font-mono,'DM Mono',monospace); font-size:12px; padding:8px 12px; border-radius:8px;
   cursor:pointer; outline:none; flex:1; max-width:280px; }
 .prov-select:focus { border-color:var(--accent); }
 .order-summary { display:flex; gap:12px; align-items:center; }
-.order-badge { font-family:'DM Mono',monospace; font-size:12px; color:var(--muted2);
+.order-badge { font-family:var(--font-mono,'DM Mono',monospace); font-size:12px; color:var(--muted2);
   background:var(--surface2); border:1px solid var(--border2); padding:5px 12px; border-radius:7px; }
 .order-badge span { color:var(--accent); font-weight:500; }
 .btn-print { background:var(--surface2); border:1px solid var(--border2); color:var(--text);
-  padding:8px 16px; border-radius:8px; font-family:'Syne',sans-serif; font-size:12px; font-weight:600;
+  padding:8px 16px; border-radius:8px; font-family:var(--font-body,'Syne',sans-serif); font-size:12px; font-weight:600;
   cursor:pointer; transition:all 0.15s; }
 .btn-print:hover { border-color:var(--accent); }
 
@@ -149,9 +149,9 @@ table.data tr:hover td { background:var(--surface2); }
 .order-item:hover { background:var(--surface2); }
 .order-item:last-child { border-bottom:none; }
 .oi-name { flex:1; font-size:13px; font-weight:600; min-width:0; }
-.oi-meta { font-size:10px; font-family:'DM Mono',monospace; color:var(--muted2); margin-top:2px; }
+.oi-meta { font-size:10px; font-family:var(--font-mono,'DM Mono',monospace); color:var(--muted2); margin-top:2px; }
 .oi-qty-input { width:60px; background:var(--surface2); border:1px solid var(--border2); color:var(--text);
-  font-family:'DM Mono',monospace; font-size:13px; font-weight:500; padding:5px 8px;
+  font-family:var(--font-mono,'DM Mono',monospace); font-size:13px; font-weight:500; padding:5px 8px;
   border-radius:7px; text-align:center; outline:none; transition:border-color 0.15s; }
 .oi-qty-input:focus { border-color:var(--accent); }
 .oi-add { width:28px; height:28px; background:var(--surface3); border:1px solid var(--border2);
@@ -168,9 +168,9 @@ table.data tr:hover td { background:var(--surface2); }
 .prov-card.selected { border-color:var(--accent); background:rgba(200,240,80,0.05); }
 .prov-name { font-size:14px; font-weight:700; margin-bottom:6px; }
 .prov-stats { display:flex; flex-direction:column; gap:3px; }
-.prov-stat { font-size:11px; font-family:'DM Mono',monospace; color:var(--muted2); }
+.prov-stat { font-size:11px; font-family:var(--font-mono,'DM Mono',monospace); color:var(--muted2); }
 .prov-stat span { color:var(--text); }
-.prov-urgent { display:inline-block; font-size:10px; font-family:'DM Mono',monospace;
+.prov-urgent { display:inline-block; font-size:10px; font-family:var(--font-mono,'DM Mono',monospace);
   background:var(--red-dim); color:var(--red); padding:2px 7px; border-radius:20px;
   margin-top:6px; font-weight:500; }
 
@@ -178,16 +178,16 @@ table.data tr:hover td { background:var(--surface2); }
 .days-bar { display:flex; align-items:center; gap:6px; }
 .days-track { flex:1; height:5px; background:var(--surface3); border-radius:99px; overflow:hidden; min-width:40px; }
 .days-fill { height:100%; border-radius:99px; }
-.days-label { font-size:10px; font-family:'DM Mono',monospace; color:var(--muted2); width:32px; text-align:right; flex-shrink:0; }
+.days-label { font-size:10px; font-family:var(--font-mono,'DM Mono',monospace); color:var(--muted2); width:32px; text-align:right; flex-shrink:0; }
 
 /* SEG BAR */
 .seg-row { margin-bottom:10px; }
 .seg-hdr { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px; }
 .seg-name { font-size:12px; font-weight:600; }
-.seg-info { font-size:11px; font-family:'DM Mono',monospace; color:var(--muted2); }
+.seg-info { font-size:11px; font-family:var(--font-mono,'DM Mono',monospace); color:var(--muted2); }
 .seg-track { width:100%; height:6px; background:var(--surface2); border-radius:99px; overflow:hidden; }
 .seg-fill { height:100%; border-radius:99px; }
-.empty { text-align:center; padding:48px; color:var(--muted2); font-family:'DM Mono',monospace; font-size:13px; }
+.empty { text-align:center; padding:48px; color:var(--muted2); font-family:var(--font-mono,'DM Mono',monospace); font-size:13px; }
 
 /* PRINT */
 @media print {
@@ -197,6 +197,56 @@ table.data tr:hover td { background:var(--surface2); }
   .oi-name { color:black; }
   .oi-meta, .oi-qty-input { color:#444; }
 }
+
+/* ── PERIOD PICKER ─────────────────────────────────────── */
+.period-picker{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 28px;
+  border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:61px;z-index:90}
+.pp-btn{font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:5px 12px;border-radius:20px;
+  border:1px solid var(--border2);background:transparent;color:var(--muted2);
+  cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.pp-btn:hover{border-color:var(--accent);color:var(--text)}
+.pp-btn.active{background:var(--accent);color:#0e0f11;border-color:transparent;font-weight:500}
+.pp-sep{width:1px;height:18px;background:var(--border2);margin:0 2px}
+.pp-date{font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:5px 10px;
+  background:var(--surface2);border:1px solid var(--border2);color:var(--text);
+  border-radius:7px;outline:none;cursor:pointer;transition:border-color 0.15s}
+.pp-date:focus{border-color:var(--accent)}
+.pp-date::-webkit-calendar-picker-indicator{filter:invert(0.6)}
+.pp-label{font-size:10px;font-family:var(--font-mono,'DM Mono',monospace);color:var(--muted);white-space:nowrap}
+.pp-range-display{font-size:11px;font-family:var(--font-mono,'DM Mono',monospace);color:var(--muted2);
+  margin-left:auto;white-space:nowrap}
+.pp-range-display b{color:var(--accent)}
+
+
+/* ── THEME VARS ─────────────────────────────────────────── */
+:root[data-theme="dark"] {
+  --bg:#0e0f11;--surface:#16181c;--surface2:#1e2126;--surface3:#252830;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#e8e9eb;--muted:#5c6370;--muted2:#888f9a;
+  --accent:#c8f050;--red:#ff6b6b;--green:#3ddc84;--amber:#f5a623;
+  --blue:#5b9cf6;--purple:#c084fc;--teal:#2dd4bf;
+}
+:root[data-theme="light"] {
+  --bg:#f4f5f7;--surface:#ffffff;--surface2:#f0f1f4;--surface3:#e8eaef;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
+  --text:#1a1c22;--muted:#8b909e;--muted2:#6b7280;
+  --accent:#5a7a00;--red:#dc2626;--green:#16a34a;--amber:#d97706;
+  --blue:#2563eb;--purple:#7c3aed;--teal:#0d9488;
+}
+:root[data-theme="modern"] {
+  --bg:#0a0e1a;--surface:#111827;--surface2:#1a2235;--surface3:#1f2d42;
+  --border:rgba(99,179,237,0.1);--border2:rgba(99,179,237,0.2);
+  --text:#e2e8f0;--muted:#4a6080;--muted2:#7a95b0;
+  --accent:#38bdf8;--red:#f87171;--green:#34d399;--amber:#fbbf24;
+  --blue:#818cf8;--purple:#a78bfa;--teal:#2dd4bf;
+}
+
+[data-theme="corporate"] h1,[data-theme="corporate"] h2,[data-theme="corporate"] h3{font-family:'Inter',sans-serif;letter-spacing:-0.01em}
+[data-theme="corporate"] .panel-title,[data-theme="corporate"] .day-header{letter-spacing:-0.01em}
+:root[data-theme="corporate"] {--font-body:'Inter',sans-serif;--font-mono:'Inter',sans-serif;--bg:#f0f2f5;--surface:#ffffff;--surface2:#f7f8fa;--surface3:#eceef2;--border:rgba(0,0,0,0.06);--border2:rgba(0,0,0,0.10);--text:#1e2330;--muted:#9299a8;--muted2:#6b7484;--accent:#3b5bdb;--red:#e03131;--green:#2f9e44;--amber:#e67700;--blue:#1971c2;--purple:#7048e8;--teal:#0c8599;}
+
+
+#period-picker { display: none !important; }
 </style>
 </head>
 <body>
@@ -211,6 +261,19 @@ table.data tr:hover td { background:var(--surface2); }
     <button class="btn-print" id="btn-sm-reimport" style="display:none" onclick="showUpload()">↑ Reimportar</button>
   </div>
 </header>
+    <!-- PERIOD PICKER -->
+    <div class="period-picker" id="period-picker" style="display:none!important;visibility:hidden">
+      <button class="pp-btn" id="pp-todo"  onclick="setPeriod('todo',this)">Todo</button>
+      <button class="pp-btn" id="pp-3m"    onclick="setPeriod('3m',this)">3 meses</button>
+      <button class="pp-btn" id="pp-prev"  onclick="setPeriod('prev',this)">Mes anterior</button>
+      <button class="pp-btn" id="pp-cur"   onclick="setPeriod('cur',this)">Este mes</button>
+      <div class="pp-sep"></div>
+      <span class="pp-label">Desde</span>
+      <input type="date" class="pp-date" id="pp-from" onchange="setPeriod('custom',null)">
+      <span class="pp-label">Hasta</span>
+      <input type="date" class="pp-date" id="pp-to"   onchange="setPeriod('custom',null)">
+      <div class="pp-range-display" id="pp-display"></div>
+    </div>
 
 <!-- UPLOAD -->
 <div id="upload-screen">
@@ -280,7 +343,7 @@ table.data tr:hover td { background:var(--surface2); }
       <div class="panel">
         <div class="panel-title">Clasificación ABC — por revenue generado</div>
         <div id="abc-bars"></div>
-        <div style="margin-top:14px;font-size:11px;font-family:'DM Mono',monospace;color:var(--muted2);line-height:1.7">
+        <div style="margin-top:14px;font-size:11px;font-family:var(--font-mono,'DM Mono',monospace);color:var(--muted2);line-height:1.7">
           <span style="color:var(--accent);font-weight:500">A</span> = 80% del revenue ·
           <span style="color:var(--blue);font-weight:500">B</span> = próximo 15% ·
           <span style="color:var(--muted2);font-weight:500">C</span> = último 5%
@@ -342,7 +405,7 @@ table.data tr:hover td { background:var(--surface2); }
   <div class="tab-content" id="tab-pedido">
     <div class="order-header" id="prov-selector">
       <div>
-        <p style="font-size:12px;font-family:'DM Mono',monospace;color:var(--muted2);margin-bottom:8px">Seleccioná un proveedor para ver sus productos</p>
+        <p style="font-size:12px;font-family:var(--font-mono,'DM Mono',monospace);color:var(--muted2);margin-bottom:8px">Seleccioná un proveedor para ver sus productos</p>
         <select class="prov-select" style="max-width:360px" onchange="selectOrderProv(this.value)">
           <option value="">— Seleccionar proveedor —</option>
         </select>
@@ -367,7 +430,8 @@ table.data tr:hover td { background:var(--surface2); }
             <button class="filter-btn active" onclick="setOrderFilter('urgentes',this)">Solo urgentes</button>
             <button class="filter-btn" onclick="setOrderFilter('todos',this)">Todos</button>
           </div>
-          <div class="scroll-y" style="max-height:420px" id="order-item-list"></div>
+          <input type="text" class="search-bar" placeholder="Buscar por descripción o código de barras..." oninput="orderSearch=this.value;renderOrderItems()" style="margin-bottom:8px">
+          <div class="scroll-y" style="max-height:380px" id="order-item-list"></div>
         </div>
         <div class="panel" id="order-cart-panel">
           <div class="panel-title">Pedido armado</div>
@@ -375,11 +439,11 @@ table.data tr:hover td { background:var(--surface2); }
           <div id="order-cart-list" style="display:none">
             <div class="scroll-y" style="max-height:320px" id="order-cart-items"></div>
             <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border2)">
-              <div style="display:flex;justify-content:space-between;font-size:12px;font-family:'DM Mono',monospace;margin-bottom:6px;color:var(--muted2)">
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-family:var(--font-mono,'DM Mono',monospace);margin-bottom:6px;color:var(--muted2)">
                 <span>Ítems en el pedido</span>
                 <span id="cart-item-count" style="color:var(--text);font-weight:500"></span>
               </div>
-              <div style="display:flex;justify-content:space-between;font-size:13px;font-family:'DM Mono',monospace;margin-bottom:6px">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-family:var(--font-mono,'DM Mono',monospace);margin-bottom:6px">
                 <span style="color:var(--muted2)">Subtotal estimado</span>
                 <span id="cart-subtotal" style="color:var(--accent);font-weight:500"></span>
               </div>
@@ -394,6 +458,30 @@ table.data tr:hover td { background:var(--surface2); }
 
 <!-- PRINT VIEW (hidden) -->
 <div id="print-view" style="display:none"></div>
+
+<!-- PRODUCT MODAL -->
+<div id="prod-modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:999;display:none;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)closeProdModal()">
+  <div style="background:var(--surface);border:1px solid var(--border2);border-radius:16px;width:100%;max-width:680px;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.4)">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:20px 24px 16px;border-bottom:1px solid var(--border)">
+      <div>
+        <h2 id="pm-title" style="font-size:16px;font-weight:800;letter-spacing:-0.02em;color:var(--text)"></h2>
+        <div id="pm-sub" style="font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;color:var(--muted2);margin-top:4px"></div>
+      </div>
+      <button onclick="closeProdModal()" style="background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 8px;border-radius:6px;line-height:1" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">✕</button>
+    </div>
+    <div style="padding:20px 24px;display:flex;flex-direction:column;gap:18px">
+      <!-- KPI row -->
+      <div id="pm-kpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"></div>
+      <!-- Barcode + Proveedor -->
+      <div id="pm-info" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
+      <!-- Stock movement history -->
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:10px">Historial de movimientos</div>
+        <div id="pm-history"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 // ── DBF PARSER ──────────────────────────────────────────────
@@ -437,7 +525,7 @@ function parseDBF(buffer) {
 const FILES = {productos:null,proveedores:null,stock:null,bp:null,boletas:null};
 const REQUIRED = ['productos','proveedores','stock'];
 let ENRICHED=[], PROV_MAP={}, alertFilter='todos', catalogSearch='', catalogProvFilter='', catalogStatusFilter='';
-let orderProvId='', orderFilter='urgentes', ORDER_CART={};
+let orderProvId='', orderFilter='urgentes', orderSearch='', ORDER_CART={};
 
 function loadFile(key,input) {
   const file=input.files[0]; if(!file) return;
@@ -459,9 +547,28 @@ function showUpload() {
 }
 
 // ── ANALYZE ──────────────────────────────────────────────────
+let _analyzingInventario = false;
+function onPeriodChange() {
+  if (window._INV_FILES && !_analyzingInventario) analyze();
+}
+function renderInventario() {
+  renderResumen(); renderAlerts(); renderCatalog(); renderProvCards();
+}
 function analyze() {
+  _analyzingInventario = true;
   const {productos, proveedores, stock, bp, boletas} = FILES;
-  const N_MONTHS = 4.4; // business active months
+  window._INV_FILES = FILES;
+  window._INV_BOLETAS = boletas;
+  // No period filter — use all data
+  // Estimate N_MONTHS from actual boletas date range
+  let N_MONTHS = 4.4;
+  if (boletas && boletas.length) {
+    const dates = boletas.filter(b=>b.FECHA instanceof Date).map(b=>b.FECHA.getTime());
+    if (dates.length > 1) {
+      const span = (Math.max(...dates) - Math.min(...dates)) / (1000*60*60*24*30);
+      N_MONTHS = Math.max(1, span);
+    }
+  }
   const TODAY = new Date(2026,2,31);
 
   // Provider map
@@ -476,6 +583,8 @@ function analyze() {
     const bolMap={}; for(const b of boletas) bolMap[b.ID]=b;
     for (const r of bp) {
       const bol=bolMap[r.ID]; if(!bol||!bol.FECHA) continue;
+      if(bol.IDDEVOLUCI && bol.IDDEVOLUCI.trim()!=='') continue; // anulada
+      if(bol.ABIERTA) continue; // boleta abierta
       const pid=r.IDPRODUCTO;
       salesQty[pid]=(salesQty[pid]||0)+r.CANTIDAD;
       salesRev[pid]=(salesRev[pid]||0)+r.MONTO;
@@ -483,26 +592,25 @@ function analyze() {
     }
   }
 
-  // ── Compute real stock from STOCK.DBF movements ──
+  // Compute real stock from STOCK.DBF movements
   // TIPOMOVIMI=1 → entrada (purchase/restock), =2 → salida (sale/adjustment)
-  // PRODUCTOS.STOCK field is stale and unreliable — always use STOCK.DBF
+  // Use == (not ===) to handle both numeric 1 and string "1" from postMessage
   const stockCalc = {};
   for (const r of stock) {
     const pid = r.IDPRODUCTO;
     if (!stockCalc[pid]) stockCalc[pid] = 0;
-    if (r.TIPOMOVIMI === 1) stockCalc[pid] += r.CANTIDAD;
-    else                    stockCalc[pid] -= r.CANTIDAD;
+    if (Number(r.TIPOMOVIMI) === 1) stockCalc[pid] += Number(r.CANTIDAD);
+    else                            stockCalc[pid] -= Number(r.CANTIDAD);
   }
 
   // Enrich products
   const enriched = [];
   for (const p of productos) {
-    if (p.INACTIVO) continue;
     const pid=p.ID;
     const qty=salesQty[pid]||0;
     const rev=salesRev[pid]||0;
     // Use computed stock from STOCK.DBF; fallback to PRODUCTOS.STOCK only if no movements
-    const stk = (pid in stockCalc) ? Math.max(0, stockCalc[pid]) : (p.STOCK||0);
+    const stk = (pid in stockCalc) ? stockCalc[pid] : (p.STOCK||0);
     const pCost=p.PRECIOCOMP||0;
     const pSell=p.PRECIOVENT||0;
     const margin=pSell>0?(pSell-pCost)/pSell*100:0;
@@ -559,6 +667,7 @@ function analyze() {
   renderAlerts();
   renderCatalog();
   renderProvCards();
+  _analyzingInventario = false;
 }
 
 // ── RESUMEN ──────────────────────────────────────────────────
@@ -631,7 +740,7 @@ function renderResumen() {
   const maxRev=top[0]?.rev||1;
   document.getElementById('top-rev-list').innerHTML=top.map((e,i)=>`
     <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
-      <span style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;width:16px;text-align:right;flex-shrink:0">${i+1}</span>
+      <span style="font-size:11px;color:var(--muted);font-family:var(--font-mono,'DM Mono',monospace);width:16px;text-align:right;flex-shrink:0">${i+1}</span>
       <div style="flex:1;min-width:0">
         <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.desc}</div>
         <div style="margin-top:3px;height:4px;background:var(--surface2);border-radius:99px;overflow:hidden">
@@ -651,7 +760,7 @@ function renderResumen() {
     <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
       <div style="flex:1;min-width:0">
         <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.desc}</div>
-        <div style="font-size:10px;font-family:'DM Mono',monospace;color:var(--muted2);margin-top:2px">${e.prov||'—'} · ${e.qty} uds vendidas · ${formatP(e.rev)}</div>
+        <div style="font-size:10px;font-family:var(--font-mono,'DM Mono',monospace);color:var(--muted2);margin-top:2px">${e.prov||'—'} · ${e.qty} uds vendidas · ${formatP(e.rev)}</div>
       </div>
       <span class="badge b-sin-stock">sin stock</span>
     </div>`).join(''):'<div class="empty">Sin productos urgentes 🎉</div>';
@@ -672,7 +781,7 @@ function renderAlerts() {
       <td>${e.desc}</td>
       <td style="text-align:left">${statusBadge(e.status)}</td>
       <td style="text-align:left"><span class="abc-${e.abc.toLowerCase()}">${e.abc}</span></td>
-      <td>${e.stk}</td>
+      <td>${Math.round(e.stk)}</td>
       <td>
         <div class="days-bar">
           <div class="days-track"><div class="days-fill" style="width:${pct}%;background:${drColor}"></div></div>
@@ -710,7 +819,7 @@ function renderCatalog() {
   if (catalogProvFilter) f=f.filter(e=>e.provId===catalogProvFilter);
   if (catalogStatusFilter) f=f.filter(e=>e.status===catalogStatusFilter);
   f.sort((a,b)=>b.rev-a.rev);
-  const rows=f.map(e=>`<tr>
+  const rows=f.map(e=>`<tr onclick="openProdModal('${e.id}')" style="cursor:pointer" onmouseover="this.style.background='rgba(255,255,255,0.03)'" onmouseout="this.style.background=''">
     <td>${e.desc}</td>
     <td style="text-align:left">${statusBadge(e.status)}</td>
     <td style="text-align:left"><span class="abc-${e.abc.toLowerCase()}">${e.abc}</span></td>
@@ -733,7 +842,102 @@ function renderCatalog() {
 }
 function filterCatalog(q) { catalogSearch=q; renderCatalog(); }
 
-// ── PROV CARDS (pedido overview) ─────────────────────────────
+// ── PRODUCT MODAL ─────────────────────────────────────────────
+function openProdModal(pid) {
+  const e = ENRICHED.find(x => x.id === pid);
+  if (!e) return;
+  const ov = document.getElementById('prod-modal-overlay');
+  ov.style.display = 'flex';
+
+  document.getElementById('pm-title').textContent = e.desc;
+  document.getElementById('pm-sub').textContent = [
+    e.barcode ? 'Cód: ' + e.barcode : null,
+    e.rubro || null
+  ].filter(Boolean).join(' · ');
+
+  // KPI cards
+  const kpi = (lbl, val, col) =>
+    `<div style="background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:12px 14px">
+      <div style="font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:5px">${lbl}</div>
+      <div style="font-size:17px;font-weight:800;color:${col||'var(--text)'}">${val}</div>
+    </div>`;
+  const marginColor = e.margin > 40 ? 'var(--green)' : e.margin > 20 ? 'var(--amber)' : 'var(--red)';
+  document.getElementById('pm-kpis').innerHTML =
+    kpi('Stock actual', e.stk, e.status==='SIN_STOCK'?'var(--red)':e.status==='CRITICO'?'var(--amber)':'var(--green)') +
+    kpi('Precio venta', formatP(e.pSell)) +
+    kpi('Precio costo', formatP(e.pCost)) +
+    kpi('Margen', e.margin > 0 ? e.margin.toFixed(1) + '%' : '—', marginColor);
+
+  // Barcode + Proveedor info boxes
+  const infoBox = (lbl, val) =>
+    `<div style="background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:12px 14px">
+      <div style="font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:5px">${lbl}</div>
+      <div style="font-size:13px;font-weight:600;color:var(--text);word-break:break-all">${val || '—'}</div>
+    </div>`;
+  document.getElementById('pm-info').innerHTML =
+    infoBox('Proveedor', e.prov) +
+    infoBox('Código de barras', e.barcode);
+
+  // Stock movement history by month
+  const stockData = FILES.stock || [];
+  const movements = stockData.filter(r => r.IDPRODUCTO === pid && r.FECHACOMPR);
+
+  // Group by month
+  const byMonth = {};
+  for (const r of movements) {
+    const d = r.FECHACOMPR instanceof Date ? r.FECHACOMPR : new Date(r.FECHACOMPR);
+    if (isNaN(d)) continue;
+    const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+    if (!byMonth[k]) byMonth[k] = { entradas: 0, salidas: 0 };
+    if (Number(r.TIPOMOVIMI) === 1) byMonth[k].entradas += Number(r.CANTIDAD);
+    else                            byMonth[k].salidas  += Number(r.CANTIDAD);
+  }
+
+  const M = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const months = Object.keys(byMonth).sort().slice(-8); // last 8 months
+  if (!months.length) {
+    document.getElementById('pm-history').innerHTML =
+      `<div style="font-family:var(--font-mono,'DM Mono',monospace);font-size:12px;color:var(--muted);padding:12px 0">Sin movimientos registrados</div>`;
+    return;
+  }
+  const maxVal = Math.max(...months.flatMap(m => [byMonth[m].entradas, byMonth[m].salidas]));
+  const histHtml = months.map(k => {
+    const [y, mo] = k.split('-').map(Number);
+    const { entradas, salidas } = byMonth[k];
+    const pctE = maxVal > 0 ? entradas/maxVal*100 : 0;
+    const pctS = maxVal > 0 ? salidas/maxVal*100 : 0;
+    return `<div style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+        <span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;color:var(--muted2);width:60px">${M[mo]} ${y}</span>
+        <span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:10px;color:var(--muted)">↑${entradas} ↓${salidas}</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        ${entradas > 0 ? `<div style="display:flex;align-items:center;gap:6px">
+          <span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;color:var(--green);width:44px">Entradas</span>
+          <div style="flex:1;height:7px;background:var(--surface3);border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:${pctE}%;background:var(--green);border-radius:4px;transition:width 0.4s"></div>
+          </div>
+          <span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:10px;color:var(--green);min-width:24px;text-align:right">${entradas}</span>
+        </div>` : ''}
+        ${salidas > 0 ? `<div style="display:flex;align-items:center;gap:6px">
+          <span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;color:var(--amber);width:44px">Salidas</span>
+          <div style="flex:1;height:7px;background:var(--surface3);border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:${pctS}%;background:var(--amber);border-radius:4px;transition:width 0.4s"></div>
+          </div>
+          <span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:10px;color:var(--amber);min-width:24px;text-align:right">${salidas}</span>
+        </div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('pm-history').innerHTML = histHtml;
+}
+
+function closeProdModal() {
+  document.getElementById('prod-modal-overlay').style.display = 'none';
+}
+
+
 function renderProvCards() {
   const provIds=[...new Set(ENRICHED.map(e=>e.provId).filter(Boolean))];
   document.getElementById('prov-cards').innerHTML=provIds.map(pid=>{
@@ -755,6 +959,9 @@ function renderProvCards() {
 // ── ORDER BUILDER ────────────────────────────────────────────
 function selectOrderProv(provId) {
   orderProvId=provId;
+  orderSearch='';
+  const searchEl=document.querySelector('#order-panel .search-bar');
+  if(searchEl) searchEl.value='';
   ORDER_CART={};
   renderProvCards();
   if (!provId) { document.getElementById('order-panel').style.display='none'; return; }
@@ -774,13 +981,18 @@ function setOrderFilter(k,btn) {
 function renderOrderItems() {
   let items=ENRICHED.filter(e=>e.provId===orderProvId);
   if (orderFilter==='urgentes') items=items.filter(e=>['SIN_STOCK','CRITICO','BAJO'].includes(e.status)&&e.qty>0);
+  if (orderSearch) {
+    const q=orderSearch.toLowerCase();
+    items=items.filter(e=>e.desc.toLowerCase().includes(q)||(e.barcode&&e.barcode.toLowerCase().includes(q)));
+  }
   items.sort((a,b)=>a.daysRem-b.daysRem||b.qty-a.qty);
   document.getElementById('order-item-list').innerHTML=items.length?items.map(e=>{
     const sugQty=e.monthlyAvg>0?Math.ceil(e.monthlyAvg*2):1;
     const inCart=!!ORDER_CART[e.id];
+    const barcodeHtml=e.barcode?`<span style="font-family:var(--font-mono,'DM Mono',monospace);font-size:9px;color:var(--muted);background:var(--surface2);padding:1px 6px;border-radius:4px;margin-left:6px">${e.barcode}</span>`:'';
     return `<div class="order-item">
       <div style="flex:1;min-width:0">
-        <div class="oi-name">${e.desc}</div>
+        <div class="oi-name">${e.desc}${barcodeHtml}</div>
         <div class="oi-meta">${statusBadge(e.status)} <span class="abc-${e.abc.toLowerCase()}" style="margin-left:4px">${e.abc}</span>
           · stk: ${e.stk} · ${e.monthlyAvg>0?e.monthlyAvg.toFixed(1)+'u/mes':'sin ventas'}
           · ${e.pSell>0?formatP(e.pSell)+' vta':''}</div>
@@ -789,7 +1001,7 @@ function renderOrderItems() {
         ${inCart?'✓':'+'}
       </button>
     </div>`;
-  }).join(''):'<div class="empty">No hay productos urgentes de este proveedor</div>';
+  }).join(''):`<div class="empty">${orderSearch?'Sin resultados para "'+orderSearch+'"':'No hay productos urgentes de este proveedor'}</div>`;
 }
 
 function addToCart(pid, sugQty) {
@@ -824,7 +1036,7 @@ function renderCart() {
     return `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)">
       <div style="flex:1;min-width:0">
         <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.desc}</div>
-        <div style="font-size:10px;font-family:'DM Mono',monospace;color:var(--muted2)">${formatP(e.pCost)}/ud · subtotal ${formatP(subtotal)}</div>
+        <div style="font-size:10px;font-family:var(--font-mono,'DM Mono',monospace);color:var(--muted2)">${formatP(e.pCost)}/ud · subtotal ${formatP(subtotal)}</div>
       </div>
       <input type="number" class="oi-qty-input" value="${e.orderQty||1}" min="1"
         onchange="ORDER_CART['${e.id}'].orderQty=+this.value;renderCart();updateOrderSummary()">
@@ -935,13 +1147,13 @@ function exportOrderXLS() {
       <div style="display:flex;align-items:center;justify-content:space-between">
         <div>
           <div style="font-size:15px;font-weight:700;color:#e8e9eb">Exportar pedido — ${name}</div>
-          <div style="font-size:11px;font-family:'DM Mono',monospace;color:#888f9a;margin-top:3px">Seleccioná todo (Ctrl+A) y copiá (Ctrl+C), luego pegá en Excel</div>
+          <div style="font-size:11px;font-family:var(--font-mono,'DM Mono',monospace);color:#888f9a;margin-top:3px">Seleccioná todo (Ctrl+A) y copiá (Ctrl+C), luego pegá en Excel</div>
         </div>
         <button onclick="document.getElementById('_csv_overlay').remove()"
           style="width:30px;height:30px;background:transparent;border:1px solid rgba(255,255,255,0.13);border-radius:8px;color:#888;font-size:16px;cursor:pointer">✕</button>
       </div>
       <textarea id="_csv_text" readonly
-        style="flex:1;min-height:300px;background:#0e0f11;border:1px solid rgba(255,255,255,0.13);border-radius:9px;color:#e8e9eb;font-family:'DM Mono',monospace;font-size:11px;padding:12px;resize:none;outline:none;line-height:1.6"
+        style="flex:1;min-height:300px;background:#0e0f11;border:1px solid rgba(255,255,255,0.13);border-radius:9px;color:#e8e9eb;font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:12px;resize:none;outline:none;line-height:1.6"
         >${csvLines}</textarea>
       <div style="display:flex;gap:10px">
         <button onclick="const t=document.getElementById('_csv_text');t.select();document.execCommand('copy');this.textContent='✓ Copiado!';setTimeout(()=>this.textContent='Copiar todo',2000)"
@@ -980,6 +1192,7 @@ function switchTab(name) {
 // ── SHELL INTEGRATION: receive pre-loaded DBF data from parent ──
 window.addEventListener('message', function(evt) {
   if (!evt.data || evt.data.type !== 'DBF_DATA') return;
+  if (evt.data.theme) document.documentElement.setAttribute('data-theme', evt.data.theme);
   const data = evt.data.files;
   const keys = ['productos', 'proveedores', 'stock', 'bp', 'boletas'];
   let loaded = 0;
@@ -1003,6 +1216,86 @@ window.addEventListener('message', function(evt) {
 });
 // Signal to parent that this module is ready to receive data
 window.addEventListener('load', () => window.parent.postMessage({type:'MODULE_READY'}, '*'));
+window.parent.postMessage({type:'GET_THEME'}, '*');
+
+// ── THEME SYNC ──────────────────────────────────────────────
+window.addEventListener('message', function(evt) {
+  if (!evt.data || evt.data.type !== 'THEME_CHANGE') return;
+  document.documentElement.setAttribute('data-theme', evt.data.theme);
+});
+
+
+
+// ── PERIOD PICKER ──────────────────────────────────────────
+let PERIOD_FROM = null, PERIOD_TO = null;
+
+function initPeriodPicker(allBoletas) {
+  const validDates = (allBoletas||[])
+    .filter(b => b.FECHA && !(b.IDDEVOLUCI && b.IDDEVOLUCI.trim() !== '') && !b.ABIERTA)
+    .map(b => b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA))
+    .filter(d => !isNaN(d));
+  if (!validDates.length) return;
+  const minDate = new Date(Math.min(...validDates));
+  const maxDate = new Date(Math.max(...validDates));
+  window._PP_MIN = minDate; window._PP_MAX = maxDate;
+  const lastMonthStart = new Date(maxDate.getFullYear(), maxDate.getMonth(), 1);
+  const lastMonthEnd   = new Date(maxDate.getFullYear(), maxDate.getMonth()+1, 0);
+  const M = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const curBtn = document.getElementById('pp-cur');
+  if (curBtn) curBtn.textContent = `${M[maxDate.getMonth()+1]} ${maxDate.getFullYear()}`;
+  document.querySelectorAll('.pp-btn').forEach(b=>b.classList.remove('active'));
+  if (curBtn) curBtn.classList.add('active');
+  PERIOD_FROM = lastMonthStart; PERIOD_TO = lastMonthEnd;
+  document.getElementById('pp-from').value = fmtDateInput(PERIOD_FROM);
+  document.getElementById('pp-to').value   = fmtDateInput(PERIOD_TO);
+  updatePickerDisplay();
+  document.getElementById('period-picker').style.display = 'flex';
+  onPeriodChange();
+}
+
+function setPeriod(preset, btn) {
+  const min = window._PP_MIN, max = window._PP_MAX;
+  if (!min) return;
+  if (btn) { document.querySelectorAll('.pp-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  if (preset==='todo') {
+    PERIOD_FROM=min; PERIOD_TO=max;
+  } else if (preset==='3m') {
+    let m=max.getMonth()-2, y=max.getFullYear(); if(m<0){m+=12;y--;}
+    PERIOD_FROM=new Date(y,m,1); PERIOD_TO=max;
+  } else if (preset==='prev') {
+    const pe=new Date(max.getFullYear(),max.getMonth(),0);
+    PERIOD_FROM=new Date(pe.getFullYear(),pe.getMonth(),1); PERIOD_TO=pe;
+  } else if (preset==='cur') {
+    PERIOD_FROM=new Date(max.getFullYear(),max.getMonth(),1); PERIOD_TO=max;
+  } else if (preset==='custom') {
+    const fv=document.getElementById('pp-from').value, tv=document.getElementById('pp-to').value;
+    if(fv) PERIOD_FROM=new Date(fv+'T00:00:00');
+    if(tv) PERIOD_TO=new Date(tv+'T23:59:59');
+    document.querySelectorAll('.pp-btn').forEach(b=>b.classList.remove('active'));
+  }
+  if (preset!=='custom') {
+    document.getElementById('pp-from').value=fmtDateInput(PERIOD_FROM);
+    document.getElementById('pp-to').value=fmtDateInput(PERIOD_TO);
+  }
+  updatePickerDisplay();
+  onPeriodChange();
+}
+
+function updatePickerDisplay() {
+  const el=document.getElementById('pp-display');
+  if(!el||!PERIOD_FROM||!PERIOD_TO) return;
+  const M=['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const fmt=d=>`${d.getDate()} ${M[d.getMonth()+1]} ${d.getFullYear()}`;
+  const f=fmt(PERIOD_FROM), t=fmt(PERIOD_TO);
+  el.innerHTML = f===t ? `<b>${f}</b>` : `<b>${f}</b>&nbsp;→&nbsp;<b>${t}</b>`;
+}
+function fmtDateInput(d){
+  if(!d)return'';
+  return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function inPeriod(fecha){
+  return fecha != null; // no period filter — show all dates
+}
 
 </script>
 </body>

@@ -1,0 +1,1397 @@
+{
+  "000007": {
+    "nombre": "Sharón Zapata",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 11,
+    "ultimaVisita": "05/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000018": {
+    "nombre": "Leon Pizarro",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 10,
+    "ultimaVisita": "08/02/2026",
+    "respondio": true,
+    "agendoTurno": false
+  },
+  "000051": {
+    "nombre": "Milena Coria",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 10,
+    "ultimaVisita": "14/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000134": {
+    "nombre": "Felipe Porcel De Peralta",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 10,
+    "ultimaVisita": "16/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000222": {
+    "nombre": "Matias De Luca",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 10,
+    "ultimaVisita": "05/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000083": {
+    "nombre": "Lucia Cambronero",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 9,
+    "ultimaVisita": "20/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000076": {
+    "nombre": "Federica Gottero Marchissio",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 9,
+    "ultimaVisita": "20/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000161": {
+    "nombre": "Florencia Sol Delfini",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 9,
+    "ultimaVisita": "31/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000122": {
+    "nombre": "Noah Diaz",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 9,
+    "ultimaVisita": "16/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000088": {
+    "nombre": "Jeremias Cerezo",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 9,
+    "ultimaVisita": "06/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000098": {
+    "nombre": "Galo Garcia Cabrino",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 9,
+    "ultimaVisita": "19/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000395": {
+    "nombre": "Bautista Martinez",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 9,
+    "ultimaVisita": "09/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000312": {
+    "nombre": "Martina Salmon",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 8,
+    "ultimaVisita": "24/01/2026",
+    "respondio": true,
+    "agendoTurno": false
+  },
+  "000425": {
+    "nombre": "Lorenzo Fontana",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 8,
+    "ultimaVisita": "16/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000340": {
+    "nombre": "Camilo Arias",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 8,
+    "ultimaVisita": "31/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000289": {
+    "nombre": "Polo Juncos",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 8,
+    "ultimaVisita": "21/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000224": {
+    "nombre": "Mateo Leguizamon",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "11/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000256": {
+    "nombre": "Theo Lujan",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "16/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000171": {
+    "nombre": "Lorenzo Bordi",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "03/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000264": {
+    "nombre": "Kilian Lopez Moran",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "17/01/2026",
+    "respondio": true,
+    "agendoTurno": false
+  },
+  "000104": {
+    "nombre": "Valentin San Martin",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "21/12/2025",
+    "respondio": true,
+    "agendoTurno": false
+  },
+  "000136": {
+    "nombre": "Gregorio Angulo",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "27/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000143": {
+    "nombre": "Julian Gil",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "29/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000269": {
+    "nombre": "Luca.",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "18/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000365": {
+    "nombre": "Giovanni Almiron",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "04/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000305": {
+    "nombre": "Ian Moyano",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "23/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000280": {
+    "nombre": "Felipe Yudicello",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "19/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000389": {
+    "nombre": "Nicolas Nuñez",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "08/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000369": {
+    "nombre": "Luciano Sosa",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "04/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000381": {
+    "nombre": "Jeremias Torres",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "06/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000327": {
+    "nombre": "Francisco Aguilar",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "28/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000382": {
+    "nombre": "Valentino Dichko",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "07/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000352": {
+    "nombre": "Gregorio Ruiz",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "02/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000355": {
+    "nombre": "Julian Leyva",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "02/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000356": {
+    "nombre": "Gino Cervelli",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "02/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000359": {
+    "nombre": "Francesco Arrieta",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "03/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000360": {
+    "nombre": "Luca Jaime Rosales",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "03/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000372": {
+    "nombre": "Paulo Nieto",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "05/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000374": {
+    "nombre": "Tiziano Rigattieli",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "06/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000375": {
+    "nombre": "Tobias Bosio",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "06/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000378": {
+    "nombre": "Benjamin Suarez",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "06/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000379": {
+    "nombre": "Teo Barrio",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "06/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000397": {
+    "nombre": "Benicio Contreras",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "10/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000393": {
+    "nombre": "Ciro Mendizabal",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "08/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000394": {
+    "nombre": "Lorenzo Leo",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "09/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000392": {
+    "nombre": "Luciano Suarez",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "08/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000387": {
+    "nombre": "Iker Sullca",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "08/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000386": {
+    "nombre": "Martino Lopez Elias",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "08/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000380": {
+    "nombre": "Fausto Freytes",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "06/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000385": {
+    "nombre": "Amador Bustamante",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "07/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000399": {
+    "nombre": "Felix Sara Lujan",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "11/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000400": {
+    "nombre": "Santino Monserrat",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "11/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000403": {
+    "nombre": "Camilo Cornejo",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "12/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000404": {
+    "nombre": "Dylan Valdez Roldán",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "13/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000405": {
+    "nombre": "Tadeo Almagro",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "13/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000412": {
+    "nombre": "Mateo Sosa Masuero",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "14/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000416": {
+    "nombre": "Pedro Vera",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "14/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000417": {
+    "nombre": "Genaro Gonzalez",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "14/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000420": {
+    "nombre": "Alfonso Lusuardi",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "15/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000421": {
+    "nombre": "Liam Varela",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "15/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000422": {
+    "nombre": "Gibran Zamudio",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "15/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000424": {
+    "nombre": "Danilo Filippa",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "16/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000427": {
+    "nombre": "Benjamin Muttigliengo",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "16/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000428": {
+    "nombre": "Nathan Perez",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "16/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000431": {
+    "nombre": "Juan Bautista Duarte",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "17/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000008": {
+    "nombre": "Felipe Marchesi",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "12/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000168": {
+    "nombre": "Santiago Schulz",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "02/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000260": {
+    "nombre": "Valentino Scavuzzo",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "17/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000243": {
+    "nombre": "Salvador Sanchez",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "15/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000071": {
+    "nombre": "Rayden S",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "19/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000096": {
+    "nombre": "Tiziano Acosta",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "21/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000216": {
+    "nombre": "Leonel Palmieri",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "10/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000244": {
+    "nombre": "Juan Suarez",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "15/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000032": {
+    "nombre": "Fausto Avila",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "14/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000121": {
+    "nombre": "Benicio Jaime",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "23/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000130": {
+    "nombre": "Tomas Nabarro",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "26/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000245": {
+    "nombre": "Bautista Beaulieu",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "15/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000254": {
+    "nombre": "Mateo Bazan",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "16/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000010": {
+    "nombre": "Felipe Fernandez",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "12/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000004": {
+    "nombre": "Santiago Muñoz",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "11/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000016": {
+    "nombre": "Jared Torti",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "13/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000063": {
+    "nombre": "Iñaki Arranz",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "18/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000003": {
+    "nombre": "Daiko Villalba",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 5,
+    "ultimaVisita": "10/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000182": {
+    "nombre": "Emanuel Fernandez Silva",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "06/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000493": {
+    "nombre": "Vicente De Piano",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "26/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000492": {
+    "nombre": "Alvaro Morales",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "26/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000597": {
+    "nombre": "Marco Nicollielo",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "14/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000596": {
+    "nombre": "Maximo Nicollielo",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "14/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000489": {
+    "nombre": "Santiago Brunetto Rossati",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "25/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000585": {
+    "nombre": "Tomas Guruceta",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "11/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000520": {
+    "nombre": "Piero Phanor",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "28/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000598": {
+    "nombre": "Juan Cruz Oliva",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "15/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000522": {
+    "nombre": "Piero Ferraro",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 9,
+    "ultimaVisita": "28/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000525": {
+    "nombre": "Nicolas Cajal",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "01/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000524": {
+    "nombre": "Octavio Quevedo",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "28/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000521": {
+    "nombre": "Vicente Gomez",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "28/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000498": {
+    "nombre": "Pedro Gutierrez",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "26/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000496": {
+    "nombre": "Valentino Peralta",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "26/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000526": {
+    "nombre": "Gael",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "01/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000528": {
+    "nombre": "Noah Acosta Suarez",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "01/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000531": {
+    "nombre": "Javier Marcattini",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "01/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000540": {
+    "nombre": "Maximo Baltazar",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "02/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000538": {
+    "nombre": "Tomas Oddone",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "01/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000537": {
+    "nombre": "Joaquin Melano Cordoba",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "01/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000533": {
+    "nombre": "Marcos Carazo",
+    "fecha": "20/04/2026",
+    "segmento": "Necesita atención",
+    "score": 8,
+    "ultimaVisita": "01/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000248": {
+    "nombre": "Simón Turistas",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "16/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000125": {
+    "nombre": "Justina",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 9,
+    "ultimaVisita": "30/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000287": {
+    "nombre": "Joel Turista",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 8,
+    "ultimaVisita": "20/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000115": {
+    "nombre": "Janet Siniani",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "23/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000139": {
+    "nombre": "Bianca Arevalo",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "28/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000165": {
+    "nombre": "Catalina Delgado",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "02/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000190": {
+    "nombre": "Tomas Heredia",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "06/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000211": {
+    "nombre": "Guillermina Torres",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "10/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000025": {
+    "nombre": "Catalina Napolitano",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 7,
+    "ultimaVisita": "14/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000031": {
+    "nombre": "Francesca Guaraz",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "14/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000039": {
+    "nombre": "Alma Canelo",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "15/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000048": {
+    "nombre": "Josefina Martini",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "16/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000052": {
+    "nombre": "Delfina Esquivel",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "17/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000091": {
+    "nombre": "Luisa Duboe",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "21/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000093": {
+    "nombre": "Helena Dominguez",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "21/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000068": {
+    "nombre": "Estefania Pinto",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "18/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000123": {
+    "nombre": "Julia Colin",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "24/12/2025",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000173": {
+    "nombre": "Lucia Vergara",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "04/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000179": {
+    "nombre": "Agostina Charri",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "05/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000183": {
+    "nombre": "Charo Alvarez",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "05/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000194": {
+    "nombre": "Pilar Boero Barata",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "07/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000198": {
+    "nombre": "Kala Montero",
+    "fecha": "20/04/2026",
+    "segmento": "En riesgo",
+    "score": 6,
+    "ultimaVisita": "08/01/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000231": {
+    "nombre": "Lorenzo Sarmiento",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 12,
+    "ultimaVisita": "18/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000242": {
+    "nombre": "Bautista Peña",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "22/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000252": {
+    "nombre": "Juan Cruz Vastoncelo",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "22/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000227": {
+    "nombre": "Ignacio Gramajo",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "23/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000156": {
+    "nombre": "Astor Barreto",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "24/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000117": {
+    "nombre": "Tomás Lario",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 12,
+    "ultimaVisita": "25/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000145": {
+    "nombre": "Virginia Bauk",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 7,
+    "ultimaVisita": "25/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000118": {
+    "nombre": "Simón Lario",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 10,
+    "ultimaVisita": "25/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000329": {
+    "nombre": "Caetano Maurin",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "25/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000193": {
+    "nombre": "Joaquin Boero Barata",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "26/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000150": {
+    "nombre": "Rodrigo Dohmeli",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "27/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000166": {
+    "nombre": "Federico Bauk",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "27/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000299": {
+    "nombre": "Leon Pontelli",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "28/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000343": {
+    "nombre": "Miqueas Godoy",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "28/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000376": {
+    "nombre": "Francisco Bosio",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "28/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000228": {
+    "nombre": "Nahuel Fernandez",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "01/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000297": {
+    "nombre": "Lorenzo Lenes",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "01/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000100": {
+    "nombre": "Jonas Pavicich",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 12,
+    "ultimaVisita": "02/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000138": {
+    "nombre": "Mateo Martin",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "03/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000029": {
+    "nombre": "Lorenzo Toranzo",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 10,
+    "ultimaVisita": "04/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000383": {
+    "nombre": "Lorenzo Weis",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "07/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000017": {
+    "nombre": "Eliseo Bordon",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 12,
+    "ultimaVisita": "14/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000177": {
+    "nombre": "Tabare Ceballos",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 12,
+    "ultimaVisita": "09/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000325": {
+    "nombre": "Isaias Reyna",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 12,
+    "ultimaVisita": "14/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000012": {
+    "nombre": "Mateo Capdevilla",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 11,
+    "ultimaVisita": "14/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000079": {
+    "nombre": "Bautista Castro",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 12,
+    "ultimaVisita": "17/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000409": {
+    "nombre": "Valentino Calandri",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 10,
+    "ultimaVisita": "18/03/2026",
+    "respondio": false,
+    "agendoTurno": false
+  },
+  "000344": {
+    "nombre": "Siara",
+    "fecha": "20/04/2026",
+    "segmento": "Leal",
+    "score": 10,
+    "ultimaVisita": "22/02/2026",
+    "respondio": false,
+    "agendoTurno": false
+  }
+}

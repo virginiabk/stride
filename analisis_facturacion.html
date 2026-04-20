@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Análisis Facturación</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -263,7 +263,7 @@
     margin-bottom: 18px;
   }
   .chart-legend-item { display:flex;align-items:center;gap:6px;font-size:11px;
-    font-family:'DM Mono',monospace;color:var(--muted2);white-space:nowrap }
+    font-family:var(--font-mono,'DM Mono',monospace);color:var(--muted2);white-space:nowrap }
   .chart-legend-dot { width:24px;height:3px;border-radius:2px;flex-shrink:0 }
 
   /* Summary table */
@@ -429,6 +429,222 @@
     font-family: 'DM Mono', monospace;
     font-size: 13px;
   }
+
+/* ── PERIOD PICKER ─────────────────────────────────────── */
+.period-picker{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 28px;
+  border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:61px;z-index:90}
+.pp-btn{font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:5px 12px;border-radius:20px;
+  border:1px solid var(--border2);background:transparent;color:var(--muted2);
+  cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.pp-btn:hover{border-color:var(--accent);color:var(--text)}
+.pp-btn.active{background:var(--accent);color:#0e0f11;border-color:transparent;font-weight:500}
+.pp-sep{width:1px;height:18px;background:var(--border2);margin:0 2px}
+.pp-date{font-family:var(--font-mono,'DM Mono',monospace);font-size:11px;padding:5px 10px;
+  background:var(--surface2);border:1px solid var(--border2);color:var(--text);
+  border-radius:7px;outline:none;cursor:pointer;transition:border-color 0.15s}
+.pp-date:focus{border-color:var(--accent)}
+.pp-date::-webkit-calendar-picker-indicator{filter:invert(0.6)}
+.pp-label{font-size:10px;font-family:var(--font-mono,'DM Mono',monospace);color:var(--muted);white-space:nowrap}
+.pp-range-display{font-size:11px;font-family:var(--font-mono,'DM Mono',monospace);color:var(--muted2);
+  margin-left:auto;white-space:nowrap}
+.pp-range-display b{color:var(--accent)}
+
+
+/* ── FAC TABS ── */
+.fac-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 28px 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 105px;
+  z-index: 89;
+}
+.fac-tab {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  padding: 7px 16px 8px;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: transparent;
+  color: var(--muted2);
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: -1px;
+}
+.fac-tab:hover { color: var(--text); }
+.fac-tab.active {
+  background: var(--surface);
+  border-color: var(--border2);
+  border-bottom-color: var(--surface);
+  color: var(--accent);
+  font-weight: 500;
+}
+.fac-tab-content { display: none; }
+.fac-tab-content.active { display: block; }
+
+/* ── TENDENCIAS ── */
+.tend-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 20px 28px 0;
+}
+.tend-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.tend-card-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.tend-card-val {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.tend-card-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted2);
+  margin-top: 3px;
+}
+.tend-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 5px;
+  margin-top: 4px;
+}
+.tend-card-badge.up { background: rgba(61,220,132,0.12); color: var(--green); }
+.tend-card-badge.down { background: rgba(255,107,107,0.12); color: var(--red); }
+.tend-card-badge.flat { background: rgba(200,240,80,0.1); color: var(--accent); }
+
+.tend-section {
+  margin: 20px 28px 0;
+}
+.tend-panel {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.tend-panel-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.tend-panel-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted2);
+  margin-bottom: 14px;
+}
+.tend-charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 28px;
+}
+.tend-proj-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.tend-proj-controls label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted2);
+}
+.tend-select {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 5px 10px;
+  border-radius: 7px;
+  outline: none;
+  cursor: pointer;
+}
+.tend-select:focus { border-color: var(--accent); }
+.tend-select option { background: var(--surface2); }
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+.bar-row-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted2);
+  width: 38px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.bar-row-track {
+  flex: 1;
+  height: 10px;
+  background: var(--surface2);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.bar-row-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.5s ease;
+}
+.bar-row-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted2);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+
+/* ── THEME VARS ─────────────────────────────────────────── */
+:root[data-theme="dark"] {
+  --bg:#0e0f11;--surface:#16181c;--surface2:#1e2126;--surface3:#252830;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#e8e9eb;--muted:#5c6370;--muted2:#888f9a;
+  --accent:#c8f050;--red:#ff6b6b;--green:#3ddc84;--amber:#f5a623;
+  --blue:#5b9cf6;--purple:#c084fc;--teal:#2dd4bf;
+}
+:root[data-theme="light"] {
+  --bg:#f4f5f7;--surface:#ffffff;--surface2:#f0f1f4;--surface3:#e8eaef;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
+  --text:#1a1c22;--muted:#8b909e;--muted2:#6b7280;
+  --accent:#5a7a00;--red:#dc2626;--green:#16a34a;--amber:#d97706;
+  --blue:#2563eb;--purple:#7c3aed;--teal:#0d9488;
+}
+:root[data-theme="modern"] {
+  --bg:#0a0e1a;--surface:#111827;--surface2:#1a2235;--surface3:#1f2d42;
+  --border:rgba(99,179,237,0.1);--border2:rgba(99,179,237,0.2);
+  --text:#e2e8f0;--muted:#4a6080;--muted2:#7a95b0;
+  --accent:#38bdf8;--red:#f87171;--green:#34d399;--amber:#fbbf24;
+  --blue:#818cf8;--purple:#a78bfa;--teal:#2dd4bf;
+}
+
+[data-theme="corporate"] h1,[data-theme="corporate"] h2,[data-theme="corporate"] h3{font-family:'Inter',sans-serif;letter-spacing:-0.01em}
+[data-theme="corporate"] .panel-title,[data-theme="corporate"] .day-header{letter-spacing:-0.01em}
+:root[data-theme="corporate"] {--font-body:'Inter',sans-serif;--font-mono:'Inter',sans-serif;--bg:#f0f2f5;--surface:#ffffff;--surface2:#f7f8fa;--surface3:#eceef2;--border:rgba(0,0,0,0.06);--border2:rgba(0,0,0,0.10);--text:#1e2330;--muted:#9299a8;--muted2:#6b7484;--accent:#3b5bdb;--red:#e03131;--green:#2f9e44;--amber:#e67700;--blue:#1971c2;--purple:#7048e8;--teal:#0c8599;}
+
 </style>
 </head>
 <body>
@@ -439,11 +655,21 @@
     <h1>Análisis Facturación</h1>
   </div>
   <div class="header-right">
-    <select id="period-select" onchange="renderDashboard()" style="display:none;">
-      <option value="">— Seleccionar período —</option>
-    </select>
   </div>
 </header>
+    <!-- PERIOD PICKER -->
+    <div class="period-picker" id="period-picker" style="display:none">
+      <button class="pp-btn" id="pp-todo"  onclick="setPeriod('todo',this)">Todo</button>
+      <button class="pp-btn" id="pp-3m"    onclick="setPeriod('3m',this)">3 meses</button>
+      <button class="pp-btn" id="pp-prev"  onclick="setPeriod('prev',this)">Mes anterior</button>
+      <button class="pp-btn" id="pp-cur"   onclick="setPeriod('cur',this)">Este mes</button>
+      <div class="pp-sep"></div>
+      <span class="pp-label">Desde</span>
+      <input type="date" class="pp-date" id="pp-from" onchange="setPeriod('custom',null)">
+      <span class="pp-label">Hasta</span>
+      <input type="date" class="pp-date" id="pp-to"   onchange="setPeriod('custom',null)">
+      <div class="pp-range-display" id="pp-display"></div>
+    </div>
 
 <!-- UPLOAD SCREEN -->
 <div id="upload-screen">
@@ -482,9 +708,16 @@
     Analizar →
   </button>
 </div>
+  <!-- TAB NAV -->
+  <div class="fac-tabs" id="fac-tabs" style="display:none">
+    <button class="fac-tab active" id="ftab-resumen" onclick="switchFacTab('resumen',this)">Resumen</button>
+    <button class="fac-tab" id="ftab-tendencias" onclick="switchFacTab('tendencias',this)">Tendencias</button>
+  </div>
+
 
 <!-- DASHBOARD -->
 <div id="dashboard">
+  <div class="fac-tab-content active" id="ftab-content-resumen">
   <div class="period-label">
     Período seleccionado: <span id="period-display">—</span>
   </div>
@@ -524,15 +757,15 @@
       <div class="kpi-lbl">Productos / Servicios</div>
       <div style="display:flex;align-items:center;gap:0;margin-top:4px;border-radius:8px;overflow:hidden;height:32px">
         <div id="kpi-prod-bar" style="background:var(--amber);display:flex;align-items:center;justify-content:center;
-          font-size:12px;font-weight:700;color:#0e0f11;font-family:'DM Mono',monospace;transition:width 0.6s;min-width:0;overflow:hidden;white-space:nowrap">
+          font-size:12px;font-weight:700;color:#0e0f11;font-family:var(--font-mono,'DM Mono',monospace);transition:width 0.6s;min-width:0;overflow:hidden;white-space:nowrap">
         </div>
         <div id="kpi-svc-bar" style="background:var(--blue);display:flex;align-items:center;justify-content:center;
-          font-size:12px;font-weight:700;color:#fff;font-family:'DM Mono',monospace;transition:width 0.6s;min-width:0;overflow:hidden;white-space:nowrap">
+          font-size:12px;font-weight:700;color:#fff;font-family:var(--font-mono,'DM Mono',monospace);transition:width 0.6s;min-width:0;overflow:hidden;white-space:nowrap">
         </div>
       </div>
       <div style="display:flex;justify-content:space-between;margin-top:5px">
-        <span style="font-size:10px;font-family:'DM Mono',monospace;color:var(--amber)" id="kpi-prod-lbl">—</span>
-        <span style="font-size:10px;font-family:'DM Mono',monospace;color:var(--blue)" id="kpi-svc-lbl">—</span>
+        <span style="font-size:10px;font-family:var(--font-mono,'DM Mono',monospace);color:var(--amber)" id="kpi-prod-lbl">—</span>
+        <span style="font-size:10px;font-family:var(--font-mono,'DM Mono',monospace);color:var(--blue)" id="kpi-svc-lbl">—</span>
       </div>
       </div>
   </div>
@@ -540,33 +773,82 @@
   <!-- Row 1 -->
   <div class="grid-2">
     <div class="panel">
-      <div class="panel-title">Resumen por grupo de medio de pago</div>
-      <table class="stbl" id="tbl-resumen"></table>
-    </div>
-    <div class="panel">
       <div class="panel-title">Distribución CAE — total boletas</div>
       <div class="stacked-bar" id="stacked-bar"></div>
       <div class="legend" id="stacked-legend"></div>
       <div class="panel-title" style="margin-top:20px; margin-bottom:14px;">Boletas sin CAE a regularizar</div>
       <div id="bars-pending"></div>
     </div>
-  </div>
-
-  <!-- Row 2 -->
-  <div class="grid-2">
     <div class="panel">
       <div class="panel-title">Desglose por medio de pago individual</div>
       <table class="stbl" id="tbl-detalle"></table>
     </div>
-    <div class="panel">
-      <div class="panel-title">Listado boletas sin CAE</div>
-      <div class="scroll-table">
-        <table class="pending-table" id="tbl-pending"></table>
-      </div>
-      <div id="note-pending" class="note-box" style="display:none;"></div>
-    </div>
   </div>
 </div>
+  </div><!-- /ftab-resumen -->
+  <!-- TAB: TENDENCIAS -->
+  <div class="fac-tab-content" id="ftab-content-tendencias">
+
+    <!-- Cards row -->
+    <div class="tend-grid" id="tend-kpi-grid"></div>
+
+    <!-- Main projection chart -->
+    <div class="tend-section">
+      <div class="tend-panel">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+          <div>
+            <div class="tend-panel-title">Proyección de facturación</div>
+            <div class="tend-panel-sub">Tendencia histórica y estimación de los próximos meses</div>
+          </div>
+          <div class="tend-proj-controls">
+            <label>Proyectar</label>
+            <select class="tend-select" id="proj-months" onchange="renderTendencias()">
+              <option value="3">3 meses</option>
+              <option value="6" selected>6 meses</option>
+              <option value="12">12 meses</option>
+            </select>
+          </div>
+        </div>
+        <div style="position:relative;height:280px">
+          <canvas id="tend-proj-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seasonality + DoW row -->
+    <div class="tend-charts-row">
+      <div class="tend-panel">
+        <div class="tend-panel-title">Estacionalidad mensual</div>
+        <div class="tend-panel-sub">Promedio histórico por mes del año</div>
+        <div style="position:relative;height:200px">
+          <canvas id="tend-season-chart"></canvas>
+        </div>
+      </div>
+      <div class="tend-panel">
+        <div class="tend-panel-title">Facturación por día de la semana</div>
+        <div class="tend-panel-sub">Facturación promedio por día de la semana</div>
+        <div style="position:relative;height:200px">
+          <canvas id="tend-dow-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hourly + Top days -->
+    <div class="tend-charts-row" style="margin-top:0;margin-bottom:20px">
+      <div class="tend-panel">
+        <div class="tend-panel-title">Distribución horaria</div>
+        <div class="tend-panel-sub">Boletas por hora del día — período seleccionado</div>
+        <div id="tend-hour-bars"></div>
+      </div>
+      <div class="tend-panel">
+        <div class="tend-panel-title">Top días por facturación</div>
+        <div class="tend-panel-sub">Los 5 días más altos del período</div>
+        <div id="tend-top-days"></div>
+      </div>
+    </div>
+
+  </div><!-- /ftab-tendencias -->
+
 
 <script>
 // ── DBF READER ──────────────────────────────────────────────
@@ -683,45 +965,50 @@ function analyze() {
   const periods = {};
   for (const b of boletas) {
     if (!b.FECHA) continue;
+    if (b.IDDEVOLUCI && b.IDDEVOLUCI.trim() !== '') continue; // anulada
+    if (b.ABIERTA) continue; // boleta abierta/no cerrada
     const d = b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA);
     if (isNaN(d)) continue;
     const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
     if (!periods[key]) periods[key] = true;
   }
 
-  const periodKeys = Object.keys(periods).sort().reverse();
-  const sel = document.getElementById('period-select');
-  sel.innerHTML = periodKeys.map(k => {
-    const [y, m] = k.split('-');
-    const meses = ['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-    return `<option value="${k}">${meses[+m]} ${y}</option>`;
-  }).join('');
-  sel.style.display = '';
 
   // Store enriched data globally
   analysisData = { boletas, bvByBoleta, bvEnriched, valorMap, bp: state.bp, bs: state.bs };
 
   document.getElementById('upload-screen').style.display = 'none';
   document.getElementById('dashboard').style.display = 'block';
+  document.getElementById('fac-tabs').style.display = 'flex';
 
-  renderDashboard();
+  initPeriodPicker(boletas);
 }
 
+function onPeriodChange() {
+  if (!analysisData || !analysisData.boletas) return;
+  const tendActive = document.getElementById('ftab-content-tendencias');
+  if (tendActive && tendActive.classList.contains('active')) {
+    renderTendencias();
+  } else {
+    renderDashboard();
+  }
+}
 function renderDashboard() {
-  const sel = document.getElementById('period-select');
-  const periodKey = sel.value;
-  if (!periodKey) return;
+  if (!PERIOD_FROM || !PERIOD_TO) return;
 
-  const [year, month] = periodKey.split('-').map(Number);
-  const meses = ['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-  document.getElementById('period-display').textContent = `${meses[month]} ${year}`;
+  const M = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  document.getElementById('period-display').textContent =
+    `${M[PERIOD_FROM.getMonth()+1]} ${PERIOD_FROM.getFullYear()}` +
+    (PERIOD_FROM.getMonth()!==PERIOD_TO.getMonth()||PERIOD_FROM.getFullYear()!==PERIOD_TO.getFullYear()
+      ? ` – ${M[PERIOD_TO.getMonth()+1]} ${PERIOD_TO.getFullYear()}` : '');
 
   const { boletas, bvByBoleta, bvEnriched } = analysisData;
 
-  // Filter boletas for period
+  // Filter boletas for period (exclude anuladas)
   const mar = boletas.filter(b => {
-    const d = b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA);
-    return !isNaN(d) && d.getFullYear() === year && d.getMonth()+1 === month;
+    if (b.IDDEVOLUCI && b.IDDEVOLUCI.trim() !== '') return false; // anulada
+    if (b.ABIERTA) return false; // boleta abierta/no cerrada
+    return inPeriod(b.FECHA);
   }).map(b => ({
     ...b,
     tieneCae: b.CAE > 0,
@@ -729,7 +1016,7 @@ function renderDashboard() {
   }));
 
   // ── TREND CHART: last 6 months, daily monto ──
-  renderTrendChart(year, month);
+  renderTrendChart(PERIOD_TO.getFullYear(), PERIOD_TO.getMonth()+1);
 
   if (!mar.length) {
     document.getElementById('dashboard').innerHTML = '<div id="no-data-msg">No hay boletas para el período seleccionado.</div>';
@@ -777,35 +1064,8 @@ function renderDashboard() {
     card.style.display = 'none';
   }
 
-  // Resumen por grupo
-  const grupos = ['Efectivo', 'Otros MDP'];
-  let tblResHtml = `<thead><tr>
-    <th>Grupo</th><th>Con CAE</th><th>Sin CAE</th><th>Total $</th>
-  </tr></thead><tbody>`;
-  let totalConCant=0, totalConMonto=0, totalSinCant=0, totalSinMonto=0;
-  for (const g of grupos) {
-    const gBols = mar.filter(b => b.mdpGrupo === g);
-    const gCon = gBols.filter(b => b.tieneCae);
-    const gSin = gBols.filter(b => !b.tieneCae);
-    const gMonto = gBols.reduce((s,b)=>s+b.MONTO,0);
-    totalConCant += gCon.length; totalConMonto += gCon.reduce((s,b)=>s+b.MONTO,0);
-    totalSinCant += gSin.length; totalSinMonto += gSin.reduce((s,b)=>s+b.MONTO,0);
-    tblResHtml += `<tr>
-      <td>${g}</td>
-      <td class="ok">${gCon.length} · ${formatPeso(gCon.reduce((s,b)=>s+b.MONTO,0))}</td>
-      <td class="bad">${gSin.length} · ${formatPeso(gSin.reduce((s,b)=>s+b.MONTO,0))}</td>
-      <td>${formatPeso(gMonto)}</td>
-    </tr>`;
-  }
-  tblResHtml += `<tr class="total-row">
-    <td>Total</td>
-    <td class="ok">${totalConCant} · ${formatPeso(totalConMonto)}</td>
-    <td class="bad">${totalSinCant} · ${formatPeso(totalSinMonto)}</td>
-    <td>${formatPeso(montoTotal)}</td>
-  </tr></tbody>`;
-  document.getElementById('tbl-resumen').innerHTML = tblResHtml;
-
   // Stacked bar
+  const grupos = ['Efectivo', 'Otros MDP'];
   const pctCon = conCae.length / total * 100;
   const pctSin = sinCae.length / total * 100;
   const pctSD  = (total - conCae.length - sinCae.length) / total * 100;
@@ -886,34 +1146,6 @@ function renderDashboard() {
   tblDetHtml += '</tbody>';
   document.getElementById('tbl-detalle').innerHTML = tblDetHtml;
 
-  // Pending boletas list
-  const pendBols = mar.filter(b => !b.tieneCae && b.mdpGrupo !== 'Sin dato').sort((a,b) => b.MONTO - a.MONTO);
-  let tblPendHtml = `<thead><tr>
-    <th>ID</th><th>Fecha</th><th>Medio</th><th>Monto</th>
-  </tr></thead><tbody>`;
-  for (const b of pendBols) {
-    const d = b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA);
-    const fechaStr = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
-    const badgeClass = b.mdpGrupo === 'Efectivo' ? 'badge-ef' : 'badge-ot';
-    tblPendHtml += `<tr>
-      <td>${b.ID}</td>
-      <td>${fechaStr}</td>
-      <td><span class="badge ${badgeClass}">${b.mdpGrupo}</span></td>
-      <td>${formatPeso(b.MONTO)}</td>
-    </tr>`;
-  }
-  tblPendHtml += '</tbody>';
-  document.getElementById('tbl-pending').innerHTML = tblPendHtml;
-
-  // Note for $0 boletas
-  const sinDato = mar.filter(b => b.mdpGrupo === 'Sin dato');
-  const noteEl = document.getElementById('note-pending');
-  if (sinDato.length > 0) {
-    noteEl.style.display = '';
-    noteEl.innerHTML = `<b>Nota:</b> ${sinDato.length} boleta(s) con $0 y sin MDP registrado (posibles cortesías o anulaciones) no incluidas.`;
-  } else {
-    noteEl.style.display = 'none';
-  }
 }
 
 // ── HELPERS ────────────────────────────────────────────────
@@ -971,6 +1203,8 @@ function renderTrendChart(selYear, selMonth) {
     const daily = new Array(32).fill(0); // index = day (1-31)
     for (const b of boletas) {
       if (!b.FECHA) continue;
+      if (b.IDDEVOLUCI && b.IDDEVOLUCI.trim() !== '') continue; // anulada
+    if (b.ABIERTA) continue; // boleta abierta/no cerrada
       const d = b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA);
       if (d.getFullYear() === mo.year && d.getMonth() + 1 === mo.month) {
         daily[d.getDate()] += b.MONTO || 0;
@@ -1082,6 +1316,7 @@ function formatPeso(n) {
 // ── SHELL INTEGRATION ──────────────────────────────────────
 window.addEventListener('message', function(evt) {
   if (!evt.data || evt.data.type !== 'DBF_DATA') return;
+  if (evt.data.theme) document.documentElement.setAttribute('data-theme', evt.data.theme);
   const data = evt.data.files;
   const keys = ['boletas', 'bv', 'valores', 'bp', 'bs'];
   let loaded = 0;
@@ -1102,6 +1337,328 @@ window.addEventListener('message', function(evt) {
   }
 });
 window.addEventListener('load', () => window.parent.postMessage({ type: 'MODULE_READY' }, '*'));
+window.parent.postMessage({type:'GET_THEME'}, '*');
+
+// ── THEME SYNC ──────────────────────────────────────────────
+window.addEventListener('message', function(evt) {
+  if (!evt.data || evt.data.type !== 'THEME_CHANGE') return;
+  document.documentElement.setAttribute('data-theme', evt.data.theme);
+});
+
+
+// ── FAC TABS ──────────────────────────────────────────
+function switchFacTab(name, btn) {
+  document.querySelectorAll('.fac-tab').forEach(function(b){b.classList.remove('active');});
+  document.querySelectorAll('.fac-tab-content').forEach(function(t){t.classList.remove('active');});
+  if (btn) btn.classList.add('active');
+  var content = document.getElementById('ftab-content-' + name);
+  if (content) content.classList.add('active');
+  if (name === 'tendencias') {
+    // Activate "Todo" in picker when entering Tendencias
+    var todoBtn = document.getElementById('pp-todo');
+    if (todoBtn && window._PP_MIN) setPeriod('todo', todoBtn);
+    else renderTendencias();
+  } else if (name === 'resumen') {
+    // Restore "Este mes" when going back to Resumen
+    var curBtn = document.getElementById('pp-cur');
+    if (curBtn && window._PP_MIN) setPeriod('cur', curBtn);
+  }
+}
+
+// ── PERIOD PICKER ──────────────────────────────────────────
+let PERIOD_FROM = null, PERIOD_TO = null;
+
+
+// ── TENDENCIAS ───────────────────────────────────────────────
+let _projChart = null, _seasonChart = null, _dowChart = null;
+
+function renderTendencias() {
+  if (!analysisData || !analysisData.boletas) return;
+  const allBoletas = analysisData.boletas.filter(b =>
+    b.FECHA &&
+    !(b.IDDEVOLUCI && b.IDDEVOLUCI.trim() !== '') &&
+    !b.ABIERTA
+  );
+  if (!allBoletas.length) return;
+
+  const M = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const fp = n => '$\u00A0' + Math.round(n).toLocaleString('es-AR');
+
+  // Monthly totals (ALL history)
+  const byMonth = {};
+  for (const b of allBoletas) {
+    const d = b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA);
+    if (isNaN(d)) continue;
+    const k = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+    byMonth[k] = (byMonth[k] || 0) + (b.MONTO || 0);
+  }
+  const monthKeys = Object.keys(byMonth).sort();
+  if (!monthKeys.length) return;
+
+  // Exclude current (incomplete) month from analysis
+  const now = new Date();
+  const currentKey = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+  const filteredKeys = monthKeys[monthKeys.length-1] === currentKey
+    ? monthKeys.slice(0, -1)
+    : monthKeys;
+  if (!filteredKeys.length) return;
+
+  const vals = filteredKeys.map(k => byMonth[k]);
+  const avg = vals.reduce((a,b)=>a+b,0) / vals.length;
+  const lastKey = filteredKeys[filteredKeys.length-1];
+  const lastVal = byMonth[lastKey];
+  const lastParts = lastKey.split('-').map(Number);
+  const lastY = lastParts[0], lastMo = lastParts[1];
+
+  // Linear regression
+  const n = vals.length;
+  const sumX = n*(n-1)/2, sumY = vals.reduce((a,b)=>a+b,0);
+  const sumXY = vals.reduce((s,v,i)=>s+i*v,0);
+  const sumX2 = n*(n-1)*(2*n-1)/6;
+  const slope = n > 1 ? (n*sumXY - sumX*sumY) / (n*sumX2 - sumX*sumX) : 0;
+  const intercept = (sumY - slope*sumX) / n;
+  const trendPct = avg > 0 ? slope/avg*100 : 0;
+
+  // Next month projection
+  let nextMo = lastMo + 1, nextY = lastY;
+  if (nextMo > 12) { nextMo = 1; nextY++; }
+  const nextProj = Math.max(0, intercept + slope * n);
+
+  const badgeClass = trendPct > 1 ? 'up' : trendPct < -1 ? 'down' : 'flat';
+  const badgeIcon  = trendPct > 1 ? '\u25b2' : trendPct < -1 ? '\u25bc' : '\u2192';
+
+  document.getElementById('tend-kpi-grid').innerHTML =
+    '<div class="tend-card">' +
+      '<div class="tend-card-lbl">Promedio mensual</div>' +
+      '<div class="tend-card-val" style="font-size:18px">' + fp(avg) + '</div>' +
+      '<div class="tend-card-sub">' + vals.length + ' mes' + (vals.length!==1?'es':'') + ' de historial</div>' +
+    '</div>' +
+    '<div class="tend-card">' +
+      '<div class="tend-card-lbl">\xdaltimo mes real</div>' +
+      '<div class="tend-card-val" style="font-size:18px;color:var(--green)">' + fp(lastVal) + '</div>' +
+      '<div class="tend-card-sub">' + M[lastMo] + ' ' + lastY + '</div>' +
+    '</div>' +
+    '<div class="tend-card">' +
+      '<div class="tend-card-lbl">Pr\xf3ximo mes est.</div>' +
+      '<div class="tend-card-val" style="font-size:18px;color:var(--amber)">' + fp(nextProj) + '</div>' +
+      '<div class="tend-card-sub">' + M[nextMo] + ' ' + nextY + '</div>' +
+    '</div>' +
+    '<div class="tend-card">' +
+      '<div class="tend-card-lbl">Tendencia mensual</div>' +
+      '<div class="tend-card-val" style="font-size:18px"><span class="tend-card-badge ' + badgeClass + '">' + badgeIcon + ' ' + (trendPct>0?'+':'') + trendPct.toFixed(1) + '%</span></div>' +
+      '<div class="tend-card-sub">' + (trendPct>1?'Crecimiento':trendPct<-1?'Descenso':'Estable') + '</div>' +
+    '</div>';
+
+  // Projection chart
+  const projMonths = parseInt(document.getElementById('proj-months').value) || 6;
+  const projLabels = filteredKeys.map(function(k){ var p=k.split('-').map(Number); return M[p[1]]+' '+p[0]; });
+  const histData = vals.slice();
+  const projFuture = [];
+  for (var i = 1; i <= projMonths; i++) {
+    var pm = lastMo + i, py = lastY;
+    while (pm > 12) { pm -= 12; py++; }
+    projLabels.push(M[pm]+' '+py);
+    projFuture.push(Math.max(0, intercept + slope*(n-1+i)));
+  }
+  const trendLine = projLabels.map(function(_,i){ return intercept + slope*i; });
+
+  if (_projChart) _projChart.destroy();
+  var ctx1 = document.getElementById('tend-proj-chart').getContext('2d');
+  _projChart = new Chart(ctx1, {
+    data: {
+      labels: projLabels,
+      datasets: [
+        { type:'bar', label:'Barras = facturaci\xf3n real', data: histData.concat(new Array(projMonths).fill(null)), backgroundColor:'rgba(91,156,246,0.65)', borderColor:'#5b9cf6', borderWidth:1, borderRadius:4, order:2 },
+        { type:'bar', label:'Proyecci\xf3n estimada', data: new Array(n).fill(null).concat(projFuture), backgroundColor:'rgba(245,166,35,0.5)', borderColor:'#f5a623', borderWidth:1, borderRadius:4, order:2 },
+        { type:'line', label:'Tendencia', data:trendLine, borderColor:'#c8f050', borderWidth:2, pointRadius:0, tension:0.3, fill:false, order:1 }
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins: { legend:{ labels:{ color:'#888f9a', font:{family:'DM Mono',size:10}, boxWidth:12 } }, tooltip:{ callbacks:{ label: function(ctx){ return ' '+fp(ctx.raw||0); } } } },
+      scales: {
+        x:{ ticks:{color:'#5c6370',font:{family:'DM Mono',size:10}}, grid:{color:'rgba(255,255,255,0.04)'} },
+        y:{ ticks:{color:'#5c6370',font:{family:'DM Mono',size:10}, callback:function(v){return '$'+(v/1000).toFixed(0)+'k';}}, grid:{color:'rgba(255,255,255,0.06)'} }
+      }
+    }
+  });
+
+  // Seasonality chart
+  var seasonMap = {};
+  for (var ki = 0; ki < filteredKeys.length; ki++) {
+    var mo = parseInt(filteredKeys[ki].split('-')[1]);
+    if (!seasonMap[mo]) seasonMap[mo] = [];
+    seasonMap[mo].push(byMonth[filteredKeys[ki]]);
+  }
+  var seasonAvg = [];
+  for (var mi = 1; mi <= 12; mi++) {
+    var arr = seasonMap[mi] || [];
+    seasonAvg.push(arr.length ? arr.reduce(function(a,b){return a+b;},0)/arr.length : null);
+  }
+  var maxSeason = Math.max.apply(null, seasonAvg.filter(function(v){return v!==null;}));
+
+  if (_seasonChart) _seasonChart.destroy();
+  var ctx2 = document.getElementById('tend-season-chart').getContext('2d');
+  _seasonChart = new Chart(ctx2, {
+    type:'bar',
+    data: {
+      labels: M.slice(1),
+      datasets:[{ data:seasonAvg,
+        backgroundColor: seasonAvg.map(function(v){ return v===null?'transparent':v===maxSeason?'rgba(200,240,80,0.7)':'rgba(91,156,246,0.55)'; }),
+        borderColor: seasonAvg.map(function(v){ return v===null?'transparent':v===maxSeason?'#c8f050':'#5b9cf6'; }),
+        borderWidth:1, borderRadius:4 }]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:function(ctx){return fp(ctx.raw||0);} } } },
+      scales:{ x:{ticks:{color:'#5c6370',font:{family:'DM Mono',size:10}},grid:{color:'rgba(255,255,255,0.04)'}}, y:{ticks:{color:'#5c6370',font:{family:'DM Mono',size:10},callback:function(v){return '$'+(v/1000).toFixed(0)+'k';}},grid:{color:'rgba(255,255,255,0.06)'}} }
+    }
+  });
+
+  // Day of week chart
+  var DOW_LABELS = ['Dom','Lun','Mar','Mi\xe9','Jue','Vie','S\xe1b'];
+  var dowTotal = [0,0,0,0,0,0,0], dowDates = [[],[],[],[],[],[],[]];
+  var periodBoletas = allBoletas.filter(function(b){ return b.FECHA && inPeriod(b.FECHA); });
+  for (var bi = 0; bi < periodBoletas.length; bi++) {
+    var bd = periodBoletas[bi].FECHA instanceof Date ? periodBoletas[bi].FECHA : new Date(periodBoletas[bi].FECHA);
+    var dow = bd.getDay();
+    dowTotal[dow] += (periodBoletas[bi].MONTO || 0);
+    var dateKey = bd.getFullYear()+'-'+(bd.getMonth()+1)+'-'+bd.getDate();
+    if (dowDates[dow].indexOf(dateKey) < 0) dowDates[dow].push(dateKey);
+  }
+  // Avg monto per day (unique calendar days per DOW), not per boleta
+  var dowAvg = dowTotal.map(function(t,i){ return dowDates[i].length>0?t/dowDates[i].length:0; });
+  var maxDow = Math.max.apply(null, dowAvg);
+
+  if (_dowChart) _dowChart.destroy();
+  var ctx3 = document.getElementById('tend-dow-chart').getContext('2d');
+  _dowChart = new Chart(ctx3, {
+    type:'bar',
+    data: {
+      labels: DOW_LABELS,
+      datasets:[{ data:dowAvg,
+        backgroundColor: dowAvg.map(function(v){ return v===maxDow&&v>0?'rgba(200,240,80,0.7)':'rgba(61,220,132,0.5)'; }),
+        borderColor: dowAvg.map(function(v){ return v===maxDow&&v>0?'#c8f050':'#3ddc84'; }),
+        borderWidth:1, borderRadius:4 }]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:function(ctx){return fp(ctx.raw||0)+' prom/día';} } } },
+      scales:{ x:{ticks:{color:'#5c6370',font:{family:'DM Mono',size:10}},grid:{color:'rgba(255,255,255,0.04)'}}, y:{ticks:{color:'#5c6370',font:{family:'DM Mono',size:10},callback:function(v){return '$'+(v/1000).toFixed(0)+'k';}},grid:{color:'rgba(255,255,255,0.06)'}} }
+    }
+  });
+
+  // Hourly bars
+  var hourCount = new Array(24).fill(0), hourMonto = new Array(24).fill(0);
+  for (var hi = 0; hi < periodBoletas.length; hi++) {
+    var hh = parseInt((periodBoletas[hi].HORA || '').split(':')[0]);
+    if (hh >= 0 && hh <= 23) { hourCount[hh]++; hourMonto[hh] += (periodBoletas[hi].MONTO||0); }
+  }
+  var maxHour = Math.max.apply(null, hourCount);
+  var hourHtml = '';
+  for (var hx = 7; hx <= 22; hx++) {
+    if (!hourCount[hx]) continue;
+    var pct = maxHour > 0 ? hourCount[hx]/maxHour*100 : 0;
+    var isMax = hourCount[hx] === maxHour;
+    hourHtml += '<div class="bar-row"><div class="bar-row-lbl">' + String(hx).padStart(2,'0') + ':00</div>' +
+      '<div class="bar-row-track"><div class="bar-row-fill" style="width:' + pct + '%;background:' + (isMax?'var(--amber)':'var(--blue)') + '"></div></div>' +
+      '<div class="bar-row-val">' + hourCount[hx] + ' bol</div></div>';
+  }
+  document.getElementById('tend-hour-bars').innerHTML = hourHtml || '<div style="color:var(--muted);font-family:DM Mono,monospace;font-size:12px">Sin datos de horario</div>';
+
+  // Top 5 days
+  var dayMap = {};
+  for (var di = 0; di < periodBoletas.length; di++) {
+    var dd = periodBoletas[di].FECHA instanceof Date ? periodBoletas[di].FECHA : new Date(periodBoletas[di].FECHA);
+    var dk = dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0');
+    if (!dayMap[dk]) dayMap[dk] = { monto:0, count:0, date:dd };
+    dayMap[dk].monto += (periodBoletas[di].MONTO||0);
+    dayMap[dk].count++;
+  }
+  var topDays = Object.values(dayMap).sort(function(a,b){return b.monto-a.monto;}).slice(0,5);
+  var DOW_FULL = ['Dom','Lun','Mar','Mi\xe9','Jue','Vie','S\xe1b'];
+  var maxTop = topDays.length ? topDays[0].monto : 1;
+  var topHtml = topDays.map(function(d,i){
+    var pct = d.monto/maxTop*100;
+    var ds = DOW_FULL[d.date.getDay()]+' '+String(d.date.getDate()).padStart(2,'0')+'/'+String(d.date.getMonth()+1).padStart(2,'0')+'/'+d.date.getFullYear();
+    return '<div class="bar-row"><div class="bar-row-lbl" style="width:10px;font-size:12px;font-weight:700;color:var(--accent)">'+(i+1)+'</div>' +
+      '<div style="flex:1"><div class="bar-row-track"><div class="bar-row-fill" style="width:'+pct+'%;background:var(--amber)"></div></div>' +
+      '<div style="font-family:DM Mono,monospace;font-size:10px;color:var(--muted2);margin-top:2px">'+ds+' \xb7 '+d.count+' bol.</div></div>' +
+      '<div class="bar-row-val">'+fp(d.monto)+'</div></div>';
+  }).join('');
+  document.getElementById('tend-top-days').innerHTML = topHtml || '<div style="color:var(--muted);font-family:DM Mono,monospace;font-size:12px">Sin datos</div>';
+}
+
+function initPeriodPicker(allBoletas) {
+  const validDates = (allBoletas||[])
+    .filter(b => b.FECHA && !(b.IDDEVOLUCI && b.IDDEVOLUCI.trim() !== '') && !b.ABIERTA)
+    .map(b => b.FECHA instanceof Date ? b.FECHA : new Date(b.FECHA))
+    .filter(d => !isNaN(d));
+  if (!validDates.length) return;
+  const minDate = new Date(Math.min(...validDates));
+  const maxDate = new Date(Math.max(...validDates));
+  window._PP_MIN = minDate; window._PP_MAX = maxDate;
+  const lastMonthStart = new Date(maxDate.getFullYear(), maxDate.getMonth(), 1);
+  const lastMonthEnd   = new Date(maxDate.getFullYear(), maxDate.getMonth()+1, 0);
+  const M = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const curBtn = document.getElementById('pp-cur');
+  if (curBtn) curBtn.textContent = `${M[maxDate.getMonth()+1]} ${maxDate.getFullYear()}`;
+  document.querySelectorAll('.pp-btn').forEach(b=>b.classList.remove('active'));
+  if (curBtn) curBtn.classList.add('active');
+  PERIOD_FROM = lastMonthStart; PERIOD_TO = lastMonthEnd;
+  document.getElementById('pp-from').value = fmtDateInput(PERIOD_FROM);
+  document.getElementById('pp-to').value   = fmtDateInput(PERIOD_TO);
+  updatePickerDisplay();
+  document.getElementById('period-picker').style.display = 'flex';
+  onPeriodChange();
+}
+
+function setPeriod(preset, btn) {
+  const min = window._PP_MIN, max = window._PP_MAX;
+  if (!min) return;
+  if (btn) { document.querySelectorAll('.pp-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  if (preset==='todo') {
+    PERIOD_FROM=min; PERIOD_TO=max;
+  } else if (preset==='3m') {
+    let m=max.getMonth()-2, y=max.getFullYear(); if(m<0){m+=12;y--;}
+    PERIOD_FROM=new Date(y,m,1); PERIOD_TO=max;
+  } else if (preset==='prev') {
+    const pe=new Date(max.getFullYear(),max.getMonth(),0);
+    PERIOD_FROM=new Date(pe.getFullYear(),pe.getMonth(),1); PERIOD_TO=pe;
+  } else if (preset==='cur') {
+    PERIOD_FROM=new Date(max.getFullYear(),max.getMonth(),1); PERIOD_TO=max;
+  } else if (preset==='custom') {
+    const fv=document.getElementById('pp-from').value, tv=document.getElementById('pp-to').value;
+    if(fv) PERIOD_FROM=new Date(fv+'T00:00:00');
+    if(tv) PERIOD_TO=new Date(tv+'T23:59:59');
+    document.querySelectorAll('.pp-btn').forEach(b=>b.classList.remove('active'));
+  }
+  if (preset!=='custom') {
+    document.getElementById('pp-from').value=fmtDateInput(PERIOD_FROM);
+    document.getElementById('pp-to').value=fmtDateInput(PERIOD_TO);
+  }
+  updatePickerDisplay();
+  onPeriodChange();
+}
+
+function updatePickerDisplay() {
+  const el=document.getElementById('pp-display');
+  if(!el||!PERIOD_FROM||!PERIOD_TO) return;
+  const M=['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const fmt=d=>`${d.getDate()} ${M[d.getMonth()+1]} ${d.getFullYear()}`;
+  const f=fmt(PERIOD_FROM), t=fmt(PERIOD_TO);
+  el.innerHTML = f===t ? `<b>${f}</b>` : `<b>${f}</b>&nbsp;→&nbsp;<b>${t}</b>`;
+}
+function fmtDateInput(d){
+  if(!d)return'';
+  return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function inPeriod(fecha){
+  if(!fecha||!PERIOD_FROM||!PERIOD_TO)return false;
+  const d=fecha instanceof Date?fecha:new Date(fecha);
+  return d>=PERIOD_FROM && d<=PERIOD_TO;
+}
+
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 </body>
